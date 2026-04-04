@@ -1,9 +1,12 @@
 import os
 from datetime import timedelta
+import os
+from dotenv import load_dotenv
 
+load_dotenv() 
 class Config:
     """Base configuration"""
-    SQLALCHEMY_DATABASE_URI = os.getenv('DATABASE_URL', 'mysql+pymysql://root:password@localhost/swachhacity')
+    SQLALCHEMY_DATABASE_URI = os.getenv('DATABASE_URL')
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
     # JWT Configuration
@@ -13,6 +16,15 @@ class Config:
 
     # CORS
     CORS_HEADERS = 'Content-Type'
+
+    # Email Configuration
+    SMTP_SERVER = os.getenv('SMTP_SERVER', 'smtp.gmail.com')
+    SMTP_PORT = int(os.getenv('SMTP_PORT', '587'))
+    SENDER_EMAIL = os.getenv('SENDER_EMAIL', 'your-email@gmail.com')
+    SENDER_PASSWORD = os.getenv('SENDER_PASSWORD', 'your-app-password')
+
+    # OTP Configuration
+    OTP_EXPIRY_MINUTES = int(os.getenv('OTP_EXPIRY_MINUTES', '10'))
 
 class DevelopmentConfig(Config):
     """Development configuration"""

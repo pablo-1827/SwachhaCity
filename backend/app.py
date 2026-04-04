@@ -1,3 +1,6 @@
+
+from dotenv import load_dotenv
+load_dotenv()
 from flask import Flask, jsonify
 from flask_jwt_extended import JWTManager, jwt_required, get_jwt_identity
 from flask_cors import CORS
@@ -5,7 +8,7 @@ from dotenv import load_dotenv
 import os
 
 from config import config_dict
-from models import db, User
+from models import db, User, EmailOTP
 from routes_auth import auth_bp
 
 # Load environment variables
@@ -32,12 +35,14 @@ def create_app(config_name='development'):
         """Public home page"""
         return jsonify({
             'message': 'Welcome to Swachha City API',
-            'version': '1.0.0',
+            'version': '2.0.0',
             'endpoints': {
-                'register': '/api/auth/register (POST)',
+                'request-otp': '/api/auth/request-otp (POST)',
+                'signup': '/api/auth/signup (POST)',
                 'login': '/api/auth/login (POST)',
                 'refresh': '/api/auth/refresh (POST)',
-                'logout': '/api/auth/logout (POST)'
+                'logout': '/api/auth/logout (POST)',
+                'profile': '/api/profile (GET - requires auth)'
             }
         }), 200
 
@@ -53,7 +58,7 @@ def create_app(config_name='development'):
             return jsonify({'message': 'User not found'}), 404
 
         return jsonify({
-            'message': f'Welcome, {user.full_name or user.username}!',
+            'message': f'Welcome, {user.full_name}!',
             'user': user.to_dict()
         }), 200
 
