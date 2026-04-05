@@ -1,14 +1,43 @@
 {% extends "base.html" %}
 
-{% block title %}Live AQI Map{% endblock %}
-
-{% block head %}
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-{% endblock %}
+{% block title %}Pune Satellite | Live AQI Intelligence{% endblock %}
 
 {% block content %}
-<div id="map"></div>
+<div class="relative w-full h-screen overflow-hidden">
+    <!-- The Map (Full Screen) -->
+    <div id="map" class="w-full h-full z-10"></div>
+
+    <!-- Map Info Overlay (Glassmorphism) -->
+    <div class="absolute top-28 left-10 z-[1000] glass p-10 rounded-[40px] max-w-sm pointer-events-none" data-aos="fade-right">
+        <h2 class="text-4xl font-black mb-4">Pune Satellite <br><span class="text-sw-highlight">AQI Intelligence</span></h2>
+        <p class="text-sm opacity-80 leading-relaxed mb-8">
+            Monitoring live atmospheric conditions across Pune sectors via high-resolution satellite imagery and IoT sensors.
+        </p>
+        
+        <div class="space-y-4 mb-10">
+            <div class="flex items-center gap-4 text-xs font-black uppercase tracking-widest text-sw-highlight">
+                <span class="w-3 h-3 rounded-full bg-sw-highlight animate-pulse"></span>
+                Satellite Feed: Active
+            </div>
+            <div class="flex items-center gap-4 text-xs font-black uppercase tracking-widest text-sw-mint">
+                <span class="w-3 h-3 rounded-full bg-sw-mint animate-pulse"></span>
+                IoT Network: Live
+            </div>
+        </div>
+
+        <div class="pointer-events-auto">
+            <a href="/" class="group flex items-center gap-3 text-sw-highlight font-bold uppercase tracking-widest text-xs hover:text-sw-mint transition-all">
+                <span class="group-hover:-translate-x-2 transition-transform">←</span> Back to Dashboard
+            </a>
+        </div>
+    </div>
+
+    <!-- Live Data Indicator (Bottom Right) -->
+    <div class="absolute bottom-10 right-10 z-[1000] glass px-6 py-3 rounded-full flex items-center gap-4 pointer-events-none" data-aos="fade-left">
+        <div class="text-[10px] font-black uppercase tracking-[0.2em] opacity-60">Status</div>
+        <div class="text-xs font-bold text-sw-mint">Real-time Stream</div>
+    </div>
+</div>
 {% endblock %}
 
 {% block scripts %}

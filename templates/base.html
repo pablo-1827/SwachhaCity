@@ -34,6 +34,9 @@
     <!-- Dependency Scripts -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/Draggable.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     
     <!-- Custom Elite Styles -->
@@ -49,6 +52,7 @@
         <div class="glow-orb" id="orb-1"></div>
         <div class="glow-orb" id="orb-2"></div>
         <div class="glow-orb" id="orb-3"></div>
+        <div class="glow-orb" id="orb-mouse"></div>
     </div>
 
     <!-- Premium Navbar (Glassmorphism & Pill Shape) -->
@@ -57,15 +61,25 @@
             SwachhaCity
         </a>
         <ul class="hidden md:flex gap-10 items-center">
-            <li><a href="#hero" class="nav-link text-sm font-semibold text-sw-highlight hover:text-sw-mint transition-all">Home</a></li>
-            <li><a href="#features" class="nav-link text-sm font-semibold text-sw-highlight hover:text-sw-mint transition-all">Features</a></li>
-            <li><a href="#aqi" class="nav-link text-sm font-semibold text-sw-highlight hover:text-sw-mint transition-all">Report</a></li>
-            <li><a href="#contact" class="nav-link text-sm font-semibold text-sw-highlight hover:text-sw-mint transition-all">Contact</a></li>
+            <li><a href="/" class="nav-link text-sm font-semibold text-sw-highlight hover:text-sw-mint transition-all">Home</a></li>
+            <li><a href="/solutions" class="nav-link text-sm font-semibold text-sw-highlight hover:text-sw-mint transition-all">Solutions</a></li>
+            <li><a href="/map" class="nav-link text-sm font-semibold text-sw-highlight hover:text-sw-mint transition-all">Live AQI</a></li>
+            <li><a href="#contact" class="nav-link text-sm font-semibold text-sw-highlight hover:text-sw-mint transition-all">Community</a></li>
         </ul>
         <div class="flex gap-4 items-center">
-            <a href="/login" class="px-8 py-2.5 bg-sw-teal/40 border border-sw-highlight/20 rounded-full text-xs font-bold uppercase tracking-widest text-sw-mint hover:bg-sw-highlight hover:text-sw-background hover:scale-105 transition-all duration-300 shadow-xl shadow-black/20">
-                Log In
-            </a>
+            {% if session.username %}
+                <a href="/dashboard" class="flex items-center gap-2 px-6 py-2.5 bg-sw-highlight text-sw-background rounded-full text-xs font-bold uppercase tracking-widest hover:scale-105 transition-all duration-300 shadow-xl shadow-sw-highlight/20">
+                    <span class="w-1.5 h-1.5 bg-sw-background rounded-full animate-pulse"></span>
+                    Citizen Hub
+                </a>
+                <a href="/logout" class="px-6 py-2.5 bg-red-500/10 border border-red-500/20 rounded-full text-xs font-bold uppercase tracking-widest text-red-300 hover:bg-red-500 hover:text-white transition-all duration-300">
+                    Sign Out
+                </a>
+            {% else %}
+                <a href="/login" class="px-8 py-2.5 bg-sw-teal/40 border border-sw-highlight/20 rounded-full text-xs font-bold uppercase tracking-widest text-sw-mint hover:bg-sw-highlight hover:text-sw-background hover:scale-105 transition-all duration-300 shadow-xl shadow-black/20">
+                    Log In
+                </a>
+            {% endif %}
         </div>
     </nav>
 
@@ -106,15 +120,15 @@
                 <div class="space-y-6 text-center md:text-left">
                     <h4 class="text-xl font-bold text-mint">Social</h4>
                     <div class="flex justify-center md:justify-start gap-8">
-                        <div class="w-12 h-12 hover:scale-125 transition-transform duration-300">
-                           <span class="text-3xl">📸</span>
-                        </div>
-                        <div class="w-12 h-12 hover:scale-125 transition-transform duration-300">
-                           <span class="text-3xl">🐦</span>
-                        </div>
-                        <div class="w-12 h-12 hover:scale-125 transition-transform duration-300">
-                           <span class="text-3xl">💼</span>
-                        </div>
+                        <a href="https://instagram.com" target="_blank" class="w-10 h-10 flex items-center justify-center hover:scale-125 transition-transform duration-300 group">
+                           <svg class="w-8 h-8 fill-sw-highlight group-hover:fill-sw-mint transition-colors" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.332 3.608 1.308.975.975 1.247 2.242 1.308 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.332 2.633-1.308 3.608-.975.975-2.242 1.247-3.608 1.308-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.332-3.608-1.308-.975-.975-1.247-2.242-1.308-3.608-.058-1.266-.07-1.646-.07-4.85s.012-3.584.07-4.85c.062-1.366.332-2.633 1.308-3.608.975-.975 2.242-1.247 3.608-1.308 1.266-.058 1.646-.07 4.85-.07zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948s.014 3.667.072 4.947c.2 4.337 2.617 6.78 6.979 6.98 1.281.058 1.689.072 4.948.072s3.667-.014 4.947-.072c4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948s-.014-3.667-.072-4.947c-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                        <a href="https://x.com" target="_blank" class="w-10 h-10 flex items-center justify-center hover:scale-125 transition-transform duration-300 group">
+                           <svg class="w-7 h-7 fill-sw-highlight group-hover:fill-sw-mint transition-colors" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932 6.064-6.932zm-1.292 19.494h2.039L6.486 3.24H4.298l13.311 17.407z"/></svg>
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" class="w-10 h-10 flex items-center justify-center hover:scale-125 transition-transform duration-300 group">
+                           <svg class="w-8 h-8 fill-sw-highlight group-hover:fill-sw-mint transition-colors" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.761 0 5-2.239 5-5v-14c0-2.761-2.239-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -127,12 +141,93 @@
         </div>
     </footer>
 
+    <!-- Global Reporting Modal (5-Field Intelligence Capture) -->
+    <div id="report-modal" class="fixed inset-0 z-[2000] flex items-center justify-center bg-sw-background/90 backdrop-blur-sm hidden opacity-0">
+        <div class="glass p-12 md:p-16 rounded-[60px] w-full max-w-2xl mx-6 relative">
+            <button onclick="toggleReportModal(false)" class="absolute top-8 right-8 text-sw-mint/40 hover:text-sw-mint text-3xl">×</button>
+            
+            <div class="text-center mb-10">
+                <h2 class="text-4xl font-black mb-4 text-sw-highlight">Civic <span class="text-sw-mint italic">Intel</span></h2>
+                <p class="text-sw-mint/60 text-sm">Every report is a point of verified environmental action.</p>
+            </div>
+
+            <form id="global-report-form" class="space-y-6">
+                <!-- 1. Category & 2. Area -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                        <label class="text-[10px] uppercase font-black tracking-widest text-sw-highlight">1. Category</label>
+                        <select id="rep-cat" class="w-full bg-sw-background/50 border border-sw-highlight/20 rounded-2xl px-6 py-4 text-sw-mint focus:border-sw-highlight outline-none">
+                            <option value="waste">Waste Accumulation</option>
+                            <option value="air">Air Quality Violation</option>
+                            <option value="water">Industrial Water Discharge</option>
+                            <option value="plastic">Single-Use Plastic Violation</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-[10px] uppercase font-black tracking-widest text-sw-highlight">2. Area (Pune Sector)</label>
+                        <select id="rep-area" class="w-full bg-sw-background/50 border border-sw-highlight/20 rounded-2xl px-6 py-4 text-sw-mint focus:border-sw-highlight outline-none">
+                            <option value="kothrud">Kothrud</option>
+                            <option value="hinjewadi">Hinjewadi</option>
+                            <option value="camp">Pune Camp</option>
+                            <option value="viman">Viman Nagar</option>
+                            <option value="kalyani">Kalyani Nagar</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 3. Detailed Address -->
+                <div class="space-y-2">
+                    <label class="text-[10px] uppercase font-black tracking-widest text-sw-highlight">3. Detailed Address</label>
+                    <input type="text" id="rep-addr" placeholder="Street no, landmark, sector..." class="w-full bg-sw-background/50 border border-sw-highlight/20 rounded-2xl px-6 py-4 text-sw-mint focus:border-sw-highlight outline-none">
+                </div>
+
+                <!-- 4. Intelligence Description -->
+                <div class="space-y-2">
+                    <label class="text-[10px] uppercase font-black tracking-widest text-sw-highlight">4. Intelligence Description</label>
+                    <textarea id="rep-desc" rows="3" placeholder="Describe the environmental situation in detail..." class="w-full bg-sw-background/50 border border-sw-highlight/20 rounded-2xl px-6 py-4 text-sw-mint focus:border-sw-highlight outline-none resize-none"></textarea>
+                </div>
+
+                <!-- 5. Photo/Video Proof -->
+                <div class="space-y-2">
+                    <label class="text-[10px] uppercase font-black tracking-widest text-sw-highlight">5. Photo/Video Proof</label>
+                    <input type="file" id="rep-media" class="w-full text-xs text-sw-mint/50 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-[10px] file:font-black file:uppercase file:bg-sw-highlight/10 file:text-sw-highlight hover:file:bg-sw-highlight hover:file:text-sw-background transition-all">
+                </div>
+
+                <button type="submit" class="w-full py-5 bg-sw-highlight text-sw-background rounded-2xl font-black uppercase tracking-widest hover:scale-[1.02] shadow-xl shadow-sw-highlight/20 transition-all mt-6">
+                    Transmit Intel
+                </button>
+            </form>
+        </div>
+    </div>
+
     <!-- AOS Library Initialization -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     
     <!-- 3D Motion JS Implementation -->
     <script type="module" src="{{ url_for('static', filename='js/three_core.js') }}"></script>
     <script type="module" src="{{ url_for('static', filename='js/three_journey.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/animations.js') }}"></script>
+    
+    <script>
+        function toggleReportModal(show) {
+            const modal = document.getElementById('report-modal');
+            if (show) {
+                modal.classList.remove('hidden');
+                gsap.to(modal, { opacity: 1, duration: 0.4, ease: "power2.out" });
+                gsap.fromTo(modal.querySelector('.glass'), { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.7)" });
+            } else {
+                gsap.to(modal, { opacity: 0, duration: 0.3, onComplete: () => modal.classList.add('hidden') });
+            }
+        }
+
+        if (document.getElementById('global-report-form')) {
+            document.getElementById('global-report-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                alert("Intelligence Transmitted. Verification ID: #SW-" + Math.floor(Math.random()*10000));
+                toggleReportModal(false);
+            });
+        }
+    </script>
     
     {% block scripts %}{% endblock %}
 </body>

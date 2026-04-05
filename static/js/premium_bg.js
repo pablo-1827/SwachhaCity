@@ -1,11 +1,14 @@
 /**
- * Premium Interactive Background Logic
- * Includes: Animated Gradient Canvas, Particles, and Floating Orbs
+ * Premium Interactive Background Logic - SwachhaCity v3.2
+ * Includes: Quantum Particles, Magnetic Mouse Aura, and Scroll-Driven Aura
  */
+
+gsap.registerPlugin(ScrollTrigger);
 
 document.addEventListener('DOMContentLoaded', () => {
     initParticles();
     initOrbMovement();
+    initBackgroundTransitions();
 });
 
 function initParticles() {
@@ -14,6 +17,7 @@ function initParticles() {
     const ctx = canvas.getContext('2d');
 
     let width, height, particles;
+    let mouse = { x: -1000, y: -1000 };
 
     function resize() {
         width = window.innerWidth;
@@ -24,20 +28,44 @@ function initParticles() {
 
     class Particle {
         constructor() {
+            this.init();
+        }
+
+        init() {
             this.x = Math.random() * width;
             this.y = Math.random() * height;
-            this.vx = (Math.random() - 0.5) * 0.4;
-            this.vy = (Math.random() - 0.5) * 0.4;
+            this.vx = (Math.random() - 0.5) * 0.3;
+            this.vy = (Math.random() - 0.5) * 0.3;
             this.size = Math.random() * 2;
-            this.opacity = Math.random() * 0.5 + 0.1;
+            this.baseSize = this.size;
+            this.opacity = Math.random() * 0.3 + 0.1;
+            this.baseOpacity = this.opacity;
         }
 
         update() {
             this.x += this.vx;
             this.y += this.vy;
 
-            if (this.x < 0 || this.x > width) this.vx *= -1;
-            if (this.y < 0 || this.y > height) this.vy *= -1;
+            // Mouse interaction
+            const dx = this.x - mouse.x;
+            const dy = this.y - mouse.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            
+            if (dist < 200) {
+                const force = (200 - dist) / 200;
+                this.x += (dx / dist) * force * 2;
+                this.y += (dy / dist) * force * 2;
+                this.size = this.baseSize * (1 + force * 2);
+                this.opacity = Math.min(1, this.baseOpacity + force);
+            } else {
+                this.size = gsap.utils.interpolate(this.size, this.baseSize, 0.1);
+                this.opacity = gsap.utils.interpolate(this.opacity, this.baseOpacity, 0.1);
+            }
+
+            if (this.x < 0) this.x = width;
+            if (this.x > width) this.x = 0;
+            if (this.y < 0) this.y = height;
+            if (this.y > height) this.y = 0;
         }
 
         draw() {
@@ -50,7 +78,7 @@ function initParticles() {
 
     function init() {
         resize();
-        particles = Array.from({ length: 80 }, () => new Particle());
+        particles = Array.from({ length: 100 }, () => new Particle());
     }
 
     function animate() {
@@ -63,52 +91,106 @@ function initParticles() {
     }
 
     window.addEventListener('resize', resize);
+    window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+    });
+
     init();
     animate();
-
-    // Mouse Interaction for Particles
-    window.addEventListener('mousemove', (e) => {
-        const mx = e.clientX;
-        const my = e.clientY;
-        particles.forEach(p => {
-            const dx = p.x - mx;
-            const dy = p.y - my;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-            if (dist < 150) {
-                p.vx += dx * 0.00005;
-                p.vy += dy * 0.00005;
-            }
-        });
-    });
 }
 
 function initOrbMovement() {
     const orbs = ['#orb-1', '#orb-2', '#orb-3'];
+    const mouseOrb = document.querySelector('#orb-mouse');
     
-    orbs.forEach((id, index) => {
+    // Static random movement for base orbs
+    orbs.forEach((id) => {
         const orb = document.querySelector(id);
         if (!orb) return;
 
         gsap.to(orb, {
-            x: 'random(-100, 100)',
-            y: 'random(-100, 100)',
-            duration: 'random(10, 20)',
+            x: 'random(-150, 150)',
+            y: 'random(-150, 150)',
+            duration: 'random(15, 25)',
             repeat: -1,
             yoyo: true,
             ease: "sine.inOut"
         });
     });
 
-    // Parallax effect on mouse move
+    // High-performance Mouse Listener
     window.addEventListener('mousemove', (e) => {
-        const moveX = (e.clientX - window.innerWidth / 2) * 0.02;
-        const moveY = (e.clientY - window.innerHeight / 2) * 0.02;
+        const { clientX, clientY } = e;
+        const centerX = window.innerWidth / 2;
+        const centerY = window.innerHeight / 2;
+        
+        // Tilt Effect for entire container
+        const tiltX = (clientY - centerY) * 0.01;
+        const tiltY = (clientX - centerX) * -0.01;
 
-        gsap.to('.glow-orb', {
-            x: (i) => moveX * (i + 1),
-            y: (i) => moveY * (i + 1),
-            duration: 1,
-            overwrite: 'auto'
+        gsap.to('#premium-bg-container', {
+            rotationX: tiltX,
+            rotationY: tiltY,
+            duration: 1.2,
+            ease: "power2.out"
         });
+
+        // Mouse Aura Follower
+        if (mouseOrb) {
+            gsap.to(mouseOrb, {
+                x: clientX - 150,
+                y: clientY - 150,
+                duration: 1.5,
+                ease: "power3.out"
+            });
+        }
+
+        // Parallax for regular orbs
+        orbs.forEach((id, i) => {
+            gsap.to(id, {
+                x: (clientX - centerX) * (0.02 * (i + 1)),
+                y: (clientY - centerY) * (0.02 * (i + 1)),
+                duration: 1.5,
+                ease: "power2.out"
+            });
+        });
+    });
+}
+
+function initBackgroundTransitions() {
+    // Scroll-triggered aura intensity
+    const sections = document.querySelectorAll('section');
+    
+    sections.forEach((section, index) => {
+        ScrollTrigger.create({
+            trigger: section,
+            start: "top center",
+            end: "bottom center",
+            onEnter: () => updateBackgroundTheme(index),
+            onEnterBack: () => updateBackgroundTheme(index)
+        });
+    });
+}
+
+function updateBackgroundTheme(index) {
+    const auraColors = [
+        '#8EB69B', // Hero - Mint
+        '#235347', // Features - Teal
+        '#DAF1DE', // AQI - Light Mint
+        '#0B2B26'  // Contact - Deep Green
+    ];
+    
+    const color = auraColors[index % auraColors.length];
+    
+    gsap.to('#orb-mouse', {
+        background: color,
+        duration: 2,
+        ease: "power2.inOut"
+    });
+
+    gsap.to('.glow-orb', {
+        opacity: (i) => i === index % 3 ? 0.4 : 0.2,
+        duration: 1.5
     });
 }

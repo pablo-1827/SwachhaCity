@@ -73,7 +73,7 @@
             <p class="text-sw-highlight font-bold uppercase tracking-widest text-xs">Enter your eco-credentials</p>
         </div>
 
-        <form onsubmit="event.preventDefault(); alert('Login mock: Welcome back to SwachhaCity!')" class="space-y-4">
+        <form id="login-form" class="space-y-4">
             <div class="input-group">
                 <input type="text" id="username" class="input-field" placeholder=" " required>
                 <label for="username" class="input-label">Username</label>
@@ -97,12 +97,42 @@
             </button>
         </form>
 
-        <div class="mt-10 text-center">
+        <script>
+            document.getElementById('login-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+
+                try {
+                    const response = await fetch('/api/login', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ username, password })
+                    });
+
+                    const result = await response.json();
+                    if (result.success) {
+                        window.location.href = result.redirect;
+                    } else {
+                        alert(result.message || 'Verification failed. Denying access.');
+                    }
+                } catch (error) {
+                    alert('Grid connection error. Trace: ' + error.message);
+                }
+            });
+        </script>
+
+        <div class="mt-10 text-center flex flex-col gap-4">
             <p class="text-sw-mint/60 text-sm">
                 Don't have an account? 
-                <a href="#" class="text-sw-highlight font-bold hover:text-sw-mint transition-all">Sign Up</a>
+                <a href="/signup" class="text-sw-highlight font-bold hover:text-sw-mint transition-all">Sign Up</a>
             </p>
+            <div class="h-px bg-sw-highlight/10 w-full my-4"></div>
+            <button onclick="toggleReportModal(true)" class="w-full py-4 bg-sw-teal/20 border border-sw-highlight/20 rounded-2xl text-xs font-black uppercase tracking-widest text-sw-highlight hover:bg-sw-highlight hover:text-sw-background transition-all shadow-xl">
+                ⚠️ Report Issue Anonymously
+            </button>
         </div>
     </div>
 </div>
+
 {% endblock %}

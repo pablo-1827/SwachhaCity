@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+
+{% block title %}Citizen Registration{% endblock %}
+
+{% block content %}
+<section class="section-container relative flex items-center justify-center py-32">
+    <!-- Step Indicator -->
+    <div class="absolute top-32 left-1/2 -translate-x-1/2 flex gap-4 items-center z-20">
+        <div id="step-dot-1" class="w-3 h-3 rounded-full bg-sw-highlight border-4 border-sw-highlight/30"></div>
+        <div class="h-0.5 w-10 bg-sw-highlight/20"></div>
+        <div id="step-dot-2" class="w-3 h-3 rounded-full bg-sw-highlight/20 border-4 border-transparent"></div>
+        <div class="h-0.5 w-10 bg-sw-highlight/20"></div>
+        <div id="step-dot-3" class="w-3 h-3 rounded-full bg-sw-highlight/20 border-4 border-transparent"></div>
+    </div>
+
+    <div class="w-full max-w-xl mx-auto px-6 z-10">
+        <div class="glass p-12 md:p-16 rounded-[60px] relative overflow-hidden" id="signup-card">
+            
+            <!-- Step 1: Identification -->
+            <div id="step-1" class="signup-step space-y-8">
+                <div class="text-center">
+                    <h2 class="text-4xl font-black mb-4">Elite <span class="text-sw-highlight">Identification</span></h2>
+                    <p class="text-sw-mint/60 text-sm">Synchronize your identity with the SwachhaCity grid.</p>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="space-y-2">
+                        <label class="text-[10px] uppercase font-black tracking-widest text-sw-highlight">Full Name</label>
+                        <input type="text" id="reg-name" placeholder="John Doe" class="w-full bg-sw-background/50 border border-sw-highlight/20 rounded-2xl px-6 py-4 text-sw-mint focus:border-sw-highlight outline-none transition-all">
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="text-[10px] uppercase font-black tracking-widest text-sw-highlight">Unique Username</label>
+                            <input type="text" id="reg-user" placeholder="citizen_01" class="w-full bg-sw-background/50 border border-sw-highlight/20 rounded-2xl px-6 py-4 text-sw-mint focus:border-sw-highlight outline-none transition-all">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-[10px] uppercase font-black tracking-widest text-sw-highlight">Mobile No.</label>
+                            <input type="tel" id="reg-mobile" placeholder="+91 9876..." class="w-full bg-sw-background/50 border border-sw-highlight/20 rounded-2xl px-6 py-4 text-sw-mint focus:border-sw-highlight outline-none transition-all">
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-[10px] uppercase font-black tracking-widest text-sw-highlight">Email Address</label>
+                        <input type="email" id="reg-email" placeholder="john@pune.gov.in" class="w-full bg-sw-background/50 border border-sw-highlight/20 rounded-2xl px-6 py-4 text-sw-mint focus:border-sw-highlight outline-none transition-all">
+                    </div>
+
+                    <div class="pt-6">
+                        <p class="text-[10px] uppercase font-black tracking-widest text-sw-highlight mb-4 text-center">Verify via:</p>
+                        <div class="flex gap-4">
+                            <button onclick="submitStep1('mobile')" class="flex-1 py-4 bg-sw-teal/30 hover:bg-sw-highlight hover:text-sw-background rounded-2xl font-bold transition-all border border-sw-highlight/20">Mobile SMS</button>
+                            <button onclick="submitStep1('email')" class="flex-1 py-4 bg-sw-teal/30 hover:bg-sw-highlight hover:text-sw-background rounded-2xl font-bold transition-all border border-sw-highlight/20">Email OTP</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Verification -->
+            <div id="step-2" class="signup-step hidden space-y-8">
+                <div class="text-center">
+                    <h2 class="text-4xl font-black mb-4">Grid <span class="text-sw-highlight">Verification</span></h2>
+                    <p id="verification-msg" class="text-sw-mint/60 text-sm">Authenticating your transmission...</p>
+                </div>
+
+                <div class="space-y-8">
+                    <div class="flex justify-center gap-4">
+                        <input type="text" maxlength="4" id="otp-input" placeholder="0000" class="w-40 text-center text-4xl bg-sw-background/50 border border-sw-highlight/20 rounded-2xl py-6 font-black tracking-[0.5em] text-sw-highlight focus:border-sw-mint outline-none transition-all">
+                    </div>
+                    
+                    <button onclick="submitStep2()" class="w-full py-5 bg-sw-highlight text-sw-background rounded-2xl font-black uppercase tracking-widest hover:scale-105 transition-all shadow-xl shadow-sw-highlight/20">Verify Identity</button>
+                    
+                    <button onclick="resetSteps()" class="w-full text-[10px] uppercase font-black tracking-widest text-sw-mint/40 hover:text-sw-mint transition-colors">Abort & Edit Details</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Password Setting -->
+            <div id="step-3" class="signup-step hidden space-y-8">
+                <div class="text-center">
+                    <h2 class="text-4xl font-black mb-4">Master <span class="text-sw-highlight">Key</span></h2>
+                    <p class="text-sw-mint/60 text-sm">Secure your environmental intelligence hub.</p>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="space-y-2">
+                        <label class="text-[10px] uppercase font-black tracking-widest text-sw-highlight">Set Password</label>
+                        <input type="password" id="reg-pass" placeholder="••••••••" class="w-full bg-sw-background/50 border border-sw-highlight/20 rounded-2xl px-6 py-4 text-sw-mint focus:border-sw-highlight outline-none transition-all">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-[10px] uppercase font-black tracking-widest text-sw-highlight">Confirm Key</label>
+                        <input type="password" id="reg-pass-conf" placeholder="••••••••" class="w-full bg-sw-background/50 border border-sw-highlight/20 rounded-2xl px-6 py-4 text-sw-mint focus:border-sw-highlight outline-none transition-all">
+                    </div>
+
+                    <button onclick="finalizeRegistration()" class="w-full py-6 bg-sw-highlight text-sw-background rounded-2xl font-black uppercase tracking-widest hover:scale-105 transition-all shadow-xl shadow-sw-highlight/20 mt-8">Activate Account</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    let signupUser = "";
+    
+    function submitStep1(method) {
+        const data = {
+            name: document.getElementById('reg-name').value,
+            username: document.getElementById('reg-user').value,
+            mobile: document.getElementById('reg-mobile').value,
+            email: document.getElementById('reg-email').value,
+            method: method
+        };
+
+        if (!data.username || !data.email) return alert("Identify yourself fully.");
+        signupUser = data.username;
+
+        fetch('/api/signup/step1', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(data)
+        }).then(res => res.json())
+          .then(res => {
+              if (res.success) {
+                  document.getElementById('verification-msg').innerText = `OTP sent to your ${method}.`;
+                  transitionStep(1, 2);
+              } else {
+                  alert(res.message);
+              }
+          });
+    }
+
+    function submitStep2() {
+        const otp = document.getElementById('otp-input').value;
+        fetch('/api/signup/verify', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({username: signupUser, otp: otp})
+        }).then(res => res.json())
+          .then(res => {
+              if (res.success) {
+                  transitionStep(2, 3);
+              } else {
+                  alert(res.message);
+              }
+          });
+    }
+
+    function finalizeRegistration() {
+        const pass = document.getElementById('reg-pass').value;
+        if (pass !== document.getElementById('reg-pass-conf').value) return alert("Keys do not match.");
+
+        fetch('/api/signup/finalize', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({username: signupUser, password: pass})
+        }).then(res => res.json())
+          .then(res => {
+              if (res.success) {
+                  alert("Grid Access Granted. Welcome, Citizen.");
+                  window.location.href = '/login';
+              }
+          });
+    }
+
+    function transitionStep(from, to) {
+        const fromEl = document.getElementById(`step-${from}`);
+        const toEl = document.getElementById(`step-${to}`);
+        
+        gsap.to(fromEl, {
+            opacity: 0, x: -50, duration: 0.5, onComplete: () => {
+                fromEl.classList.add('hidden');
+                toEl.classList.remove('hidden');
+                gsap.fromTo(toEl, {opacity: 0, x: 50}, {opacity: 1, x: 0, duration: 0.5});
+            }
+        });
+
+        // Update dots
+        document.getElementById(`step-dot-${to}`).classList.remove('bg-sw-highlight/20');
+        document.getElementById(`step-dot-${to}`).classList.add('bg-sw-highlight', 'border-sw-highlight/30');
+    }
+
+    function resetSteps() {
+        window.location.reload();
+    }
+</script>
+{% endblock %}

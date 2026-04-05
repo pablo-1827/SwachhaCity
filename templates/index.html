@@ -7,19 +7,19 @@
 <!-- Hero Section -->
 <section id="hero" class="section-container">
     <div class="relative z-10 text-center max-w-4xl px-6">
-        <h1 class="text-7xl md:text-9xl font-black tracking-tighter leading-none mb-8 reveal-up" id="hero-title">
+        <h1 class="text-7xl md:text-9xl font-black tracking-tighter leading-none mb-8 reveal-up interactive-headline" id="hero-title">
             Clean City.<br>
             <span class="text-sw-highlight italic">Better Future.</span>
         </h1>
-        <p class="text-xl md:text-2xl text-sw-mint/80 font-medium mb-12 max-w-2xl mx-auto reveal-up" id="hero-subtext">
+        <p class="text-xl md:text-2xl text-sw-mint/80 font-medium mb-12 max-w-2xl mx-auto reveal-up interactive-text" id="hero-subtext">
             Join the movement to transform Pune into a smarter, cleaner, and greener urban ecosystem.
         </p>
         <div class="flex flex-col md:flex-row gap-6 justify-center items-center reveal-up" id="hero-btns">
-            <button class="btn-premium btn-primary shadow-sw-highlight/30" onclick="openReportModal()">
-                Report Waste
-            </button>
-            <a href="#features" class="btn-premium btn-outline">
-                Explore Features
+            <a href="/map" class="btn-premium btn-primary shadow-sw-highlight/30">
+                Live AQI Map
+            </a>
+            <a href="/solutions" class="btn-premium btn-outline text-sw-highlight">
+                Urban Solutions
             </a>
         </div>
     </div>
@@ -29,40 +29,40 @@
 <section id="features" class="section-container bg-sw-deep/10">
     <div class="max-w-7xl mx-auto w-full px-6">
         <div class="text-center mb-24">
-            <h2 class="text-5xl md:text-6xl font-black mb-4" data-aos="fade-up">Environmental Core</h2>
-            <p class="text-sw-highlight uppercase tracking-[0.3em] font-bold text-sm" data-aos="fade-up" data-aos-delay="100">Four Pillars of Impact</p>
+            <h2 class="text-5xl md:text-6xl font-black mb-4 interactive-headline" data-aos="fade-up">Environmental Core</h2>
+            <p class="text-sw-highlight uppercase tracking-[0.3em] font-bold text-sm interactive-text" data-aos="fade-up" data-aos-delay="100">Four Pillars of Impact</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <!-- Feature 1: Report Waste -->
+            <!-- Feature 1: Satellite AQI -->
             <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
-                <div class="p-6 bg-sw-teal/20 rounded-full text-5xl">🗑️</div>
-                <h3 class="text-2xl font-bold">Report Waste</h3>
-                <p class="text-sw-mint/70 text-sm leading-relaxed">
-                    Instantly report garbage spots, sewage leaks, or illegal dumping with AI-powered location tracking.
+                <div class="p-6 bg-sw-teal/20 rounded-full text-5xl">🛰️</div>
+                <h3 class="text-2xl font-bold interactive-headline">Satellite Intel</h3>
+                <p class="text-sw-mint/70 text-sm leading-relaxed interactive-text">
+                    Access high-resolution satellite imagery overlaid with live AQI data across every Pune sector. 
                 </p>
             </div>
             <!-- Feature 2: Track Complaints -->
             <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
                 <div class="p-6 bg-sw-teal/20 rounded-full text-5xl">📊</div>
-                <h3 class="text-2xl font-bold">Live Tracking</h3>
-                <p class="text-sw-mint/70 text-sm leading-relaxed">
+                <h3 class="text-2xl font-bold interactive-headline">Live Tracking</h3>
+                <p class="text-sw-mint/70 text-sm leading-relaxed interactive-text">
                     Monitor the progress of your reports in real-time. Transparent resolution by local authorities.
                 </p>
             </div>
             <!-- Feature 3: AQI Monitoring -->
             <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
                 <div class="p-6 bg-sw-teal/20 rounded-full text-5xl">🍃</div>
-                <h3 class="text-2xl font-bold">AQI Monitor</h3>
-                <p class="text-sw-mint/70 text-sm leading-relaxed">
+                <h3 class="text-2xl font-bold interactive-headline">AQI Monitor</h3>
+                <p class="text-sw-mint/70 text-sm leading-relaxed interactive-text">
                     Check the live air quality of your neighborhood. Receive alerts for high pollution levels.
                 </p>
             </div>
             <!-- Feature 4: Community Impact -->
             <div class="feature-card" data-aos="fade-up" data-aos-delay="500">
                 <div class="p-6 bg-sw-teal/20 rounded-full text-5xl">🤝</div>
-                <h3 class="text-2xl font-bold">Impact Drive</h3>
-                <p class="text-sw-mint/70 text-sm leading-relaxed">
+                <h3 class="text-2xl font-bold interactive-headline">Impact Drive</h3>
+                <p class="text-sw-mint/70 text-sm leading-relaxed interactive-text">
                     Collaborate with eco-volunteers and earn Swachha Points for your community contributions.
                 </p>
             </div>
@@ -70,32 +70,63 @@
     </div>
 </section>
 
-<!-- AQI Section -->
-<section id="aqi" class="section-container relative">
-    <div class="max-w-6xl mx-auto w-full px-6 flex flex-col md:flex-row items-center gap-20">
-        <div class="w-full md:w-1/2" data-aos="fade-right">
-            <h2 class="text-6xl font-black mb-8 leading-tight">Live Air Quality<br>Intelligence</h2>
-            <p class="text-lg text-sw-mint/80 mb-10 leading-relaxed">
-                Our network of IoT sensors provides hyper-local data to keep you informed about the air you breathe. Transform your environment with data-driven insights.
-            </p>
-            <ul class="space-y-6">
-                <li class="flex items-center gap-4 text-sw-highlight font-bold">
-                    <span class="w-8 h-8 rounded-full bg-sw-highlight/20 flex items-center justify-center">✓</span>
-                    Real-time sensor data 24/7
-                </li>
-                <li class="flex items-center gap-4 text-sw-highlight font-bold">
-                    <span class="w-8 h-8 rounded-full bg-sw-highlight/20 flex items-center justify-center">✓</span>
-                    Historical trends & forecasting
-                </li>
-            </ul>
+<!-- Civic Sense Game Section -->
+<section id="civic-game" class="section-container relative overflow-hidden bg-sw-deep/5">
+    <div class="max-w-7xl mx-auto w-full px-6 text-center">
+        <div class="mb-12">
+            <h2 class="text-6xl font-black mb-4 interactive-headline">Waste Sorcerer</h2>
+            <p class="text-sw-highlight uppercase tracking-[0.3em] font-bold text-sm mb-4 interactive-text">Master the Art of Urban Cleanliness</p>
+            <div class="flex justify-center gap-8 md:gap-12 text-lg md:text-2xl font-bold">
+                <div class="glass px-6 md:px-8 py-3 rounded-2xl">Score: <span id="game-score" class="text-sw-highlight">0</span></div>
+                <div class="glass px-6 md:px-8 py-3 rounded-2xl">Merit: <span id="game-merit" class="text-sw-mint">0</span></div>
+            </div>
         </div>
-        <div class="w-full md:w-1/2 flex justify-center" data-aos="zoom-in">
-            <div class="aqi-visual glass" id="aqi-container">
-                <div class="aqi-glow" id="aqi-glow-layer"></div>
-                <div class="relative z-10 text-center">
-                    <span class="block text-sm uppercase tracking-widest text-sw-highlight font-bold mb-2">Pune City</span>
-                    <span class="text-8xl font-black block mb-2" id="aqi-counter">42</span>
-                    <span class="px-6 py-2 bg-sw-highlight/20 rounded-full text-sw-highlight text-xs font-black uppercase tracking-widest" id="aqi-status">Excellent</span>
+
+        <div id="game-container" class="relative w-full h-[500px] md:h-[600px] glass rounded-[30px] md:rounded-[40px] overflow-hidden cursor-crosshair">
+            <div id="game-start-overlay" class="absolute inset-0 z-50 flex flex-col items-center justify-center bg-sw-background/60 backdrop-blur-md transition-opacity duration-500">
+                <h3 class="text-4xl md:text-5xl font-black mb-6">Ready to Sort?</h3>
+                <p class="text-sm md:text-lg mb-10 max-w-sm px-6 mx-auto opacity-80">Drag falling items to the correct bins. Earn Swachha Points for perfect precision!</p>
+                <button id="start-game-btn" class="btn-premium btn-primary px-12 py-5 text-lg">Start Game</button>
+            </div>
+
+            <!-- Game Bins -->
+            <div id="bins-container" class="absolute bottom-6 md:bottom-10 left-0 w-full flex justify-around px-4 md:px-10 gap-2 md:gap-4 pointer-events-none">
+                <div class="game-bin glass p-4 md:p-6 rounded-2xl md:rounded-3xl border-2 border-sw-highlight/30 w-[30%] h-24 md:h-32 flex flex-col items-center justify-center gap-1 md:gap-2 transition-all duration-300" data-type="bio">
+                    <span class="text-2xl md:text-3xl">🌿</span>
+                    <span class="text-[8px] md:text-[10px] uppercase font-black tracking-widest text-sw-highlight">Bio-Gold</span>
+                </div>
+                <div class="game-bin glass p-4 md:p-6 rounded-2xl md:rounded-3xl border-2 border-sw-highlight/30 w-[30%] h-24 md:h-32 flex flex-col items-center justify-center gap-1 md:gap-2 transition-all duration-300" data-type="cycle">
+                    <span class="text-2xl md:text-3xl">♻️</span>
+                    <span class="text-[8px] md:text-[10px] uppercase font-black tracking-widest text-sw-highlight">Cycle</span>
+                </div>
+                <div class="game-bin glass p-4 md:p-6 rounded-2xl md:rounded-3xl border-2 border-sw-highlight/30 w-[30%] h-24 md:h-32 flex flex-col items-center justify-center gap-1 md:gap-2 transition-all duration-300" data-type="toxic">
+                    <span class="text-2xl md:text-3xl">☣️</span>
+                    <span class="text-[8px] md:text-[10px] uppercase font-black tracking-widest text-sw-highlight">Hazard</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Live Intel Preview Section -->
+<section id="intel-preview" class="section-container bg-sw-deep/5">
+    <div class="max-w-7xl mx-auto w-full px-6 flex flex-col md:flex-row items-center gap-16">
+        <div class="w-full md:w-1/2" data-aos="fade-right">
+            <h2 class="text-6xl font-black mb-8 leading-tight">Environmental <br><span class="text-sw-highlight">Intelligence Hub</span></h2>
+            <p class="text-lg text-sw-mint/80 mb-10 leading-relaxed">
+                Access our high-resolution Satellite ecosystem. Monitor Live AQI, track urban heat islands, and explore Pune's environmental health from space.
+            </p>
+            <a href="/map" class="btn-premium btn-primary px-12 py-5 text-lg inline-block">
+                Launch Live Satellite Map
+            </a>
+        </div>
+        <div class="w-full md:w-1/2" data-aos="zoom-in">
+            <div class="glass p-4 rounded-[40px] overflow-hidden group cursor-pointer" onclick="window.location.href='/map'">
+                <div class="relative h-[400px] rounded-[30px] overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Satellite View">
+                    <div class="absolute inset-0 bg-sw-deep/40 flex items-center justify-center">
+                        <span class="px-8 py-4 bg-sw-highlight/20 backdrop-blur-md rounded-full border border-sw-highlight/40 text-sw-mint font-black uppercase tracking-widest text-sm">Preview Live Data</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -105,8 +136,8 @@
 <!-- Contact/CTA Section -->
 <section id="contact" class="section-container bg-sw-deep/20">
     <div class="glass max-w-5xl w-full p-20 rounded-[50px] text-center space-y-10" data-aos="flip-up">
-        <h2 class="text-6xl font-black">Ready to Take Action?</h2>
-        <p class="text-2xl text-sw-mint/80">Submit your first report today and help us track Pune's cleanliness.</p>
+        <h2 class="text-6xl font-black interactive-headline">Ready to Take Action?</h2>
+        <p class="text-2xl text-sw-mint/80 interactive-text">Submit your first report today and help us track Pune's cleanliness.</p>
         <button class="btn-premium btn-primary px-16 py-6 text-base" onclick="openReportModal()">
             Submit Waste Report
         </button>
@@ -147,6 +178,7 @@
 {% block scripts %}
 <script src="{{ url_for('static', filename='js/premium_bg.js') }}"></script>
 <script src="{{ url_for('static', filename='js/animations.js') }}"></script>
+<script src="{{ url_for('static', filename='js/civic_game.js') }}"></script>
 <script>
     // Initialize AOS
     AOS.init({
@@ -155,8 +187,16 @@
         easing: 'ease-out-expo'
     });
 
+    // Authentication Simulation
+    const isLoggedIn = {{ 'true' if logged_in else 'false' }};
+
     // Report Modal Functions
     function openReportModal() {
+        if (!isLoggedIn) {
+            alert('Mission Denied: You must be logged in to report waste. Redirecting to Headquarters...');
+            window.location.href = '/login';
+            return;
+        }
         const modal = document.getElementById('report-modal');
         modal.classList.remove('opacity-0', 'pointer-events-none');
         gsap.from('#report-modal > div', { scale: 0.8, opacity: 0, duration: 0.6, ease: "power4.out" });

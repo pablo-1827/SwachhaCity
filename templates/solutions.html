@@ -1,44 +1,142 @@
 {% extends "base.html" %}
 
-{% block title %}Waste Solutions{% endblock %}
+{% block title %}Urban Solutions | Waste Segregation Guide{% endblock %}
 
 {% block content %}
-<section class="solutions">
-    <h2>Waste Disposal Solutions</h2>
-    <p>Select a category to learn how to dispose of waste responsibly.</p>
-    
-    <div class="solutions-grid">
-        <div class="waste-card">
-            <i>🌿</i>
-            <h3>Organic Waste</h3>
-            <div class="instructions">
-                <p>Compost at home or use community collection for kitchen scraps and garden waste. Keep it separate from dry waste.</p>
+<section class="section-container relative !min-h-screen">
+    <div class="max-w-7xl mx-auto w-full px-6 py-20">
+        <!-- Header -->
+        <div class="text-center mb-24" data-aos="fade-down">
+            <h1 class="text-7xl md:text-8xl font-black mb-8 interactive-headline leading-tight">Urban<br><span class="text-sw-highlight italic">Solutions</span></h1>
+            <p class="text-xl md:text-2xl text-sw-mint/70 max-w-2xl mx-auto interactive-text font-medium">
+                Master the craft of urban cleanliness. Learn how to transform waste into environmental assets for Pune's legacy.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-32">
+            <!-- Organic Waste -->
+            <div class="feature-card glass group cursor-default" data-aos="fade-up" data-aos-delay="100">
+                <div class="w-20 h-20 bg-sw-highlight/20 rounded-full flex items-center justify-center text-4xl mb-6 group-hover:scale-110 transition-transform duration-500">🌿</div>
+                <h3 class="text-3xl font-black mb-4 interactive-headline">Bio-Gold</h3>
+                <div class="space-y-4 text-left w-full pl-4 border-l-2 border-sw-highlight/30">
+                    <p class="text-[10px] font-black uppercase tracking-widest text-sw-highlight">Disposal Guideline</p>
+                    <ul class="text-xs space-y-3 text-sw-mint/70 leading-relaxed">
+                        <li class="interactive-text"><b>1. Sort:</b> Extract non-biodegradables (plastic/staples).</li>
+                        <li class="interactive-text"><b>2. Sanitize:</b> Ensure no excess liquid to prevent odors.</li>
+                        <li class="interactive-text"><b>3. Streamline:</b> Deposit in ventilated green bins.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Plastic Waste -->
+            <div class="feature-card glass group cursor-default" data-aos="fade-up" data-aos-delay="200">
+                <div class="w-20 h-20 bg-sw-highlight/20 rounded-full flex items-center justify-center text-4xl mb-6 group-hover:scale-110 transition-transform duration-500">♻️</div>
+                <h3 class="text-3xl font-black mb-4 interactive-headline">Poly-Cycle</h3>
+                <div class="space-y-4 text-left w-full pl-4 border-l-2 border-sw-highlight/30">
+                    <p class="text-[10px] font-black uppercase tracking-widest text-sw-highlight">Disposal Guideline</p>
+                    <ul class="text-xs space-y-3 text-sw-mint/70 leading-relaxed">
+                        <li class="interactive-text"><b>1. Sort:</b> Categorize by grade (PET/HDPE/PVC).</li>
+                        <li class="interactive-text"><b>2. Sanitize:</b> Rinse food residue and air dry completely.</li>
+                        <li class="interactive-text"><b>3. Streamline:</b> Flatten as much as possible for storage.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- E-Waste -->
+            <div class="feature-card glass group cursor-default" data-aos="fade-up" data-aos-delay="300">
+                <div class="w-20 h-20 bg-sw-highlight/20 rounded-full flex items-center justify-center text-4xl mb-6 group-hover:scale-110 transition-transform duration-500">🔋</div>
+                <h3 class="text-3xl font-black mb-4 interactive-headline">E-Intel</h3>
+                <div class="space-y-4 text-left w-full pl-4 border-l-2 border-sw-highlight/30">
+                    <p class="text-[10px] font-black uppercase tracking-widest text-sw-highlight">Disposal Guideline</p>
+                    <ul class="text-xs space-y-3 text-sw-mint/70 leading-relaxed">
+                        <li class="interactive-text"><b>1. Sort:</b> Isolate batteries from main devices.</li>
+                        <li class="interactive-text"><b>2. Sanitize:</b> Tap ports to ensure no data/charge residual.</li>
+                        <li class="interactive-text"><b>3. Streamline:</b> Request 'Heavy-Load' secure pickup.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Metal Waste -->
+            <div class="feature-card glass group cursor-default" data-aos="fade-up" data-aos-delay="400">
+                <div class="w-20 h-20 bg-sw-highlight/20 rounded-full flex items-center justify-center text-4xl mb-6 group-hover:scale-110 transition-transform duration-500">🥫</div>
+                <h3 class="text-3xl font-black mb-4 interactive-headline">Metal Flow</h3>
+                <div class="space-y-4 text-left w-full pl-4 border-l-2 border-sw-highlight/30">
+                    <p class="text-[10px] font-black uppercase tracking-widest text-sw-highlight">Disposal Guideline</p>
+                    <ul class="text-xs space-y-3 text-sw-mint/70 leading-relaxed">
+                        <li class="interactive-text"><b>1. Sort:</b> Separate aluminum from heavy ferrous metals.</li>
+                        <li class="interactive-text"><b>2. Sanitize:</b> Wash oil/residue from cans and foils.</li>
+                        <li class="interactive-text"><b>3. Streamline:</b> Bundle and stack for scrap dealers.</li>
+                    </ul>
+                </div>
             </div>
         </div>
-        
-        <div class="waste-card">
-            <i>🥤</i>
-            <h3>Plastic Waste</h3>
-            <div class="instructions">
-                <p>Clean and dry plastic items. Send to recycling centers or authorized collection points. Avoid single-use plastics.</p>
+
+        <!-- Success Path Section -->
+        <div class="mb-32">
+            <h2 class="text-5xl font-black mb-16 text-center interactive-headline">The Success Path</h2>
+            <div class="relative max-w-4xl mx-auto pl-8 md:pl-10 border-l-2 border-sw-highlight/20 space-y-16 md:space-y-20">
+                <div class="relative" data-aos="fade-left">
+                    <span class="absolute -left-[41px] md:-left-[51px] top-0 w-8 h-8 md:w-10 md:h-10 bg-sw-highlight rounded-full flex items-center justify-center text-sw-background font-bold text-sm md:text-base">1</span>
+                    <h4 class="text-2xl font-black mb-4 interactive-headline">Inspect & Identify</h4>
+                    <p class="text-sw-mint/70 interactive-text max-w-xl">Check for material symbols (PETE, HDPE, etc.). Separate wet organic waste from dry recyclables immediately to prevent cross-contamination.</p>
+                </div>
+                <div class="relative" data-aos="fade-left" data-aos-delay="100">
+                    <span class="absolute -left-[41px] md:-left-[51px] top-0 w-8 h-8 md:w-10 md:h-10 bg-sw-highlight rounded-full flex items-center justify-center text-sw-background font-bold text-sm md:text-base">2</span>
+                    <h4 class="text-2xl font-black mb-4 interactive-headline">Sanitize & Dry</h4>
+                    <p class="text-sw-mint/70 interactive-text max-w-xl">Rinse food containers and let them air dry. Moisture and residue are the primary reasons why recyclables end up in landfills.</p>
+                </div>
+                <div class="relative" data-aos="fade-left" data-aos-delay="200">
+                    <span class="absolute -left-[41px] md:-left-[51px] top-0 w-8 h-8 md:w-10 md:h-10 bg-sw-highlight rounded-full flex items-center justify-center text-sw-background font-bold text-sm md:text-base">3</span>
+                    <h4 class="text-2xl font-black mb-4 interactive-headline">Seal & Segregate</h4>
+                    <p class="text-sw-mint/70 interactive-text max-w-xl">Deposit items into color-coded bins. Ensure hazardous items like glass or used masks are sealed separately for verified safety.</p>
+                </div>
+                <div class="relative" data-aos="fade-left" data-aos-delay="300">
+                    <span class="absolute -left-[41px] md:-left-[51px] top-0 w-8 h-8 md:w-10 md:h-10 bg-sw-highlight rounded-full flex items-center justify-center text-sw-background font-bold text-sm md:text-base">4</span>
+                    <h4 class="text-2xl font-black mb-4 interactive-headline">Dispatch & Track</h4>
+                    <p class="text-sw-mint/70 interactive-text max-w-xl">Sync with local pickup schedules. Use the SwachhaCity app to verify that your waste reached the correct processing facility.</p>
+                </div>
             </div>
         </div>
-        
-        <div class="waste-card">
-            <i>💻</i>
-            <h3>E-Waste</h3>
-            <div class="instructions">
-                <p>Do not discard with regular trash. Locate certified e-waste recyclers for old electronics, batteries, and cables.</p>
+
+        <!-- Quick Tips Comparison -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 mb-32">
+            <div class="glass p-8 md:p-12 rounded-[40px] border-l-8 border-l-sw-highlight/40" data-aos="fade-right">
+                <h3 class="text-3xl font-black mb-8 text-sw-highlight">Citizen DOs</h3>
+                <ul class="space-y-5 text-sw-mint/80 font-medium">
+                    <li class="flex items-start gap-4"><span class="w-2 h-2 mt-2 bg-sw-highlight rounded-full"></span> Rinse dairy & juice packets before disposal.</li>
+                    <li class="flex items-start gap-4"><span class="w-2 h-2 mt-2 bg-sw-highlight rounded-full"></span> Compress plastic bottles & boxes to save space.</li>
+                    <li class="flex items-start gap-4"><span class="w-2 h-2 mt-2 bg-sw-highlight rounded-full"></span> Wrap sharp edges/glass in thick kraft paper.</li>
+                    <li class="flex items-start gap-4"><span class="w-2 h-2 mt-2 bg-sw-highlight rounded-full"></span> Maintain a dedicated bin for batteries & e-waste.</li>
+                </ul>
+            </div>
+            <div class="glass p-8 md:p-12 rounded-[40px] border-l-8 border-l-red-500/30" data-aos="fade-left">
+                <h3 class="text-3xl font-black mb-8 text-red-300">Citizen DON'Ts</h3>
+                <ul class="space-y-5 text-sw-mint/80 font-medium">
+                    <li class="flex items-start gap-4"><span class="w-2 h-2 mt-2 bg-red-400 rounded-full"></span> Don't mix sanitary waste with recyclables.</li>
+                    <li class="flex items-start gap-4"><span class="w-2 h-2 mt-2 bg-red-400 rounded-full"></span> Don't throw liquid chemicals down common drains.</li>
+                    <li class="flex items-start gap-4"><span class="w-2 h-2 mt-2 bg-red-400 rounded-full"></span> Don't leave food containers unwashed inside bins.</li>
+                    <li class="flex items-start gap-4"><span class="w-2 h-2 mt-2 bg-red-400 rounded-full"></span> Don't mix batteries with wet/organic waste.</li>
+                </ul>
             </div>
         </div>
-        
-        <div class="waste-card">
-            <i>🥫</i>
-            <h3>Metal Waste</h3>
-            <div class="instructions">
-                <p>Reuse if possible, or send to scrap dealers. Cans and scrap metal are 100% recyclable if cleaned properly.</p>
+
+        <!-- Call to Action -->
+        <div class="relative" data-aos="zoom-in">
+            <div class="glass p-16 md:p-24 rounded-[60px] text-center overflow-hidden">
+                <div class="absolute inset-0 bg-sw-highlight/5 pointer-events-none"></div>
+                <h2 class="text-5xl md:text-6xl font-black mb-8 relative z-10">Join the Circle.</h2>
+                <p class="text-xl text-sw-highlight/90 mb-12 relative z-10 max-w-2xl mx-auto font-bold uppercase tracking-widest">
+                    Sustainable Pune starts with your segregation. 
+                </p>
+                <a href="/login" class="btn-premium btn-primary px-16 py-6 text-base inline-block relative z-10 shadow-2xl">
+                    Schedule Professional Collection
+                </a>
             </div>
         </div>
     </div>
 </section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/animations.js') }}"></script>
 {% endblock %}
