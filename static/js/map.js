@@ -43,9 +43,26 @@ document.addEventListener('DOMContentLoaded', function() {
                 // Custom Popup Styling
                 const popupContent = `
                     <div class="map-popup-premium">
-                        <h4 style="margin: 0 0 5px 0; font-weight: 800; color: #0B2B26;">${area.name}</h4>
-                        <div style="font-size: 24px; font-weight: 900; color: ${area.color};">${area.aqi}</div>
-                        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; opacity: 0.7;">AQI Status: ${area.status}</div>
+                        <h4 style="margin: 0 0 10px 0; font-weight: 800; color: #000; font-size: 16px;">${area.name}</h4>
+                        <div class="aqi-badge" style="background: ${area.color}22; color: ${area.color}; padding: 10px; border-radius: 12px; margin-bottom: 15px; border: 1px solid ${area.color}44;">
+                            <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; opacity: 0.8; margin-bottom: 2px;">AQI Index</div>
+                            <div style="font-size: 28px; font-weight: 900; line-height: 1;">${area.aqi}</div>
+                            <div style="font-size: 11px; font-weight: 700; margin-top: 4px;">Status: ${area.status}</div>
+                        </div>
+                        <div class="weather-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; border-top: 1px solid rgba(0,0,0,0.05); pt: 10px;">
+                            <div style="text-align: center;">
+                                <div style="font-size: 10px; font-weight: 700; opacity: 0.5; text-transform: uppercase;">Temp</div>
+                                <div style="font-size: 13px; font-weight: 800;">${area.temp}°C</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 10px; font-weight: 700; opacity: 0.5; text-transform: uppercase;">Humid</div>
+                                <div style="font-size: 13px; font-weight: 800;">${area.humidity}%</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 10px; font-weight: 700; opacity: 0.5; text-transform: uppercase;">Wind</div>
+                                <div style="font-size: 13px; font-weight: 800;">${area.wind}<span style="font-size: 8px;">km/h</span></div>
+                            </div>
+                        </div>
                     </div>
                 `;
 
@@ -68,3 +85,13 @@ document.addEventListener('DOMContentLoaded', function() {
         })
         .catch(err => console.error('Error fetching AQI:', err));
 });
+
+function toggleGuidelines() {
+    const pane = document.getElementById('who-guidelines');
+    if (pane.classList.contains('hidden')) {
+        pane.classList.remove('hidden');
+        gsap.fromTo(pane, { opacity: 0, x: 50, display: 'block' }, { opacity: 1, x: 0, duration: 0.5, ease: "power4.out" });
+    } else {
+        gsap.to(pane, { opacity: 0, x: 50, duration: 0.3, onComplete: () => pane.classList.add('hidden') });
+    }
+}

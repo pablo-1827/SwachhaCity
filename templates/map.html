@@ -25,10 +25,49 @@
             </div>
         </div>
 
-        <div class="pointer-events-auto">
-            <a href="/" class="group flex items-center gap-3 text-sw-highlight font-bold uppercase tracking-widest text-xs hover:text-sw-mint transition-all">
+        <div class="pointer-events-auto flex flex-col gap-4">
+            <button onclick="toggleGuidelines()" class="group flex items-center gap-3 bg-sw-highlight text-sw-dark px-6 py-3 rounded-full font-black uppercase tracking-widest text-[10px] hover:bg-sw-mint transition-all shadow-xl shadow-sw-highlight/20">
+                <i class="fas fa-info-circle"></i> WHO AQI Guidelines
+            </button>
+            <a href="/" class="group flex items-center gap-3 text-sw-highlight font-bold uppercase tracking-widest text-xs hover:text-sw-mint transition-all px-2">
                 <span class="group-hover:-translate-x-2 transition-transform">←</span> Back to Dashboard
             </a>
+        </div>
+    </div>
+
+    <!-- WHO Guidelines Panel (Hidden by default) -->
+    <div id="who-guidelines" class="absolute top-28 right-10 z-[1001] glass p-8 rounded-[40px] max-w-md hidden" data-aos="fade-left">
+        <div class="flex justify-between items-center mb-6">
+            <h3 class="text-2xl font-black">WHO <span class="text-sw-highlight">Standards</span></h3>
+            <button onclick="toggleGuidelines()" class="text-sw-highlight hover:text-white transition-colors">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+        </div>
+        <p class="text-[11px] opacity-60 uppercase tracking-widest font-black mb-6">Global Air Quality Guidelines (2021)</p>
+        
+        <div class="space-y-4">
+            <div class="flex justify-between items-center p-4 bg-white/5 rounded-2xl border border-white/10">
+                <div class="font-bold">PM2.5 <span class="text-[10px] opacity-50 block">Fine particulate matter</span></div>
+                <div class="text-sw-highlight font-black text-xl">15 <span class="text-[10px] opacity-50">µg/m³</span></div>
+            </div>
+            <div class="flex justify-between items-center p-4 bg-white/5 rounded-2xl border border-white/10">
+                <div class="font-bold">PM10 <span class="text-[10px] opacity-50 block">Coarse particulate matter</span></div>
+                <div class="text-sw-highlight font-black text-xl">45 <span class="text-[10px] opacity-50">µg/m³</span></div>
+            </div>
+            <div class="flex justify-between items-center p-4 bg-white/5 rounded-2xl border border-white/10">
+                <div class="font-bold">O3 <span class="text-[10px] opacity-50 block">Ozone (8-hour)</span></div>
+                <div class="text-sw-highlight font-black text-xl">100 <span class="text-[10px] opacity-50">µg/m³</span></div>
+            </div>
+            <div class="flex justify-between items-center p-4 bg-white/5 rounded-2xl border border-white/10">
+                <div class="font-bold">NO2 <span class="text-[10px] opacity-50 block">Nitrogen Dioxide (24-h)</span></div>
+                <div class="text-sw-highlight font-black text-xl">25 <span class="text-[10px] opacity-50">µg/m³</span></div>
+            </div>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-white/10">
+            <p class="text-[10px] opacity-50 leading-relaxed italic">
+                *Guidelines represent the 24-hour mean concentrations for key pollutants as defined by the World Health Organization.
+            </p>
         </div>
     </div>
 
