@@ -1,54 +1,81 @@
+/**
+ * SwachhaCity Premium Animations
+ * GSAP ScrollTrigger & Text Effects
+ */
+
+gsap.registerPlugin(ScrollTrigger);
+
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Intersection Observer for Process Cards Fade-in
-    const observerOptions = {
-        threshold: 0.2
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                // Optional: Unobserve after animation
-                // observer.unobserve(entry.target);
-            }
-        });
-    }, observerOptions);
-
-    const processCards = document.querySelectorAll('.process-card');
-    processCards.forEach(card => observer.observe(card));
-
-    // 2. Counter Animation for Reality Check
-    const counterElement = document.getElementById('resolvedCounter');
-    const targetValue = 1240;
-    const duration = 2000; // 2 seconds
-
-    const animateCounter = () => {
-        let startTime = null;
-
-        const step = (timestamp) => {
-            if (!startTime) startTime = timestamp;
-            const progress = Math.min((timestamp - startTime) / duration, 1);
-            const currentValue = Math.floor(progress * targetValue);
-            counterElement.textContent = currentValue.toLocaleString() + '+';
-            
-            if (progress < 1) {
-                window.requestAnimationFrame(step);
-            }
-        };
-
-        window.requestAnimationFrame(step);
-    };
-
-    // Trigger counter when Reality Check enters view
-    const realitySection = document.querySelector('.reality-check');
-    const realityObserver = new IntersectionObserver((entries) => {
-        if (entries[0].isIntersecting) {
-            animateCounter();
-            realityObserver.unobserve(realitySection);
-        }
-    }, { threshold: 0.3 });
-
-    if (realitySection) {
-        realityObserver.observe(realitySection);
-    }
+    initHeroAnimations();
+    initScrollReveals();
+    initAQICounter();
 });
+
+function initHeroAnimations() {
+    const tl = gsap.timeline();
+
+    tl.to('#hero-title', {
+        opacity: 1,
+        y: 0,
+        duration: 1.5,
+        ease: "expo.out",
+        delay: 0.5
+    })
+    .to('#hero-subtext', {
+        opacity: 1,
+        y: 0,
+        duration: 1.2,
+        ease: "power3.out"
+    }, "-=1")
+    .to('#hero-btns', {
+        opacity: 1,
+        y: 0,
+        duration: 1,
+        ease: "power2.out"
+    }, "-=0.8");
+}
+
+function initScrollReveals() {
+    // Reveal Reveal-Up elements
+    const reveals = document.querySelectorAll('.reveal-up');
+    reveals.forEach(el => {
+        gsap.to(el, {
+            scrollTrigger: {
+                trigger: el,
+                start: "top 85%",
+                toggleActions: "play none none none"
+            },
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            ease: "power2.out"
+        });
+    });
+
+    // Feature Cards Stagger (If not using AOS for this)
+    // We already have AOS for cards, but let's add some extra GSAP polish
+}
+
+function initAQICounter() {
+    const counter = document.getElementById('aqi-counter');
+    if (!counter) return;
+
+    ScrollTrigger.create({
+        trigger: '#aqi',
+        start: "top 60%",
+        onEnter: () => {
+            gsap.fromTo(counter, 
+                { innerHTML: 0 }, 
+                { 
+                    innerHTML: 42, 
+                    duration: 2, 
+                    ease: "power2.out",
+                    snap: { innerHTML: 1 },
+                    onUpdate: function() {
+                        counter.innerHTML = Math.floor(this.targets()[0].innerHTML);
+                    }
+                }
+            );
+        }
+    });
+}

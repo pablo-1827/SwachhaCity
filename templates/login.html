@@ -1,22 +1,108 @@
 {% extends "base.html" %}
 
-{% block title %}Login{% endblock %}
+{% block title %}Sign In | SwachhaCity{% endblock %}
+
+{% block head %}
+<style>
+    .login-wrapper {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+    }
+    .login-inner {
+        width: 100%;
+        max-width: 450px;
+        animation: formAppear 1s ease-out;
+    }
+    @keyframes formAppear {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .input-group {
+        position: relative;
+        margin-bottom: 2rem;
+    }
+    .input-field {
+        width: 100%;
+        background: rgba(11, 43, 38, 0.3);
+        border: 1px solid rgba(142, 182, 155, 0.1);
+        border-radius: 16px;
+        padding: 1.25rem 1.5rem;
+        color: #DAF1DE;
+        font-family: 'Inter', sans-serif;
+        transition: all 0.3s;
+        box-sizing: border-box;
+    }
+    .input-field:focus {
+        outline: none;
+        border-color: #8EB69B;
+        background: rgba(11, 43, 38, 0.5);
+        box-shadow: 0 0 20px rgba(142, 182, 155, 0.1);
+    }
+    .input-label {
+        position: absolute;
+        top: 1.25rem;
+        left: 1.5rem;
+        font-size: 0.875rem;
+        color: rgba(142, 182, 155, 0.5);
+        pointer-events: none;
+        transition: all 0.3s;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        font-weight: 700;
+    }
+    .input-field:focus + .input-label,
+    .input-field:not(:placeholder-shown) + .input-label {
+        top: -0.75rem;
+        left: 1rem;
+        font-size: 0.7rem;
+        color: #8EB69B;
+        background: #0B2B26;
+        padding: 0 0.5rem;
+    }
+</style>
+{% endblock %}
 
 {% block content %}
-<section class="login-container">
-    <div class="login-form">
-        <h2>Sign In</h2>
-        <form onsubmit="event.preventDefault(); alert('Login mock: Welcome to SwachhaCity!')">
-            <div class="form-group">
-                <label for="username">Username</label>
-                <input type="text" id="username" name="username" placeholder="Enter username" required>
+<div class="login-wrapper">
+    <div class="login-inner glass p-12 rounded-[40px]">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl font-black mb-2">Welcome Back</h2>
+            <p class="text-sw-highlight font-bold uppercase tracking-widest text-xs">Enter your eco-credentials</p>
+        </div>
+
+        <form onsubmit="event.preventDefault(); alert('Login mock: Welcome back to SwachhaCity!')" class="space-y-4">
+            <div class="input-group">
+                <input type="text" id="username" class="input-field" placeholder=" " required>
+                <label for="username" class="input-label">Username</label>
             </div>
-            <div class="form-group">
-                <label for="password">Password</label>
-                <input type="password" id="password" name="password" placeholder="Enter password" required>
+            
+            <div class="input-group">
+                <input type="password" id="password" class="input-field" placeholder=" " required>
+                <label for="password" class="input-label">Password</label>
             </div>
-            <button type="submit" class="btn btn-primary">Login</button>
+
+            <div class="flex items-center justify-between text-xs font-bold uppercase tracking-widest text-sw-highlight/70 mb-8">
+                <label class="flex items-center gap-2 cursor-pointer hover:text-sw-highlight transition-colors">
+                    <input type="checkbox" class="accent-sw-highlight">
+                    Remember Me
+                </label>
+                <a href="#" class="hover:text-sw-mint transition-colors underline underline-offset-4">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="w-full btn-premium btn-primary py-5 text-sm">
+                Authorize Access
+            </button>
         </form>
+
+        <div class="mt-10 text-center">
+            <p class="text-sw-mint/60 text-sm">
+                Don't have an account? 
+                <a href="#" class="text-sw-highlight font-bold hover:text-sw-mint transition-all">Sign Up</a>
+            </p>
+        </div>
     </div>
-</section>
+</div>
 {% endblock %}
