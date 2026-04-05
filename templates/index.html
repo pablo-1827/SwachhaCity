@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block title %}Premium Roadmap{% endblock %}
+
+{% block content %}
+<!-- Section 1: Hero (Full Height) -->
+<section id="hero" class="h-screen flex items-center justify-center overflow-hidden">
+    <!-- Hero HUB Layer -->
+    <div class="relative z-10 text-center px-6">
+        <h1 class="hero-title text-7xl md:text-9xl font-black text-mint tracking-tighter hover:scale-105 transition-transform duration-700">
+            SwachhaCity
+        </h1>
+        <p class="hero-quote text-2xl md:text-3xl text-sage mt-6 italic opacity-0 transition-opacity duration-1000">
+            "Towards a cleaner, greener tomorrow, one city at a time."
+        </p>
+        <div class="mt-12 flex justify-center gap-8">
+            <a href="/map" class="group px-12 py-5 bg-sage text-darkest font-black text-xl rounded-[2rem] hover:bg-mint hover:-translate-y-2 transition-all duration-300 shadow-2xl">
+                Live Map
+            </a>
+            <a href="/solutions" class="group px-12 py-5 border-2 border-sage text-sage font-black text-xl rounded-[2rem] hover:border-mint hover:text-mint hover:-translate-y-2 transition-all duration-300">
+                Solutions
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Section 2: Algorithm (The Premium Roadmap) -->
+<section id="algorithm" class="min-h-screen flex flex-col justify-center items-center py-24 relative">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 w-full flex flex-col items-center">
+        <div class="text-center mb-24">
+            <h2 class="text-5xl font-black text-mint tracking-tight">The Algorithm</h2>
+            <p class="text-2xl text-sage opacity-80 uppercase tracking-widest mt-4">Verified Road Map to Action</p>
+        </div>
+
+        <div class="algorithm-container h-[600px]">
+            <!-- Animated SVG Flow Line -->
+            <svg class="flow-line-svg" viewBox="0 0 1200 600" preserveAspectRatio="none">
+                <path id="flowLine" class="flow-line-path" d="M150,300 C300,300 450,300 450,300 C450,300 600,300 750,300 C750,300 900,300 1050,300" fill="none" />
+            </svg>
+
+            <!-- Horizontal Alignment of Cards -->
+            <div class="relative z-10 flex flex-col md:flex-row gap-8 items-center justify-between w-full h-full">
+                <!-- Step 1: Spot -->
+                <div class="forest-glass-card group w-full md:w-1/4 h-80" data-tilt>
+                    <span class="text-5xl block mb-6 icon-pulse">📸</span>
+                    <h3 class="text-2xl font-black text-mint mb-2">Step 1: Spot</h3>
+                    <p class="text-sage text-sm leading-relaxed opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                        Spot an issue in Pune. Take a photo or video proof instantly.
+                    </p>
+                </div>
+
+                <!-- Step 2: Report -->
+                <div class="forest-glass-card group w-full md:w-1/4 h-80" data-tilt>
+                    <span class="text-5xl block mb-6 icon-pulse">📡</span>
+                    <h3 class="text-2xl font-black text-mint mb-2">Step 2: Report</h3>
+                    <p class="text-sage text-sm leading-relaxed opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                        Upload via SwachhaCity. AI validates the location and level of severity.
+                    </p>
+                </div>
+
+                <!-- Step 3: Resolve -->
+                <div class="forest-glass-card group w-full md:w-1/4 h-80" data-tilt>
+                    <span class="text-5xl block mb-6 icon-pulse">🌱</span>
+                    <h3 class="text-2xl font-black text-mint mb-2">Step 3: Resolve</h3>
+                    <p class="text-sage text-sm leading-relaxed opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                        Authorities and environmental teams are dispatched in real-time.
+                    </p>
+                </div>
+
+                <!-- Step 4: Rewards -->
+                <div class="forest-glass-card group w-full md:w-1/4 h-80" data-tilt>
+                    <span class="text-5xl block mb-6 icon-pulse">⭐</span>
+                    <h3 class="text-2xl font-black text-mint mb-2">Step 4: Rewards</h3>
+                    <p class="text-sage text-sm leading-relaxed opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                        Earn Swachha Points. Redeem them for local rewards and vouchers.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section 3: Reality Check (Interactive Comparison) -->
+<section id="reality-check" class="py-40">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 w-full">
+        <div class="text-center mb-20">
+            <h2 class="text-5xl font-black text-mint tracking-tight">Reality Check</h2>
+            <p class="text-2xl text-sage italic mt-4 opacity-80">Drag the divider to transform Pune City.</p>
+        </div>
+
+        <!-- Draggable Comparison Slider -->
+        <div class="reality-slider-container" id="realitySlider">
+            <!-- Vertical Scanning Line -->
+            <div id="scanningLine" class="scanning-line"></div>
+
+            <!-- Left: Pune Reality -->
+            <div class="reality-view reality-left" id="realityLeft">
+                <div class="px-8 z-10 text-center">
+                    <h4 class="text-3xl font-black text-red-100 mb-2">Pune Reality</h4>
+                    <p class="text-red-400 text-6xl font-bold">165 AQI</p>
+                    <p class="text-red-300 text-xl font-bold uppercase tracking-widest mt-2">Unhealthy Atmosphere</p>
+                </div>
+            </div>
+
+            <!-- Right: Swachha Goal -->
+            <div class="reality-view reality-right" id="realityRight">
+                <div class="px-8 z-10 text-center">
+                    <h4 class="text-3xl font-black text-mint mb-2">Swachha Goal</h4>
+                    <p class="text-mint text-6xl font-bold">45 AQI</p>
+                    <p class="text-mint text-xl font-bold uppercase tracking-widest mt-2">Fresh City Air</p>
+                </div>
+            </div>
+
+            <!-- Draggable Divider Handle -->
+            <div id="sliderHandle" class="slider-handle"></div>
+        </div>
+
+        <!-- Impact Counter Section (Above Footer) -->
+        <div class="mt-48 text-center px-6">
+            <h5 class="text-2xl font-black text-sage uppercase tracking-widest opacity-80">Verified Issues Resolved to Date</h5>
+            <div id="impactCounter" class="impact-counter neon-pulse leading-none py-10">0</div>
+            <p class="text-mint font-bold italic text-lg leading-relaxed">One city, two realities. Take action today.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Global Reality Scan Toggle (Bottom-Right) -->
+<button id="realityScanToggle" class="reality-toggle-btn group">
+    <span class="mr-3 group-hover:scale-125 transition-transform inline-block">🚀</span>
+    Reality Scan
+</button>
+
+<!-- Navbar Fix (Ensure Links use nav-link class) -->
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        gsap.to(".hero-quote", { opacity: 1, duration: 2, delay: 1 });
+    });
+</script>
+<script type="module" src="{{ url_for('static', filename='js/three_core.js') }}"></script>
+<script type="module" src="{{ url_for('static', filename='js/three_journey.js') }}"></script>
+{% endblock %}

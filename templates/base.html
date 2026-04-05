@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwachhaCity - {% block title %}{% endblock %}</title>
+    
+    <!-- Tailwind CSS (Latest v3 CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        darkest: '#051F20',
+                        deepGreen: '#0B2B26',
+                        card1: '#163832',
+                        card2: '#235347',
+                        sage: '#8EB69B',
+                        mint: '#DAF1DE',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Three.js & Spline Viewer -->
+    <script async src="https://unpkg.com/es-module-shims@1.6.3/dist/es-module-shims.js"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.154.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.154.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="https://unpkg.com/@splinetool/viewer@1.0.28/build/spline-viewer.js"></script>
+
+    <!-- AOS (Animate On Scroll) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom Elite Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    
+    <!-- GSAP Core & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    {% block head %}{% endblock %}
+</head>
+<body class="bg-darkest text-mint overflow-x-hidden selection:bg-sage selection:text-darkest">
+    <!-- Global 3D Three.js Viewport -->
+    <canvas id="threeViewport" class="fixed inset-0 pointer-events-none z-[-1]"></canvas>
+
+    <!-- Navbar (Tailwind Glassmorphism) -->
+    <nav class="fixed top-0 left-0 w-full z-[1000] backdrop-blur-md bg-deepGreen/70 border-b border-sage/10 py-5">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 flex justify-between items-center">
+            <a href="/" class="text-2xl font-bold tracking-tight text-mint hover:text-sage transition-colors duration-300">
+                SwachhaCity
+            </a>
+            <ul class="hidden md:flex gap-10 items-center">
+                <li><a href="/" class="nav-link text-sage font-medium hover:text-mint transition-all">Home</a></li>
+                <li><a href="/map" class="nav-link text-sage font-medium hover:text-mint transition-all">Live Map</a></li>
+                <li><a href="/solutions" class="nav-link text-sage font-medium hover:text-mint transition-all">Solutions</a></li>
+                <li>
+                    <a href="/login" class="px-6 py-2 bg-card2 border border-sage/20 rounded-xl text-mint font-semibold hover:bg-sage hover:text-darkest hover:border-mint transition-all duration-300 shadow-lg shadow-black/20">
+                        Sign In
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content Area (Floating Layers) -->
+    <main class="relative z-10 w-full">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Global Footer (3D Icons Integrated) -->
+    <footer class="bg-darkest border-t border-sage/10 py-20 relative z-10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                <!-- About Col -->
+                <div class="space-y-6">
+                    <h4 class="text-xl font-bold text-mint">About SwachhaCity</h4>
+                    <p class="text-sage leading-relaxed opacity-80">
+                        Pune's smarter 3D civic ecosystem. Using immersive technology to drive verified environmental action.
+                    </p>
+                </div>
+                <!-- Goals Col -->
+                <div class="space-y-6">
+                    <h4 class="text-xl font-bold text-mint text-center md:text-left">Our Goal</h4>
+                    <ul class="space-y-4 text-sage text-center md:text-left">
+                        <li>AQI Improvement</li>
+                        <li>Zero-Waste Pune</li>
+                        <li>Community Drive</li>
+                    </ul>
+                </div>
+                <!-- Legal Col -->
+                <div class="space-y-6">
+                    <h4 class="text-xl font-bold text-mint text-center md:text-left">Legal</h4>
+                    <ul class="space-y-4 text-sage text-center md:text-left">
+                        <li><a href="#" class="footer-link hover:text-mint transition-all">Privacy Policy</a></li>
+                        <li><a href="#" class="footer-link hover:text-mint transition-all">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <!-- Social Col (Spline Icons Integrated) -->
+                <div class="space-y-6 text-center md:text-left">
+                    <h4 class="text-xl font-bold text-mint">Social</h4>
+                    <div class="flex justify-center md:justify-start gap-8">
+                        <div class="w-12 h-12 hover:scale-125 transition-transform duration-300">
+                           <span class="text-3xl">📸</span>
+                        </div>
+                        <div class="w-12 h-12 hover:scale-125 transition-transform duration-300">
+                           <span class="text-3xl">🐦</span>
+                        </div>
+                        <div class="w-12 h-12 hover:scale-125 transition-transform duration-300">
+                           <span class="text-3xl">💼</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pt-10 border-t border-sage/10 text-center">
+                <p class="text-sage text-sm opacity-60">
+                    &copy; 2026 SwachhaCity. Impact for Pune. Towards a cleaner, greener urban legacy.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AOS Library Initialization -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- 3D Motion JS Implementation -->
+    <script type="module" src="{{ url_for('static', filename='js/three_core.js') }}"></script>
+    <script type="module" src="{{ url_for('static', filename='js/three_journey.js') }}"></script>
+    
+    {% block scripts %}{% endblock %}
+</body>
+</html>

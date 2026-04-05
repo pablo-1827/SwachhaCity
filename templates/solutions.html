@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Waste Solutions{% endblock %}
+
+{% block content %}
+<section class="solutions">
+    <h2>Waste Disposal Solutions</h2>
+    <p>Select a category to learn how to dispose of waste responsibly.</p>
+    
+    <div class="solutions-grid">
+        <div class="waste-card">
+            <i>🌿</i>
+            <h3>Organic Waste</h3>
+            <div class="instructions">
+                <p>Compost at home or use community collection for kitchen scraps and garden waste. Keep it separate from dry waste.</p>
+            </div>
+        </div>
+        
+        <div class="waste-card">
+            <i>🥤</i>
+            <h3>Plastic Waste</h3>
+            <div class="instructions">
+                <p>Clean and dry plastic items. Send to recycling centers or authorized collection points. Avoid single-use plastics.</p>
+            </div>
+        </div>
+        
+        <div class="waste-card">
+            <i>💻</i>
+            <h3>E-Waste</h3>
+            <div class="instructions">
+                <p>Do not discard with regular trash. Locate certified e-waste recyclers for old electronics, batteries, and cables.</p>
+            </div>
+        </div>
+        
+        <div class="waste-card">
+            <i>🥫</i>
+            <h3>Metal Waste</h3>
+            <div class="instructions">
+                <p>Reuse if possible, or send to scrap dealers. Cans and scrap metal are 100% recyclable if cleaned properly.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
