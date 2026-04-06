@@ -110,31 +110,24 @@ def solutions():
 @app.route('/api/aqi')
 def get_aqi():
     """Mock API endpoint for Pune areas"""
+    # Main Sectors for AQI Map (Reduced for clarity)
     areas = [
-        # Pune Areas
-        {"name": "Kothrud", "lat": 18.5074, "lng": 73.8077},
-        {"name": "Hinjewadi", "lat": 18.5913, "lng": 73.7389},
+        {"name": "Shivajinagar", "lat": 18.5306, "lng": 73.8474},
+        {"name": "Deccan Gymkhana", "lat": 18.5133, "lng": 73.8415},
         {"name": "Camp", "lat": 18.5204, "lng": 73.8767},
+        {"name": "Kothrud", "lat": 18.5074, "lng": 73.8077},
         {"name": "Viman Nagar", "lat": 18.5679, "lng": 73.9143},
-        {"name": "Wakad", "lat": 18.5993, "lng": 73.7625},
+        {"name": "Koregaon Park", "lat": 18.5362, "lng": 73.8940},
+        {"name": "Hinjewadi", "lat": 18.5913, "lng": 73.7389},
         {"name": "Baner", "lat": 18.5597, "lng": 73.7799},
         {"name": "Aundh", "lat": 18.5626, "lng": 73.8087},
         {"name": "Kharadi", "lat": 18.5510, "lng": 73.9350},
         {"name": "Hadapsar", "lat": 18.4995, "lng": 73.9256},
-        {"name": "Koregaon Park", "lat": 18.5362, "lng": 73.8940},
-        {"name": "Shivajinagar", "lat": 18.5306, "lng": 73.8474},
-        {"name": "Erandwane", "lat": 18.5071, "lng": 73.8310},
-        # PCMC Areas
+        {"name": "Swargate", "lat": 18.5018, "lng": 73.8636},
+        {"name": "Katraj", "lat": 18.4529, "lng": 73.8554},
         {"name": "Pimpri", "lat": 18.6298, "lng": 73.7997},
         {"name": "Chinchwad", "lat": 18.6276, "lng": 73.7831},
-        {"name": "Akurdi", "lat": 18.6471, "lng": 73.7745},
-        {"name": "Nigdi", "lat": 18.6575, "lng": 73.7656},
-        {"name": "Bhosari", "lat": 18.6161, "lng": 73.8437},
-        {"name": "Sangvi", "lat": 18.5905, "lng": 73.8185},
-        {"name": "Moshi", "lat": 18.6710, "lng": 73.8516},
-        {"name": "Ravet", "lat": 18.6465, "lng": 73.7441},
-        {"name": "Kiwale", "lat": 18.6607, "lng": 73.7276},
-        {"name": "Rahatani", "lat": 18.6015, "lng": 73.7850}
+        {"name": "Wakad", "lat": 18.5993, "lng": 73.7625}
     ]
     
     data = []

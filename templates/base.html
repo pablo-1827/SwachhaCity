@@ -39,6 +39,15 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     
+    <!-- Three.js Import Map -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+        }
+    }
+    </script>
+
     <!-- Custom Elite Styles -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
     
@@ -48,6 +57,7 @@
     <!-- Global Animated Background -->
     <div id="premium-bg-container" class="fixed inset-0 z-[-1] pointer-events-none">
         <canvas id="bg-canvas"></canvas>
+        <canvas id="threeViewport" class="fixed inset-0 z-[-1] pointer-events-none opacity-40"></canvas>
         <div class="noise-overlay"></div>
         <div class="glow-orb" id="orb-1"></div>
         <div class="glow-orb" id="orb-2"></div>
@@ -166,11 +176,87 @@
                     <div class="space-y-2">
                         <label class="text-[10px] uppercase font-black tracking-widest text-sw-highlight">2. Area (Pune Sector)</label>
                         <select id="rep-area" class="w-full bg-sw-background/50 border border-sw-highlight/20 rounded-2xl px-6 py-4 text-sw-mint focus:border-sw-highlight outline-none">
-                            <option value="kothrud">Kothrud</option>
-                            <option value="hinjewadi">Hinjewadi</option>
-                            <option value="camp">Pune Camp</option>
-                            <option value="viman">Viman Nagar</option>
-                            <option value="kalyani">Kalyani Nagar</option>
+                            <optgroup label="Pune Central & North">
+                                <option value="shivajinagar">Shivajinagar</option>
+                                <option value="deccan">Deccan Gymkhana</option>
+                                <option value="camp">Pune Camp</option>
+                                <option value="khadki">Khadki</option>
+                                <option value="bopodi">Bopodi</option>
+                                <option value="yerwada">Yerwada</option>
+                                <option value="vishrantwadi">Vishrantwadi</option>
+                                <option value="dhanori">Dhanori</option>
+                                <option value="lohegaon">Lohegaon</option>
+                                <option value="kalyani">Kalyani Nagar</option>
+                                <option value="koregaon">Koregaon Park</option>
+                                <option value="viman">Viman Nagar</option>
+                                <option value="shaniwar">Shaniwar Peth</option>
+                                <option value="kasba">Kasba Peth</option>
+                                <option value="rasta">Rasta Peth</option>
+                            </optgroup>
+                            <optgroup label="Pune West">
+                                <option value="kothrud">Kothrud</option>
+                                <option value="erandwane">Erandwane</option>
+                                <option value="karve">Karve Nagar</option>
+                                <option value="warje">Warje</option>
+                                <option value="bavdhan">Bavdhan</option>
+                                <option value="pashan">Pashan</option>
+                                <option value="baner">Baner</option>
+                                <option value="balewadi">Balewadi</option>
+                                <option value="aundh">Aundh</option>
+                                <option value="sus">Sus</option>
+                                <option value="lavale">Lavale</option>
+                            </optgroup>
+                            <optgroup label="Pune East">
+                                <option value="kharadi">Kharadi</option>
+                                <option value="wagholi">Wagholi</option>
+                                <option value="hadapsar">Hadapsar</option>
+                                <option value="magarpatta">Magarpatta</option>
+                                <option value="amanora">Amanora</option>
+                                <option value="mundhwa">Mundhwa</option>
+                                <option value="fursungi">Fursungi</option>
+                                <option value="loni">Loni Kalbhor</option>
+                                <option value="wadgaon-sheri">Wadgaon Sheri</option>
+                            </optgroup>
+                            <optgroup label="Pune South">
+                                <option value="swargate">Swargate</option>
+                                <option value="gultekdi">Gultekdi</option>
+                                <option value="sahakar">Sahakar Nagar</option>
+                                <option value="parvati">Parvati</option>
+                                <option value="dhankawadi">Dhankawadi</option>
+                                <option value="bibwewadi">Bibwewadi</option>
+                                <option value="katraj">Katraj</option>
+                                <option value="kondhwa">Kondhwa</option>
+                                <option value="wanowrie">Wanowrie</option>
+                                <option value="undri">Undri</option>
+                                <option value="pisoli">Pisoli</option>
+                                <option value="dhayari">Dhayari</option>
+                                <option value="nanded">Nanded City</option>
+                                <option value="narhe">Narhe</option>
+                                <option value="ambegaon">Ambegaon</option>
+                            </optgroup>
+                            <optgroup label="PCMC (Pimpri-Chinchwad)">
+                                <option value="pimpri">Pimpri</option>
+                                <option value="chinchwad">Chinchwad</option>
+                                <option value="akurdi">Akurdi</option>
+                                <option value="nigdi">Nigdi</option>
+                                <option value="bhosari">Bhosari</option>
+                                <option value="moshi">Moshi</option>
+                                <option value="charholi">Charholi</option>
+                                <option value="dighi">Dighi</option>
+                                <option value="sangvi">Sangvi</option>
+                                <option value="pimple-nilakh">Pimple Nilakh</option>
+                                <option value="pimple-saudagar">Pimple Saudagar</option>
+                                <option value="pimple-gurav">Pimple Gurav</option>
+                                <option value="rahatani">Rahatani</option>
+                                <option value="kalewadi">Kalewadi</option>
+                                <option value="thergaon">Thergaon</option>
+                                <option value="wakad">Wakad</option>
+                                <option value="hinjewadi-pcmc">Hinjewadi</option>
+                                <option value="ravet">Ravet</option>
+                                <option value="kiwale">Kiwale</option>
+                                <option value="chikhali">Chikhali</option>
+                                <option value="talawade">Talawade</option>
+                            </optgroup>
                         </select>
                     </div>
                 </div>
@@ -206,7 +292,6 @@
     <!-- 3D Motion JS Implementation -->
     <script type="module" src="{{ url_for('static', filename='js/three_core.js') }}"></script>
     <script type="module" src="{{ url_for('static', filename='js/three_journey.js') }}"></script>
-    <script src="{{ url_for('static', filename='js/animations.js') }}"></script>
     
     <script>
         function toggleReportModal(show) {
@@ -229,6 +314,7 @@
         }
     </script>
     
+    <script src="{{ url_for('static', filename='js/animations.js') }}"></script>
     {% block scripts %}{% endblock %}
 </body>
 </html>

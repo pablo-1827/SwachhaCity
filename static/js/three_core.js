@@ -5,17 +5,25 @@ import * as THREE from 'three';
  * Scene, Fog, Floating Waste Drift, and Mouse Control
  */
 
-const canvas = document.getElementById('threeViewport');
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-
+// Initialize Exported Variables at Global Scope
+let scene, camera, renderer;
 let particles = [];
 let mouse = { x: 0, y: 0 };
 let targetRotation = { x: 0, y: 0 };
 
 // Initialize Scene
-function init() {
+function init3DEngine() {
+    const canvas = document.getElementById('threeViewport');
+    if (!canvas) {
+        console.log("3D Viewport not found. Three.js engine deactivated.");
+        return;
+    }
+
+    // Create Scene Components
+    scene = new THREE.Scene();
+    camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
@@ -76,6 +84,7 @@ function createFloatingElements() {
 
 // Window Listeners
 window.addEventListener('resize', () => {
+    if (!renderer || !camera) return;
     renderer.setSize(window.innerWidth, window.innerHeight);
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
@@ -89,6 +98,8 @@ window.addEventListener('mousemove', (e) => {
 // Animation Loop
 function animate() {
     requestAnimationFrame(animate);
+
+    if (!scene || !camera || !renderer) return;
 
     // Mouse Interaction: Tilt 3D Scene
     targetRotation.x += (mouse.y * 0.1 - targetRotation.x) * 0.05;
@@ -107,6 +118,7 @@ function animate() {
     renderer.render(scene, camera);
 }
 
-init();
+// Execute Initialization
+init3DEngine();
 
 export { scene, camera };

@@ -124,11 +124,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 realityScanToggle.classList.add('active-glow');
                 realityScanToggle.innerHTML = '<span class="mr-3 scale-125 transition-transform inline-block">🌲</span> Clean Pune';
                 // Transition Three.js Fog/Background
-                gsap.to(scene.background, { r: 0.05, g: 0.1, b: 0.1, duration: 2 });
+                if (scene && scene.background) {
+                    gsap.to(scene.background, { r: 0.05, g: 0.1, b: 0.1, duration: 2 });
+                }
             } else {
                 realityScanToggle.classList.remove('active-glow');
                 realityScanToggle.innerHTML = '<span class="mr-3 scale-125 transition-transform inline-block">🚀</span> Reality Scan';
-                gsap.to(scene.background, { r: 0.02, g: 0.12, b: 0.12, duration: 2 });
+                if (scene && scene.background) {
+                    gsap.to(scene.background, { r: 0.02, g: 0.12, b: 0.12, duration: 2 });
+                }
             }
         });
     }

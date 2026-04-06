@@ -5,22 +5,29 @@
 
 gsap.registerPlugin(ScrollTrigger);
 
-document.addEventListener('DOMContentLoaded', () => {
-    // Initialize AOS (Animate On Scroll)
-    if (typeof AOS !== 'undefined') {
-        AOS.init({
-            duration: 1000,
-            once: true,
-            offset: 100,
-            easing: 'ease-out-quad',
-        });
-    }
+// Prevention of double-initialization in nested templates
+if (window.swAnimationsInitialized) {
+    console.log("SwachhaCity Animations already active. Skipping re-init.");
+} else {
+    window.swAnimationsInitialized = true;
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        // Initialize AOS (Animate On Scroll)
+        if (typeof AOS !== 'undefined' && !document.body.classList.contains('aos-init')) {
+            AOS.init({
+                duration: 1000,
+                once: true,
+                offset: 100,
+                easing: 'ease-out-quad',
+            });
+        }
 
-    initHeroAnimations();
-    initScrollReveals();
-    initAQICounter();
-    initInteractiveWordAnimations();
-});
+        initHeroAnimations();
+        initScrollReveals();
+        initAQICounter();
+        initInteractiveWordAnimations();
+    });
+}
 
 function initInteractiveWordAnimations() {
     const textElements = document.querySelectorAll('.interactive-text');
