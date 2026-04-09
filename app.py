@@ -1,8 +1,20 @@
-from flask import Flask, render_template, jsonify
+from flask import Flask, render_template, jsonify, request, session, redirect, url_for
 import random
+import sqlite3
+import os
+from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__, template_folder='templates', static_folder='static')
 app.secret_key = 'swachha-city-premium-secret-123'
+
+# Absolute path for the database
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DB_PATH = os.path.join(BASE_DIR, 'swachhacity.db')
+
+def get_db_connection():
+    conn = sqlite3.connect(DB_PATH)
+    conn.row_factory = sqlite3.Row
+    return conn
 
 @app.route('/')
 def home():
@@ -14,6 +26,10 @@ def home():
 def login():
     return render_template('login.html')
 
+@app.route('/signup')
+def signup():
+    return render_template('signup.html')
+
 @app.route('/logout')
 def logout():
     from flask import session, redirect, url_for
@@ -24,60 +40,58 @@ def logout():
 def live_map():
     return render_template('map.html')
 
-# Mock Database
-USERS = {"test_user": "password123"}
+# Global Variables
 PENDING_REGISTRATIONS = {}
-
-@app.route('/signup')
-def signup():
-    return render_template('signup.html')
 
 @app.route('/api/login', methods=['POST'])
 def api_login():
-    from flask import request, session
     data = request.json
     username = data.get('username')
     password = data.get('password')
     
-    if username in USERS and USERS[username] == password:
+    conn = get_db_connection()
+    user = conn.execute('SELECT * FROM users WHERE username = ?', (username,)).fetchone()
+    conn.close()
+    
+    if user and check_password_hash(user['password'], password):
         session['username'] = username
+        session['role'] = user['role']
         return jsonify({"success": True, "redirect": "/dashboard"})
     
     return jsonify({"success": False, "message": "Invalid credentials"}), 401
 
 @app.route('/dashboard')
 def dashboard():
-    from flask import session, redirect, url_for
     if 'username' not in session:
         return redirect(url_for('login'))
-    return render_template('dashboard.html')
+    return render_template('dashboard.html', role=session.get('role', 'citizen'))
 
 @app.route('/api/signup/step1', methods=['POST'])
 def signup_step1():
-    from flask import request
     data = request.json
     username = data.get('username')
     
-    if username in USERS:
+    conn = get_db_connection()
+    user = conn.execute('SELECT 1 FROM users WHERE username = ?', (username,)).fetchone()
+    conn.close()
+    
+    if user:
         return jsonify({"success": False, "message": "Username already exists"}), 400
     
-    # FOR TESTING: Hardcoded OTP 1234. In production, use random.randint(1000, 9999)
     otp = "1234"
     PENDING_REGISTRATIONS[username] = {
         "name": data.get('name'),
         "mobile": data.get('mobile'),
         "email": data.get('email'),
+        "role": data.get('role', 'citizen'),
         "otp": otp
     }
     
-    # In real app, send OTP via SMS/Email
     print(f"DEBUG: OTP for {username} is {otp}")
-    
     return jsonify({"success": True, "message": "OTP sent", "method": data.get('method')})
 
 @app.route('/api/signup/verify', methods=['POST'])
 def signup_verify():
-    from flask import request
     data = request.json
     username = data.get('username')
     otp_guess = data.get('otp')
@@ -90,7 +104,6 @@ def signup_verify():
 
 @app.route('/api/signup/finalize', methods=['POST'])
 def signup_finalize():
-    from flask import request
     data = request.json
     username = data.get('username')
     password = data.get('password')
@@ -98,10 +111,141 @@ def signup_finalize():
     if username not in PENDING_REGISTRATIONS:
         return jsonify({"success": False, "message": "Registration session expired"}), 400
         
-    USERS[username] = password
-    del PENDING_REGISTRATIONS[username]
+    pending = PENDING_REGISTRATIONS[username]
+    hashed_pw = generate_password_hash(password)
     
+    conn = get_db_connection()
+    conn.execute('INSERT INTO users (username, password, name, role) VALUES (?, ?, ?, ?)',
+                 (username, hashed_pw, pending['name'], pending['role']))
+    conn.commit()
+    conn.close()
+    
+    del PENDING_REGISTRATIONS[username]
     return jsonify({"success": True, "message": "Account created successfully!"})
+
+# Community Drives Routes
+@app.route('/drives')
+def community_drives():
+    logged_in = 'username' in session
+    conn = get_db_connection()
+    drives_rows = conn.execute('SELECT * FROM drives').fetchall()
+    
+    # Convert rows to serializable format and fetch participant count
+    drives = []
+    for row in drives_rows:
+        drive = dict(row)
+        p_count = conn.execute('SELECT COUNT(*) FROM participations WHERE drive_id = ?', (drive['id'],)).fetchone()[0]
+        drive['participant_count'] = p_count
+        drives.append(drive)
+    
+    conn.close()
+    return render_template('community_drives.html', logged_in=logged_in, role=session.get('role'), drives=drives)
+
+@app.route('/drives/create')
+def create_drive_page():
+    if session.get('role') != 'NGO':
+        return redirect(url_for('community_drives'))
+    return render_template('create_drive.html')
+
+@app.route('/drives/<drive_id>')
+def drive_details(drive_id):
+    conn = get_db_connection()
+    row = conn.execute('SELECT * FROM drives WHERE id = ?', (drive_id,)).fetchone()
+    if not row:
+        conn.close()
+        return "Drive not found", 404
+        
+    drive = dict(row)
+    # Fetch participant counts and check if current user joined
+    p_rows = conn.execute('SELECT u.username FROM users u JOIN participations p ON u.id = p.user_id WHERE p.drive_id = ?', (drive_id,)).fetchall()
+    drive['participants'] = [p['username'] for p in p_rows]
+    
+    conn.close()
+    return render_template('drive_details.html', drive=drive, username=session.get('username'))
+
+@app.route('/api/drives', methods=['GET'])
+def api_get_drives():
+    conn = get_db_connection()
+    drives = [dict(row) for row in conn.execute('SELECT * FROM drives').fetchall()]
+    conn.close()
+    return jsonify(drives)
+
+@app.route('/api/drives/create', methods=['POST'])
+def api_create_drive():
+    if session.get('role') != 'NGO':
+        return jsonify({"success": False, "message": "Only NGOs can create drives"}), 403
+    
+    data = request.json
+    conn = get_db_connection()
+    # Get NGO real name
+    ngo = conn.execute('SELECT name FROM users WHERE username = ?', (session['username'],)).fetchone()
+    
+    cursor = conn.cursor()
+    cursor.execute('''
+        INSERT INTO drives (title, description, location, lat, lng, date, time, ngo_name, image, max_participants)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ''', (data.get('title'), data.get('description'), data.get('location'), 
+          data.get('lat'), data.get('lng'), data.get('date'), data.get('time'), 
+          ngo['name'], data.get('image'), int(data.get('max_participants', 50))))
+    
+    drive_id = cursor.lastrowid
+    conn.commit()
+    conn.close()
+    
+    return jsonify({"success": True, "drive_id": drive_id})
+
+@app.route('/api/drives/join', methods=['POST'])
+def api_join_drive():
+    if 'username' not in session:
+        return jsonify({"success": False, "message": "Login required"}), 401
+    
+    drive_id = request.json.get('drive_id')
+    
+    conn = get_db_connection()
+    user = conn.execute('SELECT id FROM users WHERE username = ?', (session['username'],)).fetchone()
+    drive = conn.execute('SELECT max_participants FROM drives WHERE id = ?', (drive_id,)).fetchone()
+    
+    if not drive:
+        conn.close()
+        return jsonify({"success": False, "message": "Drive not found"}), 404
+        
+    curr_count = conn.execute('SELECT COUNT(*) FROM participations WHERE drive_id = ?', (drive_id,)).fetchone()[0]
+    
+    if curr_count >= drive['max_participants']:
+        conn.close()
+        return jsonify({"success": False, "message": "Drive is full"}), 400
+        
+    try:
+        conn.execute('INSERT INTO participations (user_id, drive_id) VALUES (?, ?)', (user['id'], drive_id))
+        conn.commit()
+        # Add points to user for participating
+        conn.execute('UPDATE users SET points = points + 10 WHERE id = ?', (user['id'],))
+        conn.commit()
+        success = True
+        message = "Successfully joined the drive!"
+    except sqlite3.IntegrityError:
+        success = False
+        message = "Already joined"
+    
+    conn.close()
+    return jsonify({"success": success, "message": message})
+
+@app.route('/api/leaderboard', methods=['GET'])
+def get_leaderboard():
+    """Rank NGOs by number of drives hosted, and then by total participation managed."""
+    conn = get_db_connection()
+    # Complex query to get leaderboard stats
+    query = '''
+        SELECT ngo_name, COUNT(*) as total_drives, 
+        (SELECT COUNT(*) FROM participations p WHERE p.drive_id IN (SELECT d2.id FROM drives d2 WHERE d2.ngo_name = d.ngo_name)) as impact_score
+        FROM drives d
+        GROUP BY ngo_name
+        ORDER BY total_drives DESC, impact_score DESC
+        LIMIT 10
+    '''
+    leaderboard = [dict(row) for row in conn.execute(query).fetchall()]
+    conn.close()
+    return jsonify(leaderboard)
 
 @app.route('/solutions')
 def solutions():

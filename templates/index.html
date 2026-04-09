@@ -15,12 +15,21 @@
             Join the movement to transform Pune into a smarter, cleaner, and greener urban ecosystem.
         </p>
         <div class="flex flex-col md:flex-row gap-6 justify-center items-center reveal-up" id="hero-btns">
+            {% if not session.username %}
+            <a href="/signup" class="btn-premium btn-primary shadow-sw-highlight/30">
+                Join the Movement
+            </a>
+            <a href="/login" class="btn-premium btn-outline text-sw-highlight">
+                Sign In
+            </a>
+            {% else %}
             <a href="/map" class="btn-premium btn-primary shadow-sw-highlight/30">
                 Live AQI Map
             </a>
-            <a href="/solutions" class="btn-premium btn-outline text-sw-highlight">
-                Urban Solutions
+            <a href="/dashboard" class="btn-premium btn-outline text-sw-highlight">
+                My Dashboard
             </a>
+            {% endif %}
         </div>
     </div>
 </section>

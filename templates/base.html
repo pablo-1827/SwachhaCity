@@ -74,10 +74,15 @@
             <li><a href="/" class="nav-link text-sm font-semibold text-sw-highlight hover:text-sw-mint transition-all">Home</a></li>
             <li><a href="/solutions" class="nav-link text-sm font-semibold text-sw-highlight hover:text-sw-mint transition-all">Solutions</a></li>
             <li><a href="/map" class="nav-link text-sm font-semibold text-sw-highlight hover:text-sw-mint transition-all">Live AQI</a></li>
-            <li><a href="#contact" class="nav-link text-sm font-semibold text-sw-highlight hover:text-sw-mint transition-all">Community</a></li>
+            <li><a href="/drives" class="nav-link text-sm font-semibold text-sw-highlight hover:text-sw-mint transition-all">Community Hub</a></li>
         </ul>
         <div class="flex gap-4 items-center">
             {% if session.username %}
+                {% if session.role == 'NGO' %}
+                    <a href="/drives/create" class="flex items-center gap-2 px-6 py-2.5 bg-sw-mint text-sw-background rounded-full text-xs font-bold uppercase tracking-widest hover:scale-105 transition-all duration-300 shadow-xl shadow-sw-mint/20">
+                        Organize Drive
+                    </a>
+                {% endif %}
                 <a href="/dashboard" class="flex items-center gap-2 px-6 py-2.5 bg-sw-highlight text-sw-background rounded-full text-xs font-bold uppercase tracking-widest hover:scale-105 transition-all duration-300 shadow-xl shadow-sw-highlight/20">
                     <span class="w-1.5 h-1.5 bg-sw-background rounded-full animate-pulse"></span>
                     Citizen Hub
@@ -115,7 +120,10 @@
                     <ul class="space-y-4 text-sage text-center md:text-left">
                         <li>AQI Improvement</li>
                         <li>Zero-Waste Pune</li>
-                        <li>Community Drive</li>
+                        <li><a href="/drives" class="hover:text-mint transition-all">Community Drive</a></li>
+                        {% if not session.username %}
+                        <li><a href="/login" class="text-sw-highlight hover:text-sw-mint transition-all">Agent Sign In</a></li>
+                        {% endif %}
                     </ul>
                 </div>
                 <!-- Legal Col -->

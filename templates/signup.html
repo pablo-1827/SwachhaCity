@@ -45,6 +45,26 @@
                         <input type="email" id="reg-email" placeholder="john@pune.gov.in" class="w-full bg-sw-background/50 border border-sw-highlight/20 rounded-2xl px-6 py-4 text-sw-mint focus:border-sw-highlight outline-none transition-all">
                     </div>
 
+                    <div class="space-y-4">
+                        <label class="text-[10px] uppercase font-black tracking-widest text-sw-highlight">Account Type</label>
+                        <div class="grid grid-cols-2 gap-4">
+                            <label class="relative cursor-pointer group">
+                                <input type="radio" name="role" value="citizen" checked class="peer sr-only">
+                                <div class="p-4 rounded-2xl border-2 border-sw-highlight/20 bg-sw-teal/10 text-center peer-checked:border-sw-highlight peer-checked:bg-sw-highlight/20 transition-all group-hover:bg-sw-teal/20">
+                                    <p class="font-bold text-sm">Citizen</p>
+                                    <p class="text-[8px] uppercase tracking-widest opacity-50">Impact Maker</p>
+                                </div>
+                            </label>
+                            <label class="relative cursor-pointer group">
+                                <input type="radio" name="role" value="NGO" class="peer sr-only">
+                                <div class="p-4 rounded-2xl border-2 border-sw-highlight/20 bg-sw-teal/10 text-center peer-checked:border-sw-highlight peer-checked:bg-sw-highlight/20 transition-all group-hover:bg-sw-teal/20">
+                                    <p class="font-bold text-sm">NGO</p>
+                                    <p class="text-[8px] uppercase tracking-widest opacity-50">Authorized Hub</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
                     <div class="pt-6">
                         <p class="text-[10px] uppercase font-black tracking-widest text-sw-highlight mb-4 text-center">Verify via:</p>
                         <div class="flex gap-4">
@@ -104,11 +124,13 @@
     let signupUser = "";
     
     function submitStep1(method) {
+        const role = document.querySelector('input[name="role"]:checked').value;
         const data = {
             name: document.getElementById('reg-name').value,
             username: document.getElementById('reg-user').value,
             mobile: document.getElementById('reg-mobile').value,
             email: document.getElementById('reg-email').value,
+            role: role,
             method: method
         };
 

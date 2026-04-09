@@ -1,0 +1,85 @@
+import sqlite3
+from werkzeug.security import generate_password_hash
+
+def init_db():
+    conn = sqlite3.connect('swachhacity.db')
+    cursor = conn.cursor()
+
+    # Create Users Table
+    cursor.execute('''
+    CREATE TABLE IF NOT EXISTS users (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        username TEXT UNIQUE NOT NULL,
+        password TEXT NOT NULL,
+        name TEXT NOT NULL,
+        role TEXT NOT NULL DEFAULT 'citizen',
+        points INTEGER DEFAULT 0
+    )
+    ''')
+
+    # Create Drives Table
+    cursor.execute('''
+    CREATE TABLE IF NOT EXISTS drives (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        title TEXT NOT NULL,
+        description TEXT NOT NULL,
+        location TEXT NOT NULL,
+        lat REAL NOT NULL,
+        lng REAL NOT NULL,
+        date TEXT NOT NULL,
+        time TEXT NOT NULL,
+        ngo_name TEXT NOT NULL,
+        image TEXT,
+        status TEXT DEFAULT 'upcoming',
+        max_participants INTEGER DEFAULT 50
+    )
+    ''')
+
+    # Create Participations Table (Joining table)
+    cursor.execute('''
+    CREATE TABLE IF NOT EXISTS participations (
+        user_id INTEGER,
+        drive_id INTEGER,
+        FOREIGN KEY (user_id) REFERENCES users (id),
+        FOREIGN KEY (drive_id) REFERENCES drives (id),
+        PRIMARY KEY (user_id, drive_id)
+    )
+    ''')
+
+    # Seed Initial Data
+    # 1. Users
+    users = [
+        ('citizen_01', generate_password_hash('password123'), 'Aman Shinde', 'citizen'),
+        ('pune_ngo', generate_password_hash('pune'), 'Pune Green Enforcers', 'NGO'),
+        ('eco_guard', generate_password_hash('eco'), 'EcoGuardians Pune', 'NGO')
+    ]
+    
+    for user in users:
+        try:
+            cursor.execute('INSERT INTO users (username, password, name, role) VALUES (?, ?, ?, ?)', user)
+        except sqlite3.IntegrityError:
+            pass # Already exists
+
+    # 2. Drives
+    drives = [
+        ('Mutha Riverfront Cleanup', 'Massive cleanup drive at the Mutha river banks to remove plastic waste and industrial debris.', 
+         'Mutha River, Shivajinagar', 18.5306, 73.8474, '2026-04-15', '07:00 AM', 'Pune Green Enforcers', 
+         'https://images.unsplash.com/photo-1618477247222-ac40d2447402?auto=format&fit=crop&q=80&w=1000', 'upcoming', 50),
+        ('Baner Hill Plantation', 'Planting native tree species to restore the green cover of Baner Hills.', 
+         'Baner Hill, Pune', 18.5597, 73.7799, '2026-04-20', '08:30 AM', 'EcoGuardians Pune', 
+         'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=1000', 'upcoming', 100)
+    ]
+
+    cursor.execute('SELECT COUNT(*) FROM drives')
+    if cursor.fetchone()[0] == 0:
+        cursor.executemany('''
+            INSERT INTO drives (title, description, location, lat, lng, date, time, ngo_name, image, status, max_participants)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ''', drives)
+
+    conn.commit()
+    conn.close()
+    print("Database initialized successfully.")
+
+if __name__ == '__main__':
+    init_db()

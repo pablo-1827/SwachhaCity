@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block title %}{{ drive.title }} | Action Intelligence{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<style>
+    #drive-map { height: 350px; border-radius: 30px; border: 1px solid rgba(142, 182, 155, 0.2); }
+    .hero-banner { height: 60vh; width: 100%; border-radius: 0 0 80px 80px; }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="relative pb-32">
+    <!-- Hero Banner -->
+    <div class="relative hero-banner overflow-hidden" data-aos="zoom-out">
+        <img src="{{ drive.image }}" alt="{{ drive.title }}" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-sw-background via-sw-background/40 to-transparent"></div>
+        <div class="absolute bottom-20 left-1/2 -translate-x-1/2 w-full max-w-7xl px-6">
+            <div data-aos="fade-up" data-aos-delay="200">
+                <span class="text-sw-highlight font-black uppercase tracking-[0.4em] text-xs px-6 py-2 bg-sw-deep/60 backdrop-blur-xl rounded-full border border-sw-highlight/20">{{ drive.ngo_name }}</span>
+                <h1 class="text-6xl md:text-8xl font-black mt-8 leading-tight">{{ drive.title }}</h1>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 -mt-10 relative z-20">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+            <!-- Left Info -->
+            <div class="lg:col-span-2 space-y-12">
+                <div class="glass p-12 rounded-[50px]" data-aos="fade-right">
+                    <h2 class="text-3xl font-black mb-8">Mission <span class="text-sw-highlight">Briefing</span></h2>
+                    <p class="text-sw-mint/70 text-lg leading-relaxed whitespace-pre-line">{{ drive.description }}</p>
+                </div>
+
+                <div class="glass p-12 rounded-[50px]" data-aos="fade-right" data-aos-delay="100">
+                    <h2 class="text-3xl font-black mb-8">Location <span class="text-sw-highlight">Intelligence</span></h2>
+                    <p class="text-sw-mint/60 mb-6 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-sw-highlight" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        {{ drive.location }}
+                    </p>
+                    <div id="drive-map"></div>
+                </div>
+            </div>
+
+            <!-- Right Sidebar -->
+            <div class="space-y-8">
+                <div class="glass p-10 rounded-[50px] sticky top-32" data-aos="fade-left">
+                    <div class="space-y-8">
+                        <!-- Stats -->
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="p-4 bg-sw-teal/20 rounded-3xl border border-sw-highlight/10">
+                                <p class="text-[10px] uppercase font-black text-sw-highlight tracking-widest mb-1">Date</p>
+                                <p class="font-bold">{{ drive.date }}</p>
+                            </div>
+                            <div class="p-4 bg-sw-teal/20 rounded-3xl border border-sw-highlight/10">
+                                <p class="text-[10px] uppercase font-black text-sw-highlight tracking-widest mb-1">Time</p>
+                                <p class="font-bold">{{ drive.time }}</p>
+                            </div>
+                        </div>
+
+                        <!-- Progress -->
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-end">
+                                <h4 class="font-bold">Mobilization Status</h4>
+                                <span class="text-xs text-sw-highlight font-black">{{ drive.participants|length }}/{{ drive.max_participants }} Filled</span>
+                            </div>
+                            <div class="w-full h-3 bg-sw-teal/30 rounded-full overflow-hidden">
+                                <div class="h-full bg-sw-highlight transition-all duration-1000" style="width: {{ (drive.participants|length / drive.max_participants * 100)|int }}%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Join Button -->
+                        {% if username in drive.participants %}
+                        <button disabled class="w-full py-6 bg-sw-teal/40 text-sw-mint/60 rounded-2xl font-black uppercase tracking-widest border border-sw-highlight/20 flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5 text-sw-highlight" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                            Joined Operation
+                        </button>
+                        {% else %}
+                        <button id="join-btn" onclick="joinDrive('{{ drive.id }}')" class="w-full py-6 bg-sw-highlight text-sw-background rounded-2xl font-black uppercase tracking-widest hover:scale-[1.05] shadow-xl shadow-sw-highlight/30 transition-all">
+                            Synchronize & Join
+                        </button>
+                        {% endif %}
+
+                        <p class="text-[10px] text-center text-sw-mint/40 leading-relaxed italic">By joining, you agree to follow environmental safety protocols during the drive.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Confirmation Modal -->
+<div id="confirm-modal" class="fixed inset-0 z-[3000] flex items-center justify-center bg-sw-background/90 backdrop-blur-xl hidden opacity-0">
+    <div class="glass p-16 rounded-[60px] text-center max-w-lg mx-6 scale-90 opacity-0" id="confirm-card">
+        <div class="w-24 h-24 bg-sw-highlight/20 rounded-full flex items-center justify-center mx-auto mb-8 text-4xl">🌱</div>
+        <h2 class="text-4xl font-black mb-4">Identity <span class="text-sw-highlight">Synced</span></h2>
+        <p class="text-sw-mint/60 mb-10">You have been successfully added to the participant list. Prepare for environmental action.</p>
+        <button onclick="closeConfirmModal()" class="w-full py-5 bg-sw-highlight text-sw-background rounded-2xl font-black uppercase tracking-widest hover:scale-105 transition-all">Understood</button>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+    // Initialize Drive Map
+    const map = L.map('drive-map', {
+        zoomControl: false,
+        dragging: !L.Browser.mobile,
+        scrollWheelZoom: false
+    }).setView([{{ drive.lat }}, {{ drive.lng }}], 15);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+    L.marker([{{ drive.lat }}, {{ drive.lng }}]).addTo(map)
+     .bindPopup("<b>Target Site:</b><br>{{ drive.location }}").openPopup();
+
+    async function joinDrive(driveId) {
+        const btn = document.getElementById('join-btn');
+        gsap.to(btn, { scale: 0.95, opacity: 0.6, duration: 0.2 });
+
+        const res = await fetch('/api/drives/join', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ drive_id: driveId })
+        });
+
+        const result = await res.json();
+        if (result.success) {
+            showConfirmModal();
+        } else {
+            alert(result.message);
+            gsap.to(btn, { scale: 1, opacity: 1, duration: 0.2 });
+        }
+    }
+
+    function showConfirmModal() {
+        const modal = document.getElementById('confirm-modal');
+        const card = document.getElementById('confirm-card');
+        modal.classList.remove('hidden');
+        gsap.to(modal, { opacity: 1, duration: 0.4 });
+        gsap.to(card, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.7)" });
+    }
+
+    function closeConfirmModal() {
+        window.location.reload();
+    }
+</script>
+{% endblock %}
