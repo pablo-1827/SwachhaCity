@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SwachhaCity - {% block title %}{% endblock %}</title>
+    <title>SwachhaCity - {% block title %}Organize Drive | Community Action Hub{% endblock %}</title>
     
     <!-- Google Fonts: Playfair Display (Serif) & Inter (Sans-Serif) -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
@@ -78,11 +78,9 @@
         </ul>
         <div class="flex gap-4 items-center">
             {% if session.username %}
-                {% if session.role == 'NGO' %}
-                    <a href="/drives/create" class="flex items-center gap-2 px-6 py-2.5 bg-sw-mint text-sw-background rounded-full text-xs font-bold uppercase tracking-widest hover:scale-105 transition-all duration-300 shadow-xl shadow-sw-mint/20">
-                        Organize Drive
-                    </a>
-                {% endif %}
+                <a href="/drives/create" class="flex items-center gap-2 px-6 py-2.5 bg-sw-mint text-sw-background rounded-full text-xs font-bold uppercase tracking-widest hover:scale-105 transition-all duration-300 shadow-xl shadow-sw-mint/20">
+                    Organize Drive
+                </a>
                 <a href="/dashboard" class="flex items-center gap-2 px-6 py-2.5 bg-sw-highlight text-sw-background rounded-full text-xs font-bold uppercase tracking-widest hover:scale-105 transition-all duration-300 shadow-xl shadow-sw-highlight/20">
                     <span class="w-1.5 h-1.5 bg-sw-background rounded-full animate-pulse"></span>
                     Citizen Hub
@@ -176,6 +174,7 @@
                         <label class="text-[10px] uppercase font-black tracking-widest text-sw-highlight">1. Category</label>
                         <select id="rep-cat" class="w-full bg-sw-background/50 border border-sw-highlight/20 rounded-2xl px-6 py-4 text-sw-mint focus:border-sw-highlight outline-none">
                             <option value="waste">Waste Accumulation</option>
+                            <option value="drive">Request Community Cleanup</option>
                             <option value="air">Air Quality Violation</option>
                             <option value="water">Industrial Water Discharge</option>
                             <option value="plastic">Single-Use Plastic Violation</option>

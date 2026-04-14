@@ -46,6 +46,19 @@ def init_db():
     )
     ''')
 
+    # Create Pending Registrations Table (Persistence during signup)
+    cursor.execute('''
+    CREATE TABLE IF NOT EXISTS pending_registrations (
+        username TEXT PRIMARY KEY,
+        name TEXT NOT NULL,
+        mobile TEXT,
+        email TEXT,
+        role TEXT NOT NULL,
+        otp TEXT NOT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    )
+    ''')
+
     # Seed Initial Data
     # 1. Users
     users = [

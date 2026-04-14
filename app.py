@@ -40,8 +40,7 @@ def logout():
 def live_map():
     return render_template('map.html')
 
-# Global Variables
-PENDING_REGISTRATIONS = {}
+# Removed global PENDING_REGISTRATIONS dict for DB-based persistence
 
 @app.route('/api/login', methods=['POST'])
 def api_login():
@@ -54,6 +53,7 @@ def api_login():
     conn.close()
     
     if user and check_password_hash(user['password'], password):
+        session.permanent = True
         session['username'] = username
         session['role'] = user['role']
         return jsonify({"success": True, "redirect": "/dashboard"})
@@ -79,13 +79,14 @@ def signup_step1():
         return jsonify({"success": False, "message": "Username already exists"}), 400
     
     otp = "1234"
-    PENDING_REGISTRATIONS[username] = {
-        "name": data.get('name'),
-        "mobile": data.get('mobile'),
-        "email": data.get('email'),
-        "role": data.get('role', 'citizen'),
-        "otp": otp
-    }
+    
+    conn = get_db_connection()
+    conn.execute('''
+        INSERT OR REPLACE INTO pending_registrations (username, name, mobile, email, role, otp)
+        VALUES (?, ?, ?, ?, ?, ?)
+    ''', (username, data.get('name'), data.get('mobile'), data.get('email'), data.get('role', 'citizen'), otp))
+    conn.commit()
+    conn.close()
     
     print(f"DEBUG: OTP for {username} is {otp}")
     return jsonify({"success": True, "message": "OTP sent", "method": data.get('method')})
@@ -96,10 +97,14 @@ def signup_verify():
     username = data.get('username')
     otp_guess = data.get('otp')
     
-    pending = PENDING_REGISTRATIONS.get(username)
+    conn = get_db_connection()
+    pending = conn.execute('SELECT * FROM pending_registrations WHERE username = ?', (username,)).fetchone()
+    
     if not pending or pending['otp'] != otp_guess:
+        conn.close()
         return jsonify({"success": False, "message": "Invalid OTP"}), 400
     
+    conn.close()
     return jsonify({"success": True, "message": "OTP verified"})
 
 @app.route('/api/signup/finalize', methods=['POST'])
@@ -108,19 +113,23 @@ def signup_finalize():
     username = data.get('username')
     password = data.get('password')
     
-    if username not in PENDING_REGISTRATIONS:
+    conn = get_db_connection()
+    pending = conn.execute('SELECT * FROM pending_registrations WHERE username = ?', (username,)).fetchone()
+    
+    if not pending:
+        conn.close()
         return jsonify({"success": False, "message": "Registration session expired"}), 400
         
-    pending = PENDING_REGISTRATIONS[username]
     hashed_pw = generate_password_hash(password)
     
-    conn = get_db_connection()
     conn.execute('INSERT INTO users (username, password, name, role) VALUES (?, ?, ?, ?)',
                  (username, hashed_pw, pending['name'], pending['role']))
+    
+    # Clean up pending registration
+    conn.execute('DELETE FROM pending_registrations WHERE username = ?', (username,))
     conn.commit()
     conn.close()
     
-    del PENDING_REGISTRATIONS[username]
     return jsonify({"success": True, "message": "Account created successfully!"})
 
 # Community Drives Routes
@@ -143,8 +152,8 @@ def community_drives():
 
 @app.route('/drives/create')
 def create_drive_page():
-    if session.get('role') != 'NGO':
-        return redirect(url_for('community_drives'))
+    if 'username' not in session:
+        return redirect(url_for('login'))
     return render_template('create_drive.html')
 
 @app.route('/drives/<drive_id>')
@@ -172,8 +181,8 @@ def api_get_drives():
 
 @app.route('/api/drives/create', methods=['POST'])
 def api_create_drive():
-    if session.get('role') != 'NGO':
-        return jsonify({"success": False, "message": "Only NGOs can create drives"}), 403
+    if 'username' not in session:
+        return jsonify({"success": False, "message": "Login required"}), 401
     
     data = request.json
     conn = get_db_connection()
