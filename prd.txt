@@ -1,56 +1,59 @@
-## Product Requirements Document (PRD): Swachha City Rewards Logic
+## Product Requirements Document (PRD): "Buy Us a Mask" Backend Logic
 
-This document outlines the backend integration of the **Incentive Engine** into the existing "Rewards" button. [cite_start]The goal is to implement the "Swachh-Coins" system without altering the current frontend or UI[cite: 23, 24].
+This PRD outlines the backend implementation for a donation feature integrated into the existing "Buy Us a Mask" button. [cite_start]Following the established project constraints, this update will involve **no changes to the frontend or UI**[cite: 1, 3]. It focuses on the secure processing of donations to support the Swachha City mission.
 
----
+-----
 
-### 1. Feature Overview
-[cite_start]The rewards feature transition Swachha City from a reporting tool to an actionable ecosystem by gamifying citizen participation[cite: 18, 23]. [cite_start]Users earn digital tokens ("Swachh-Coins") for verified actions, which are tracked and managed via the backend logic connected to the existing Rewards button[cite: 24].
+### 1\. Feature Overview
 
-### 2. Objectives
-* [cite_start]**Encourage Engagement:** Provide a tangible reason for users to report littering or use smart bins[cite: 23].
-* [cite_start]**Data Integrity:** Ensure coins are only awarded for "verified" reports to prevent system abuse[cite: 24].
-* [cite_start]**Sustainability:** Establish a "tokenomics" framework that balances coin distribution with available rewards[cite: 74, 91].
+[cite_start]The "Buy Us a Mask" feature serves as a **micro-donation portal**[cite: 48]. It allows citizens and supporters to financially contribute to the safety and welfare of sanitation workers by "buying a mask" (a metaphorical or literal unit of donation). The backend will handle the transaction security, receipt generation, and fund allocation tracking.
 
----
+### 2\. Objectives
 
-### 3. Backend Logic & Tokenomics
-[cite_start]The core of this feature is an automated **Incentive Engine** handled by the Strategy/AI and Backend members of the team[cite: 91, 100, 101].
+  * [cite_start]**Resource Support:** Provide a direct way for the community to fund protective gear for the "boots on the ground" (sanitation workers and truck drivers)[cite: 117, 118].
+  * [cite_start]**Security:** Ensure all financial transactions are encrypted and processed through trusted gateways without vulnerabilities[cite: 20].
+  * [cite_start]**Transparency:** Maintain a backend ledger of all contributions to build trust with the user base[cite: 18].
 
-#### A. Earning Logic (The "Trigger" System)
-Coins are credited to the user's UUID (Unique User ID) based on the following triggers:
-* **Verified Report:** +50 Swachh-Coins. [cite_start]Triggered when a geo-tagged photo report is marked "Resolved" by city officials or verified by AI waste sorting[cite: 12, 19].
-* **Proper Disposal:** +10 Swachh-Coins. [cite_start]Triggered when an IoT-enabled smart bin detects a deposit and identifies the user via the app[cite: 26, 34].
-* **Community Milestone:** +100 Swachh-Coins. [cite_start]Triggered if a user's ward reaches the top of the "Cleanliness Score" leaderboard[cite: 29].
+-----
 
-#### B. Verification Layer
-To prevent "fake reporting," the backend must cross-reference:
-* [cite_start]**GPS Coordinated Logic:** Matches the user's location with known "dirty hotspots" on the Heat Map[cite: 13, 40].
-* [cite_start]**Image Recognition:** Uses the AI classification model (TensorFlow Lite) to verify that the uploaded image actually contains waste before initiating the reward trigger[cite: 45, 101].
+### 3\. Backend Logic & Integration
 
----
+[cite_start]The backend architecture will be managed by the **Lead Full-Stack Developer** and **Strategy Lead** to ensure financial data is handled correctly[cite: 114, 130].
 
-### 4. Technical Integration (API & Database)
+#### A. Transaction Workflow (The "Payment" System)
+
+When the user clicks the existing button, the backend executes the following:
+
+  * [cite_start]**Payment Gateway Integration:** The backend initiates a secure session with a provider (e.g., Razorpay, Stripe, or UPI)[cite: 63, 66].
+  * [cite_start]**Session Management:** Creates a unique `transaction_id` linked to the user's `UUID` in the Firebase database to track the donation status (Pending, Success, or Failed)[cite: 18, 125].
+  * [cite_start]**Webhooks:** A Cloud Function listener waits for a "Success" signal from the payment provider to finalize the record[cite: 19].
+
+#### B. Impact Logic (Donation to Resource Mapping)
+
+The backend translates currency into tangible impact metrics:
+
+  * **Unit Calculation:** The system calculates how many masks or gear sets the donation covers based on current supply costs.
+  * [cite_start]**Totalizer:** A global backend variable tracks total funds raised, which can be called by other modules (like the Live News feed) to show community progress[cite: 123, 129].
+
+-----
+
+### 4\. Technical Specifications
+
 | Component | Backend Requirement |
 | :--- | :--- |
-| **Database Schema** | [cite_start]Add a `reward_balance` field and a `transaction_history` table to the User Profile in Firebase[cite: 96, 101]. |
-| **Cloud Functions** | [cite_start]Create a listener that triggers whenever a report status changes to "Completed"[cite: 96]. |
-| **Security Rules** | [cite_start]Implement server-side validation to ensure coin increments cannot be spoofed by the frontend client[cite: 96]. |
-| **Redemption API** | [cite_start]A secure endpoint that decrements `reward_balance` when the user clicks "Redeem" within the Rewards section[cite: 24, 74]. |
+| **Database Schema** | [cite_start]Create a `donations` collection in **Firebase** containing: `user_id`, `amount`, `timestamp`, and `payment_status`[cite: 18, 125]. |
+| **Security Rules** | [cite_start]Implement **Server-Side Validation** to prevent manual modification of donation amounts within the database[cite: 20]. |
+| **API Endpoints** | `initiatePayment`: Returns a secure checkout URL or token. [cite_start]<br> `verifyPayment`: Validates the transaction signature from the provider[cite: 21, 63]. |
+| **Automated Receipts** | [cite_start]Use a Cloud Function to trigger an automated email or in-app confirmation upon successful transaction[cite: 19]. |
 
----
+-----
 
-### 5. User Workflow (Backend Perspective)
-1.  [cite_start]**Action:** User submits a report or interacts with an IoT bin[cite: 12, 34].
-2.  [cite_start]**Processing:** The **AI/Data Engineer**'s pipeline verifies the action[cite: 87, 101].
-3.  [cite_start]**Validation:** The **Operations Lead** or an automated system marks the task as "Verified"[cite: 89].
-4.  [cite_start]**Credit:** The **Incentive Engine** updates the user’s balance in the database[cite: 74].
-5.  [cite_start]**View:** When the user clicks the existing **Rewards Button**, the frontend calls the `getBalance` API to display the updated "Swachh-Coins"[cite: 24, 96].
+### 5\. Success Metrics
 
----
+  * **Transaction Success Rate:** Percentage of initiated donations that are successfully completed.
+  * [cite_start]**Average Donation Value:** Helping the **Incentive Designer** understand user spending habits for future "tokenomics" updates[cite: 120, 130].
+  * **Fulfillment Accuracy:** Matching total funds raised in the backend with the actual procurement of protective masks for workers.
 
-### 6. Success Metrics
-* **Conversion Rate:** Percentage of "Reports" that lead to a "Reward Redemption."
-* **System Integrity:** Ratio of flagged "Fraudulent Reports" to total reports.
-* [cite_start]**Retention:** Increase in Daily Active Users (DAU) following the backend deployment of Swachh-Coins[cite: 47].
+-----
 
+[cite_start]Does this backend-only structure provide enough detail for your **Member 1 (Full-Stack/Backend)** to begin the API and Firebase integration? [cite: 125]

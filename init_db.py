@@ -88,6 +88,19 @@ def init_db():
     )
     ''')
 
+    # Create Donations Table (Micro-donations for "Buy Us a Mask")
+    cursor.execute('''
+    CREATE TABLE IF NOT EXISTS donations (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id INTEGER,
+        amount REAL NOT NULL,
+        transaction_id TEXT UNIQUE NOT NULL,
+        status TEXT DEFAULT 'pending',
+        timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (user_id) REFERENCES users (id)
+    )
+    ''')
+
     # Seed Initial Data
     # 1. Users
     users = [

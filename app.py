@@ -4,6 +4,7 @@ import sqlite3
 import os
 import requests
 import smtplib
+import uuid
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 from werkzeug.security import generate_password_hash, check_password_hash
@@ -405,6 +406,78 @@ def redeem_reward():
     conn.close()
     
     return jsonify({"success": True, "message": "Reward redeemed successfully!"})
+
+# Donation Engine ("Buy Us a Mask")
+@app.route('/api/donate/initiate', methods=['POST'])
+def initiate_donation():
+    if 'username' not in session:
+        return jsonify({"success": False, "message": "Login required"}), 401
+    
+    data = request.json
+    amount = float(data.get('amount', 0))
+    if amount <= 0:
+        return jsonify({"success": False, "message": "Invalid amount"}), 400
+    
+    transaction_id = str(uuid.uuid4())
+    
+    conn = get_db_connection()
+    user = conn.execute('SELECT id FROM users WHERE username = ?', (session['username'],)).fetchone()
+    
+    conn.execute('INSERT INTO donations (user_id, amount, transaction_id, status) VALUES (?, ?, ?, ?)',
+                 (user['id'], amount, transaction_id, 'pending'))
+    conn.commit()
+    conn.close()
+    
+    # Mocking a payment gateway URL or token
+    return jsonify({
+        "success": True, 
+        "transaction_id": transaction_id,
+        "payment_token": f"PAY-{transaction_id[:8]}"
+    })
+
+@app.route('/api/donate/verify', methods=['POST'])
+def verify_donation():
+    data = request.json
+    transaction_id = data.get('transaction_id')
+    
+    conn = get_db_connection()
+    donation = conn.execute('SELECT * FROM donations WHERE transaction_id = ?', (transaction_id,)).fetchone()
+    
+    if not donation:
+        conn.close()
+        return jsonify({"success": False, "message": "Transaction not found"}), 404
+    
+    # Simulated payment verification
+    conn.execute('UPDATE donations SET status = ? WHERE transaction_id = ?', ('success', transaction_id))
+    
+    # Impact Calculation (1 mask = 20 INR)
+    masks_funded = int(donation['amount'] // 20)
+    
+    # Record as a transaction for user history too
+    conn.execute('INSERT INTO transactions (user_id, amount, type, action) VALUES (?, ?, ?, ?)',
+                 (donation['user_id'], donation['amount'], 'donate', 'buy_a_mask'))
+    
+    conn.commit()
+    conn.close()
+    
+    return jsonify({
+        "success": True, 
+        "message": f"Successfully funded {masks_funded} masks!",
+        "masks_funded": masks_funded
+    })
+
+@app.route('/api/donations/stats', methods=['GET'])
+def get_donation_stats():
+    conn = get_db_connection()
+    total_row = conn.execute("SELECT SUM(amount) FROM donations WHERE status = 'success'").fetchone()
+    total_raised = total_row[0] if total_row[0] else 0
+    total_masks = int(total_raised // 20)
+    conn.close()
+    
+    return jsonify({
+        "total_raised": total_raised,
+        "total_masks": total_masks
+    })
 
 @app.route('/api/leaderboard', methods=['GET'])
 def get_leaderboard():

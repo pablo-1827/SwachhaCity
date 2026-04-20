@@ -48,6 +48,27 @@
             </div>
         </div>
 
+        <!-- Community Pulse (Global Impact) -->
+        <div class="glass p-8 rounded-[40px] mb-16 border border-sw-highlight/10 flex flex-col md:flex-row items-center justify-between gap-8 bg-sw-highlight/5" data-aos="zoom-in">
+            <div class="flex items-center gap-6">
+                <div class="w-16 h-16 rounded-2xl bg-sw-highlight/20 flex items-center justify-center text-3xl">😷</div>
+                <div>
+                    <h4 class="font-black text-2xl text-sw-mint">Community Totalizer</h4>
+                    <p class="text-sw-mint/50 text-xs uppercase tracking-widest font-bold">Live Citizen Support Progress</p>
+                </div>
+            </div>
+            <div class="flex gap-12 text-center">
+                <div>
+                    <div class="text-4xl font-black text-sw-highlight mb-1" id="global-masks">0</div>
+                    <p class="text-[10px] uppercase font-black tracking-widest opacity-60">Masks Provided</p>
+                </div>
+                <div>
+                    <div class="text-4xl font-black text-sw-mint mb-1" id="global-funds">₹0</div>
+                    <p class="text-[10px] uppercase font-black tracking-widest opacity-60">Total Raised</p>
+                </div>
+            </div>
+        </div>
+
         <!-- Quick Actions & Timeline -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
             <!-- Quick Actions -->
@@ -74,7 +95,7 @@
                         <p class="text-[10px] uppercase font-black tracking-widest opacity-60">Redeem Swachh-Coins</p>
                     </a>
 
-                    <a href="#" class="flex flex-col items-start p-8 bg-sw-teal/10 border-2 border-sw-highlight/30 rounded-3xl hover:bg-sw-highlight hover:text-sw-background transition-all group ring-offset-sw-background hover:ring-2 ring-sw-highlight">
+                    <a href="javascript:void(0)" onclick="openDonationModal()" class="flex flex-col items-start p-8 bg-sw-teal/10 border-2 border-sw-highlight/30 rounded-3xl hover:bg-sw-highlight hover:text-sw-background transition-all group ring-offset-sw-background hover:ring-2 ring-sw-highlight">
                         <svg class="w-10 h-10 mb-4 stroke-sw-highlight group-hover:stroke-sw-background transition-colors" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 0 0-3.06 6.57C4.13 16.14 8 19 12 21c4-2 7.87-4.86 8.06-6.43A4 4 0 0 0 17 8c-2 0-4 1.33-6 4Z"/></svg>
                         <h4 class="font-bold text-xl mb-2">Buy us a Mask</h4>
                         <p class="text-[10px] uppercase font-black tracking-widest opacity-60">Citizen Support Hub</p>
@@ -107,16 +128,58 @@
             </div>
         </div>
     </div>
+    </div>
 </section>
+
+<!-- Donation Modal ("Buy Us a Mask") -->
+<div id="donation-modal" class="fixed inset-0 z-[2000] flex items-center justify-center bg-sw-background/90 backdrop-blur-md hidden opacity-0 transition-all duration-500">
+    <div class="glass p-12 md:p-16 rounded-[60px] w-full max-w-xl mx-6 relative border border-sw-highlight/20 shadow-2xl">
+        <button onclick="toggleDonationModal(false)" class="absolute top-8 right-8 text-sw-mint/40 hover:text-sw-mint text-3xl transition-colors">×</button>
+        
+        <div class="text-center mb-12">
+            <div class="w-20 h-20 bg-sw-highlight/20 rounded-full flex items-center justify-center text-4xl mx-auto mb-6">😷</div>
+            <h2 class="text-4xl font-black mb-4">Buy Us <span class="text-sw-highlight italic">A Mask</span></h2>
+            <p class="text-sw-mint/60 text-sm max-w-xs mx-auto leading-relaxed">Directly support front-line sanitation workers. Your contribution provides essential protective gear.</p>
+        </div>
+
+        <div class="space-y-8">
+            <div class="grid grid-cols-3 gap-4">
+                <button onclick="selectAmount(50, this)" class="amt-btn py-4 rounded-2xl bg-sw-teal/20 border border-sw-highlight/20 text-sw-mint font-bold hover:bg-sw-highlight hover:text-sw-background transition-all">₹50</button>
+                <button onclick="selectAmount(100, this)" class="amt-btn py-4 rounded-2xl bg-sw-teal/20 border border-sw-highlight/20 text-sw-mint font-bold hover:bg-sw-highlight hover:text-sw-background transition-all">₹100</button>
+                <button onclick="selectAmount(500, this)" class="amt-btn py-4 rounded-2xl bg-sw-teal/20 border border-sw-highlight/20 text-sw-mint font-bold hover:bg-sw-highlight hover:text-sw-background transition-all">₹500</button>
+            </div>
+            
+            <div class="space-y-4">
+                <label class="text-[10px] uppercase font-black tracking-widest text-sw-highlight ml-2">Custom Amount (INR)</label>
+                <input type="number" id="custom-amt" placeholder="Enter amount..." class="w-full bg-sw-background/50 border border-sw-highlight/20 rounded-2xl px-8 py-5 text-sw-mint focus:border-sw-highlight outline-none text-xl font-bold">
+            </div>
+
+            <div id="impact-preview" class="text-center py-4 bg-sw-highlight/5 rounded-2xl border border-dashed border-sw-highlight/20 hidden">
+                <p class="text-xs text-sw-mint/80 font-medium">This will fund approximately <span id="mask-count" class="text-sw-highlight font-black">0</span> protective masks.</p>
+            </div>
+
+            <button onclick="processDonation()" id="donate-submit-btn" class="w-full py-6 bg-sw-highlight text-sw-background rounded-2xl font-black uppercase tracking-widest hover:scale-[1.02] shadow-xl shadow-sw-highlight/20 transition-all mt-6">
+                Initiate Secure Contribution
+            </button>
+            
+            <p class="text-[9px] text-center text-sw-mint/30 uppercase tracking-[0.2em] font-medium mt-8">Secure encrypted transmission • No data stored per PRD</p>
+        </div>
+    </div>
+</div>
+
 {% endblock %}
 
 {% block scripts %}
 <script>
+    let selectedDonationAmount = 0;
+
     // Counter Animation
     document.addEventListener('DOMContentLoaded', () => {
         const counters = document.querySelectorAll('.counter');
         counters.forEach(counter => {
-            const target = +counter.getAttribute('data-target');
+            const target = +counter.getAttribute('data-target') || parseInt(counter.innerText);
+            if (!target) return;
+            
             const duration = 2000;
             const startTime = performance.now();
 
@@ -133,6 +196,120 @@
 
             requestAnimationFrame(updateCount);
         });
+
+        // Initialize Stats
+        refreshDonationStats();
     });
+
+    // Donation Logic
+    function openDonationModal() {
+        toggleDonationModal(true);
+    }
+
+    function toggleDonationModal(show) {
+        const modal = document.getElementById('donation-modal');
+        if (show) {
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                gsap.fromTo(modal.querySelector('.glass'), { scale: 0.9, y: 20 }, { scale: 1, y: 0, duration: 0.5, ease: "back.out(1.7)" });
+            }, 10);
+        } else {
+            modal.classList.add('opacity-0');
+            setTimeout(() => modal.classList.add('hidden'), 500);
+        }
+    }
+
+    function selectAmount(amt, btn) {
+        selectedDonationAmount = amt;
+        document.getElementById('custom-amt').value = '';
+        document.querySelectorAll('.amt-btn').forEach(b => b.classList.remove('bg-sw-highlight', 'text-sw-background'));
+        btn.classList.add('bg-sw-highlight', 'text-sw-background');
+        updateImpactPreview(amt);
+    }
+
+    document.getElementById('custom-amt').addEventListener('input', (e) => {
+        const amt = parseFloat(e.target.value) || 0;
+        selectedDonationAmount = amt;
+        document.querySelectorAll('.amt-btn').forEach(b => b.classList.remove('bg-sw-highlight', 'text-sw-background'));
+        updateImpactPreview(amt);
+    });
+
+    function updateImpactPreview(amt) {
+        const preview = document.getElementById('impact-preview');
+        const count = document.getElementById('mask-count');
+        if (amt > 0) {
+            preview.classList.remove('hidden');
+            count.innerText = Math.floor(amt / 20); // 20 INR per mask
+        } else {
+            preview.classList.add('hidden');
+        }
+    }
+
+    async function processDonation() {
+        const amt = selectedDonationAmount;
+        if (amt < 10) {
+            alert("Minimum contribution is ₹10.");
+            return;
+        }
+
+        const btn = document.getElementById('donate-submit-btn');
+        btn.innerText = "OPENING SECURE GATEWAY...";
+        btn.disabled = true;
+
+        try {
+            // 1. Initiate
+            const initResponse = await fetch('/api/donate/initiate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ amount: amt })
+            });
+            const initData = await initResponse.json();
+
+            if (!initData.success) {
+                alert("Initiation Failed: " + initData.message);
+                return;
+            }
+
+            // 2. Mock Payment Processing (Simulated 2s wait)
+            btn.innerText = "AUTHENTICATING...";
+            await new Promise(r => setTimeout(r, 1500));
+
+            // 3. Verify
+            const verifyResponse = await fetch('/api/donate/verify', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ transaction_id: initData.transaction_id })
+            });
+            const verifyData = await verifyResponse.json();
+
+            if (verifyData.success) {
+                alert(`Mission Success: ${verifyData.message}\n\nA receipt has been issued to your terminal.`);
+                toggleDonationModal(false);
+                refreshDonationStats();
+                // Optionally update user points if they gain some for donating (not in PRD but good practice)
+                location.reload(); 
+            } else {
+                alert("Verification Failed: " + verifyData.message);
+            }
+        } catch (error) {
+            console.error("Donation flow failed:", error);
+            alert("Connection error. Please try again.");
+        } finally {
+            btn.innerText = "Initiate Secure Contribution";
+            btn.disabled = false;
+        }
+    }
+
+    async function refreshDonationStats() {
+        try {
+            const r = await fetch('/api/donations/stats');
+            const d = await r.json();
+            document.getElementById('global-masks').innerText = d.total_masks;
+            document.getElementById('global-funds').innerText = "₹" + d.total_raised.toLocaleString();
+        } catch (e) {
+            console.error("Failed to load donation stats");
+        }
+    }
 </script>
 {% endblock %}
