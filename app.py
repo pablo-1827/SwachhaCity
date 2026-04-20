@@ -2,6 +2,10 @@ from flask import Flask, render_template, jsonify, request, session, redirect, u
 import random
 import sqlite3
 import os
+import requests
+import smtplib
+from email.mime.text import MIMEText
+from email.mime.multipart import MIMEMultipart
 from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__, template_folder='templates', static_folder='static')
@@ -11,10 +15,67 @@ app.secret_key = 'swachha-city-premium-secret-123'
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(BASE_DIR, 'swachhacity.db')
 
+# Abstract API - Email Verification
+ABSTRACT_API_KEY = '0a342aee94bb3277539a86a851b5287c'
+
+# SMTP Configuration (Update these with your credentials)
+SMTP_SERVER = "smtp.gmail.com"
+SMTP_PORT = 587
+SMTP_USER = "your-email@gmail.com"  # e.g., 'swachhacity@gmail.com'
+SMTP_PASSWORD = "your-app-password" # Use a Gmail App Password, not regular password
+SMTP_FROM = "Swachha City <your-email@gmail.com>"
+
 def get_db_connection():
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
     return conn
+
+def verify_email_quality(email):
+    """Verify email quality using Abstract API."""
+    if not ABSTRACT_API_KEY: return True
+    try:
+        url = f"https://emailvalidation.abstractapi.com/v1/?api_key={ABSTRACT_API_KEY}&email={email}"
+        response = requests.get(url, timeout=10)
+        data = response.json()
+        if not data.get('is_valid_format', {}).get('value', True): return False, "Invalid format"
+        if data.get('is_disposable_email', {}).get('value', False): return False, "Disposable email blocked"
+        if data.get('deliverability') == 'UNDELIVERABLE': return False, "Email undeliverable"
+        if float(data.get('quality_score', 0.5)) < 0.3: return False, "Low quality email"
+        return True, "Valid"
+    except:
+        return True, "Check skipped"
+
+def send_otp_email(target_email, otp):
+    """Sends OTP via SMTP."""
+    if SMTP_USER == "your-email@gmail.com":
+        print(f"⚠️ SMTP not configured. OTP for {target_email} is {otp} (Terminal fallback)")
+        return False
+
+    try:
+        msg = MIMEMultipart()
+        msg['From'] = SMTP_FROM
+        msg['To'] = target_email
+        msg['Subject'] = f"Your Swachha City Verification Code: {otp}"
+
+        body = f"""
+        <h2>Welcome to Swachha City!</h2>
+        <p>Your verification code is: <strong>{otp}</strong></p>
+        <p>This code will expire in 10 minutes. Please do not share it with anyone.</p>
+        <br>
+        <p>Best Regards,<br>The Swachha City Team</p>
+        """
+        msg.attach(MIMEText(body, 'html'))
+
+        with smtplib.SMTP(SMTP_SERVER, SMTP_PORT) as server:
+            server.starttls()
+            server.login(SMTP_USER, SMTP_PASSWORD)
+            server.send_message(msg)
+        
+        print(f"✅ OTP email sent successfully to {target_email}")
+        return True
+    except Exception as e:
+        print(f"❌ Failed to send OTP email: {e}")
+        return False
 
 @app.route('/')
 def home():
@@ -64,12 +125,25 @@ def api_login():
 def dashboard():
     if 'username' not in session:
         return redirect(url_for('login'))
-    return render_template('dashboard.html', role=session.get('role', 'citizen'))
+    
+    conn = get_db_connection()
+    user = conn.execute('SELECT points FROM users WHERE username = ?', (session['username'],)).fetchone()
+    conn.close()
+    
+    return render_template('dashboard.html', 
+                          role=session.get('role', 'citizen'),
+                          user_points=user['points'] if user else 0)
 
 @app.route('/api/signup/step1', methods=['POST'])
 def signup_step1():
     data = request.json
     username = data.get('username')
+    email = data.get('email', '').lower()
+    
+    # Step 0: Email Verification
+    is_valid, msg = verify_email_quality(email)
+    if not is_valid:
+        return jsonify({"success": False, "message": f"Email Check Failed: {msg}"}), 400
     
     conn = get_db_connection()
     user = conn.execute('SELECT 1 FROM users WHERE username = ?', (username,)).fetchone()
@@ -78,7 +152,10 @@ def signup_step1():
     if user:
         return jsonify({"success": False, "message": "Username already exists"}), 400
     
-    otp = "1234"
+    otp = str(random.randint(1000, 9999))
+    
+    # Send actual email
+    send_otp_email(email, otp)
     
     conn = get_db_connection()
     conn.execute('''
@@ -211,7 +288,7 @@ def api_join_drive():
     drive_id = request.json.get('drive_id')
     
     conn = get_db_connection()
-    user = conn.execute('SELECT id FROM users WHERE username = ?', (session['username'],)).fetchone()
+    user_id_row = conn.execute('SELECT id FROM users WHERE username = ?', (session['username'],)).fetchone()
     drive = conn.execute('SELECT max_participants FROM drives WHERE id = ?', (drive_id,)).fetchone()
     
     if not drive:
@@ -225,11 +302,17 @@ def api_join_drive():
         return jsonify({"success": False, "message": "Drive is full"}), 400
         
     try:
-        conn.execute('INSERT INTO participations (user_id, drive_id) VALUES (?, ?)', (user['id'], drive_id))
+        conn.execute('INSERT INTO participations (user_id, drive_id) VALUES (?, ?)', (user_id_row['id'], drive_id))
         conn.commit()
+        
         # Add points to user for participating
-        conn.execute('UPDATE users SET points = points + 10 WHERE id = ?', (user['id'],))
+        amount = 10
+        conn.execute('UPDATE users SET points = points + ? WHERE id = ?', (amount, user_id_row['id']))
+        # Record transaction
+        conn.execute('INSERT INTO transactions (user_id, amount, type, action) VALUES (?, ?, ?, ?)',
+                     (user_id_row['id'], amount, 'earn', 'drive_joined'))
         conn.commit()
+        
         success = True
         message = "Successfully joined the drive!"
     except sqlite3.IntegrityError:
@@ -238,6 +321,90 @@ def api_join_drive():
     
     conn.close()
     return jsonify({"success": success, "message": message})
+
+# Rewards & Reporting Engine
+@app.route('/rewards')
+def rewards_page():
+    if 'username' not in session:
+        return redirect(url_for('login'))
+    return render_template('rewards.html')
+
+@app.route('/api/user/rewards', methods=['GET'])
+def get_user_rewards():
+    if 'username' not in session:
+        return jsonify({"success": False, "message": "Login required"}), 401
+    
+    conn = get_db_connection()
+    user = conn.execute('SELECT id, points FROM users WHERE username = ?', (session['username'],)).fetchone()
+    
+    if not user:
+        conn.close()
+        return jsonify({"success": False, "message": "User not found"}), 404
+        
+    transactions = [dict(row) for row in conn.execute(
+        'SELECT * FROM transactions WHERE user_id = ? ORDER BY timestamp DESC', (user['id'],)
+    ).fetchall()]
+    
+    conn.close()
+    return jsonify({
+        "success": True, 
+        "points": user['points'],
+        "transactions": transactions
+    })
+
+@app.route('/api/reports', methods=['POST'])
+def submit_report():
+    if 'username' not in session:
+        return jsonify({"success": False, "message": "Login required"}), 401
+    
+    data = request.json
+    conn = get_db_connection()
+    user = conn.execute('SELECT id FROM users WHERE username = ?', (session['username'],)).fetchone()
+    
+    cursor = conn.cursor()
+    cursor.execute('''
+        INSERT INTO reports (user_id, category, area, address, description, status)
+        VALUES (?, ?, ?, ?, ?, ?)
+    ''', (user['id'], data.get('category'), data.get('area'), data.get('address'), data.get('description'), 'pending'))
+    
+    report_id = cursor.lastrowid
+    
+    # Auto-verify for demonstration (In real app, this would be AI/Admin verified)
+    # Give +50 Swachh-Coins as per PRD
+    amount = 50
+    conn.execute('UPDATE users SET points = points + ? WHERE id = ?', (amount, user['id']))
+    conn.execute('INSERT INTO transactions (user_id, amount, type, action) VALUES (?, ?, ?, ?)',
+                 (user['id'], amount, 'earn', 'report_verified'))
+    
+    conn.commit()
+    conn.close()
+    
+    return jsonify({"success": True, "message": "Report submitted and verified!", "report_id": report_id})
+
+@app.route('/api/redeem', methods=['POST'])
+def redeem_reward():
+    if 'username' not in session:
+        return jsonify({"success": False, "message": "Login required"}), 401
+    
+    data = request.json
+    item_id = data.get('item_id')
+    cost = data.get('cost', 0)
+    
+    conn = get_db_connection()
+    user = conn.execute('SELECT id, points FROM users WHERE username = ?', (session['username'],)).fetchone()
+    
+    if user['points'] < cost:
+        conn.close()
+        return jsonify({"success": False, "message": "Insufficient Swachh-Coins"}), 400
+        
+    conn.execute('UPDATE users SET points = points - ? WHERE id = ?', (cost, user['id']))
+    conn.execute('INSERT INTO transactions (user_id, amount, type, action) VALUES (?, ?, ?, ?)',
+                 (user['id'], cost, 'redeem', f'redeemed_{item_id}'))
+    
+    conn.commit()
+    conn.close()
+    
+    return jsonify({"success": True, "message": "Reward redeemed successfully!"})
 
 @app.route('/api/leaderboard', methods=['GET'])
 def get_leaderboard():

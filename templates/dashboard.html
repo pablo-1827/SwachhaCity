@@ -29,8 +29,8 @@
             <div class="glass p-10 rounded-[40px] relative overflow-hidden group" data-aos="fade-up">
                 <div class="absolute -right-4 -top-4 w-32 h-32 bg-sw-highlight/5 rounded-full blur-3xl group-hover:bg-sw-highlight/10 transition-colors"></div>
                 <h3 class="text-sw-highlight font-black uppercase tracking-widest text-xs mb-8">Impact Score</h3>
-                <div class="text-7xl font-black mb-4 counter" data-target="1280">0</div>
-                <p class="text-sw-mint/60 text-sm leading-relaxed">Grams of carbon offset through verified waste segregation this month.</p>
+                <div class="text-7xl font-black mb-4 counter" id="dash-points">{{ user_points if user_points else 0 }}</div>
+                <p class="text-sw-mint/60 text-sm leading-relaxed">Verified environment impact points earned through civic action.</p>
             </div>
 
             <!-- Reported Sites -->
@@ -67,10 +67,11 @@
                         <p class="text-[10px] uppercase font-black tracking-widest opacity-60">Civic mobilization</p>
                     </a>
 
-                    <a href="#" class="flex flex-col items-start p-8 bg-sw-teal/20 border border-sw-highlight/10 rounded-3xl hover:bg-sw-highlight hover:text-sw-background transition-all group">
+                    <a href="/rewards" class="flex flex-col items-start p-8 bg-sw-teal/20 border border-sw-highlight/10 rounded-3xl hover:bg-sw-highlight hover:text-sw-background transition-all group overflow-hidden relative">
+                        <div class="absolute top-4 right-4 text-sw-highlight/40 font-black text-2xl group-hover:text-sw-background/40 transition-colors">{{ user_points if user_points else 0 }} SC</div>
                         <svg class="w-10 h-10 mb-4 stroke-sw-highlight group-hover:stroke-sw-background transition-colors" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg>
                         <h4 class="font-bold text-xl mb-2">Rewards</h4>
-                        <p class="text-[10px] uppercase font-black tracking-widest opacity-60">Leaderboard & rankings</p>
+                        <p class="text-[10px] uppercase font-black tracking-widest opacity-60">Redeem Swachh-Coins</p>
                     </a>
 
                     <a href="#" class="flex flex-col items-start p-8 bg-sw-teal/10 border-2 border-sw-highlight/30 rounded-3xl hover:bg-sw-highlight hover:text-sw-background transition-all group ring-offset-sw-background hover:ring-2 ring-sw-highlight">

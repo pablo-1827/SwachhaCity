@@ -1,0 +1,56 @@
+## Product Requirements Document (PRD): Swachha City Rewards Logic
+
+This document outlines the backend integration of the **Incentive Engine** into the existing "Rewards" button. [cite_start]The goal is to implement the "Swachh-Coins" system without altering the current frontend or UI[cite: 23, 24].
+
+---
+
+### 1. Feature Overview
+[cite_start]The rewards feature transition Swachha City from a reporting tool to an actionable ecosystem by gamifying citizen participation[cite: 18, 23]. [cite_start]Users earn digital tokens ("Swachh-Coins") for verified actions, which are tracked and managed via the backend logic connected to the existing Rewards button[cite: 24].
+
+### 2. Objectives
+* [cite_start]**Encourage Engagement:** Provide a tangible reason for users to report littering or use smart bins[cite: 23].
+* [cite_start]**Data Integrity:** Ensure coins are only awarded for "verified" reports to prevent system abuse[cite: 24].
+* [cite_start]**Sustainability:** Establish a "tokenomics" framework that balances coin distribution with available rewards[cite: 74, 91].
+
+---
+
+### 3. Backend Logic & Tokenomics
+[cite_start]The core of this feature is an automated **Incentive Engine** handled by the Strategy/AI and Backend members of the team[cite: 91, 100, 101].
+
+#### A. Earning Logic (The "Trigger" System)
+Coins are credited to the user's UUID (Unique User ID) based on the following triggers:
+* **Verified Report:** +50 Swachh-Coins. [cite_start]Triggered when a geo-tagged photo report is marked "Resolved" by city officials or verified by AI waste sorting[cite: 12, 19].
+* **Proper Disposal:** +10 Swachh-Coins. [cite_start]Triggered when an IoT-enabled smart bin detects a deposit and identifies the user via the app[cite: 26, 34].
+* **Community Milestone:** +100 Swachh-Coins. [cite_start]Triggered if a user's ward reaches the top of the "Cleanliness Score" leaderboard[cite: 29].
+
+#### B. Verification Layer
+To prevent "fake reporting," the backend must cross-reference:
+* [cite_start]**GPS Coordinated Logic:** Matches the user's location with known "dirty hotspots" on the Heat Map[cite: 13, 40].
+* [cite_start]**Image Recognition:** Uses the AI classification model (TensorFlow Lite) to verify that the uploaded image actually contains waste before initiating the reward trigger[cite: 45, 101].
+
+---
+
+### 4. Technical Integration (API & Database)
+| Component | Backend Requirement |
+| :--- | :--- |
+| **Database Schema** | [cite_start]Add a `reward_balance` field and a `transaction_history` table to the User Profile in Firebase[cite: 96, 101]. |
+| **Cloud Functions** | [cite_start]Create a listener that triggers whenever a report status changes to "Completed"[cite: 96]. |
+| **Security Rules** | [cite_start]Implement server-side validation to ensure coin increments cannot be spoofed by the frontend client[cite: 96]. |
+| **Redemption API** | [cite_start]A secure endpoint that decrements `reward_balance` when the user clicks "Redeem" within the Rewards section[cite: 24, 74]. |
+
+---
+
+### 5. User Workflow (Backend Perspective)
+1.  [cite_start]**Action:** User submits a report or interacts with an IoT bin[cite: 12, 34].
+2.  [cite_start]**Processing:** The **AI/Data Engineer**'s pipeline verifies the action[cite: 87, 101].
+3.  [cite_start]**Validation:** The **Operations Lead** or an automated system marks the task as "Verified"[cite: 89].
+4.  [cite_start]**Credit:** The **Incentive Engine** updates the user’s balance in the database[cite: 74].
+5.  [cite_start]**View:** When the user clicks the existing **Rewards Button**, the frontend calls the `getBalance` API to display the updated "Swachh-Coins"[cite: 24, 96].
+
+---
+
+### 6. Success Metrics
+* **Conversion Rate:** Percentage of "Reports" that lead to a "Reward Redemption."
+* **System Integrity:** Ratio of flagged "Fraudulent Reports" to total reports.
+* [cite_start]**Retention:** Increase in Daily Active Users (DAU) following the backend deployment of Swachh-Coins[cite: 47].
+

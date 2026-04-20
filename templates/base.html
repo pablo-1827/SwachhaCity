@@ -74,7 +74,6 @@
             <li><a href="/" class="nav-link text-sm font-semibold text-sw-highlight hover:text-sw-mint transition-all">Home</a></li>
             <li><a href="/solutions" class="nav-link text-sm font-semibold text-sw-highlight hover:text-sw-mint transition-all">Solutions</a></li>
             <li><a href="/map" class="nav-link text-sm font-semibold text-sw-highlight hover:text-sw-mint transition-all">Live AQI</a></li>
-            <li><a href="/drives" class="nav-link text-sm font-semibold text-sw-highlight hover:text-sw-mint transition-all">Community Hub</a></li>
         </ul>
         <div class="flex gap-4 items-center">
             {% if session.username %}
@@ -315,8 +314,40 @@
         if (document.getElementById('global-report-form')) {
             document.getElementById('global-report-form').addEventListener('submit', async (e) => {
                 e.preventDefault();
-                alert("Intelligence Transmitted. Verification ID: #SW-" + Math.floor(Math.random()*10000));
-                toggleReportModal(false);
+                const btn = e.target.querySelector('button[type="submit"]');
+                const originalText = btn.innerText;
+                btn.innerText = "TRANSMITTING...";
+                btn.disabled = true;
+
+                const reportData = {
+                    category: document.getElementById('rep-cat').value,
+                    area: document.getElementById('rep-area').value,
+                    address: document.getElementById('rep-addr').value,
+                    description: document.getElementById('rep-desc').value
+                };
+
+                try {
+                    const response = await fetch('/api/reports', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(reportData)
+                    });
+                    const d = await response.json();
+                    
+                    if (d.success) {
+                        alert("Intelligence Transmitted. Verification ID: #SW-" + d.report_id + "\n\n+50 Swachh-Coins added to your ledger!");
+                        toggleReportModal(false);
+                        // Refresh rewards data if we are on the rewards page
+                        if (typeof fetchRewardsData === 'function') fetchRewardsData();
+                    } else {
+                        alert("Transmission Failed: " + d.message);
+                    }
+                } catch (error) {
+                    console.error("Report submission failed:", error);
+                } finally {
+                    btn.innerText = originalText;
+                    btn.disabled = false;
+                }
             });
         }
     </script>

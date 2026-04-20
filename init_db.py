@@ -59,6 +59,35 @@ def init_db():
     )
     ''')
 
+    # Create Reports Table
+    cursor.execute('''
+    CREATE TABLE IF NOT EXISTS reports (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id INTEGER,
+        category TEXT NOT NULL,
+        area TEXT NOT NULL,
+        address TEXT,
+        description TEXT,
+        media_path TEXT,
+        status TEXT DEFAULT 'pending',
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (user_id) REFERENCES users (id)
+    )
+    ''')
+
+    # Create Transactions Table
+    cursor.execute('''
+    CREATE TABLE IF NOT EXISTS transactions (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id INTEGER,
+        amount INTEGER NOT NULL,
+        type TEXT NOT NULL,
+        action TEXT NOT NULL,
+        timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (user_id) REFERENCES users (id)
+    )
+    ''')
+
     # Seed Initial Data
     # 1. Users
     users = [
@@ -77,10 +106,13 @@ def init_db():
     drives = [
         ('Mutha Riverfront Cleanup', 'Massive cleanup drive at the Mutha river banks to remove plastic waste and industrial debris.', 
          'Mutha River, Shivajinagar', 18.5306, 73.8474, '2026-04-15', '07:00 AM', 'Pune Green Enforcers', 
-         'https://images.unsplash.com/photo-1618477247222-ac40d2447402?auto=format&fit=crop&q=80&w=1000', 'upcoming', 50),
+         '/static/images/mula_mutha_riverfront.jpg', 'upcoming', 50),
         ('Baner Hill Plantation', 'Planting native tree species to restore the green cover of Baner Hills.', 
          'Baner Hill, Pune', 18.5597, 73.7799, '2026-04-20', '08:30 AM', 'EcoGuardians Pune', 
-         'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=1000', 'upcoming', 100)
+         'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=1000', 'upcoming', 100),
+        ('Zero-Waste Awareness', 'Educational workshop and community waste sorting operation.', 
+         'Kharadi IT Park, Pune', 18.5510, 73.9350, '2026-04-25', '10:00 AM', 'EcoGuardians Pune', 
+         '/static/images/zero_waste_awareness.jpg', 'upcoming', 80)
     ]
 
     cursor.execute('SELECT COUNT(*) FROM drives')
