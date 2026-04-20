@@ -250,58 +250,6 @@ h1, h2, h3, h4 {
     will-change: transform, opacity, color, text-shadow;
 }
 
-/* Civic Game Styles */
-#game-container {
-    background: radial-gradient(circle at center, var(--sw-deep), var(--sw-background));
-    touch-action: none;
-}
-
-.game-item {
-    position: absolute;
-    width: 80px;
-    height: 80px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 3rem;
-    cursor: grab;
-    z-index: 20;
-    user-select: none;
-    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.4));
-    will-change: transform;
-}
-
-.game-item:active {
-    cursor: grabbing;
-    transform: scale(1.2);
-}
-
-.game-bin.active {
-    transform: scale(1.15);
-    background: rgba(142, 182, 155, 0.2) !important;
-    border-color: var(--sw-mint) !important;
-    box-shadow: 0 0 40px rgba(142, 182, 155, 0.4);
-}
-
-.game-bin.correct {
-    animation: bin-correct 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.game-bin.wrong {
-    animation: bin-wrong 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97);
-}
-
-@keyframes bin-correct {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.2); background: rgba(142, 182, 155, 0.4); }
-}
-
-@keyframes bin-wrong {
-    0%, 100% { transform: translateX(0); }
-    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); background: rgba(255, 60, 60, 0.2); }
-    20%, 40%, 60%, 80% { transform: translateX(5px); }
-}
-
 /* Map Popup & WHO Panel Styling */
 .leaflet-popup-content-wrapper {
     background: rgba(255, 255, 255, 1) !important;
