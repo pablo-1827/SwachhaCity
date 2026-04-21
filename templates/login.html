@@ -9,7 +9,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 2rem;
+        padding: 8rem 2rem 4rem 2rem;
     }
     .login-inner {
         width: 100%;
@@ -76,11 +76,11 @@
 {% endblock %}
 
 {% block content %}
-<div class="login-wrapper">
+<div class="login-wrapper" id="login-dismiss-overlay">
     <div class="login-inner glass p-10 rounded-[40px]">
         <div class="text-center mb-8">
-            <h2 class="text-4xl font-black mb-2">Welcome Back</h2>
-            <p class="text-sw-highlight font-bold uppercase tracking-widest text-xs">Access your eco-dashboard</p>
+            <h2 class="text-4xl font-black mb-2">{{ t('welcome_back') }}</h2>
+            <p class="text-sw-highlight font-bold uppercase tracking-widest text-xs">{{ t('eco_desc') }}</p>
         </div>
 
         <!-- Google Login -->
@@ -91,43 +91,43 @@
                 <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.13-1.57.38-2.29V6.62h-4c-.83 1.63-1.3 3.52-1.3 5.38s.47 3.75 1.3 5.38l4-3.09z"/>
                 <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0 7.565 0 3.515 2.7 1.525 6.62l4 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
             </svg>
-            <span class="font-bold text-sw-mint tracking-wider group-hover:text-sw-highlight transition-colors">Continue with Google</span>
+            <span class="font-bold text-sw-mint tracking-wider group-hover:text-sw-highlight transition-colors">{{ t('cont_google') }}</span>
         </button>
 
         <div class="flex items-center gap-4 mb-6">
             <div class="h-px bg-sw-highlight/20 flex-1"></div>
-            <span class="text-[10px] uppercase font-black tracking-widest text-sw-highlight/50">OR CONTINUE WITH</span>
+            <span class="text-[10px] uppercase font-black tracking-widest text-sw-highlight/50">{{ t('or_continue') }}</span>
             <div class="h-px bg-sw-highlight/20 flex-1"></div>
         </div>
 
         <!-- Login Tabs -->
         <div class="flex gap-2 mb-8 bg-sw-background/50 p-2 rounded-2xl border border-sw-highlight/10">
-            <button onclick="switchTab('email')" id="tab-email" class="flex-1 py-3 bg-sw-highlight text-sw-background rounded-xl text-xs font-black uppercase tracking-widest transition-all shadow-md">Email</button>
-            <button onclick="switchTab('phone')" id="tab-phone" class="flex-1 py-3 text-sw-highlight hover:text-sw-mint rounded-xl text-xs font-black uppercase tracking-widest transition-all">Mobile OTP</button>
+            <button onclick="switchTab('email')" id="tab-email" class="flex-1 py-3 bg-sw-highlight text-sw-background rounded-xl text-xs font-black uppercase tracking-widest transition-all shadow-md">{{ t('email_tab') }}</button>
+            <button onclick="switchTab('phone')" id="tab-phone" class="flex-1 py-3 text-sw-highlight hover:text-sw-mint rounded-xl text-xs font-black uppercase tracking-widest transition-all">{{ t('mobile_tab') }}</button>
         </div>
 
         <!-- Email/Password Login Form -->
         <form id="email-login-form" class="space-y-6 tab-content active" onsubmit="handleEmailLogin(event)">
             <div class="input-group">
                 <input type="text" id="email-user" class="input-field" placeholder=" " required>
-                <label for="email-user" class="input-label">Username / Email</label>
+                <label for="email-user" class="input-label">{{ t('user_email_label') }}</label>
             </div>
             
             <div class="input-group">
                 <input type="password" id="email-pass" class="input-field" placeholder=" " required>
-                <label for="email-pass" class="input-label">Password</label>
+                <label for="email-pass" class="input-label">{{ t('password_label') }}</label>
             </div>
 
             <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest text-sw-highlight/70 pb-2">
                 <label class="flex items-center gap-2 cursor-pointer hover:text-sw-highlight transition-colors">
                     <input type="checkbox" class="accent-sw-highlight">
-                    Remember Me
+                    {{ t('remember_me') }}
                 </label>
-                <a href="javascript:alert('Password reset link sent to your registered email.')" class="hover:text-sw-mint transition-colors underline underline-offset-4">Forgot Key?</a>
+                <a href="javascript:alert('Password reset link sent to your registered email.')" class="hover:text-sw-mint transition-colors underline underline-offset-4">{{ t('forgot_key') }}</a>
             </div>
 
             <button id="btn-email-submit" type="submit" class="w-full btn-premium btn-primary py-4 text-sm relative overflow-hidden">
-                <span class="btn-text">Authenticate</span>
+                <span class="btn-text">{{ t('authenticate') }}</span>
                 <span class="loader hidden absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">...</span>
             </button>
         </form>
@@ -136,19 +136,19 @@
         <div id="phone-login-form" class="tab-content space-y-4">
             <!-- Step 1: Phone -->
             <div id="phone-step-1" class="space-y-6">
-                <p class="text-sw-mint/60 text-xs text-center px-4">Enter your registered mobile number attached to your citizenship.</p>
+                <p class="text-sw-mint/60 text-xs text-center px-4">{{ t('phone_desc') }}</p>
                 <div class="input-group">
                     <input type="tel" id="phone-input" class="input-field text-xl tracking-wider" placeholder=" " required>
-                    <label for="phone-input" class="input-label">Mobile Number</label>
+                    <label for="phone-input" class="input-label">{{ t('mobile_number') }}</label>
                 </div>
                 <button type="button" onclick="requestOTP()" id="btn-request-otp" class="w-full py-4 bg-sw-teal/60 border border-sw-highlight/30 text-sw-mint rounded-2xl font-black uppercase tracking-widest hover:bg-sw-highlight hover:text-sw-background hover:scale-105 transition-all shadow-xl relative">
-                    <span class="btn-text">Send Secure Code</span>
+                    <span class="btn-text">{{ t('send_secure_code') }}</span>
                 </button>
             </div>
             
             <!-- Step 2: OTP Verify -->
             <div id="phone-step-2" class="hidden space-y-6">
-                <p class="text-sw-mint/80 text-xs text-center font-medium">Verification sent to <br><span id="display-phone" class="text-sw-highlight font-black text-sm tracking-widest mt-1 block"></span></p>
+                <p class="text-sw-mint/80 text-xs text-center font-medium">{{ t('verif_sent_to') }} <br><span id="display-phone" class="text-sw-highlight font-black text-sm tracking-widest mt-1 block"></span></p>
                 
                 <div class="flex justify-center gap-3">
                     <input class="w-14 h-16 bg-sw-background/50 border border-sw-highlight/20 rounded-2xl text-center text-2xl font-black text-sw-highlight focus:border-sw-mint outline-none otp-box shadow-inner" type="text" maxlength="1">
@@ -158,20 +158,20 @@
                 </div>
 
                 <div class="flex gap-4">
-                    <button onclick="goBackPhone()" class="py-4 px-6 bg-sw-background/50 border border-sw-highlight/20 text-sw-highlight rounded-2xl font-black uppercase tracking-widest hover:bg-sw-highlight/10 transition-all text-xs">Back</button>
+                    <button onclick="goBackPhone()" class="py-4 px-6 bg-sw-background/50 border border-sw-highlight/20 text-sw-highlight rounded-2xl font-black uppercase tracking-widest hover:bg-sw-highlight/10 transition-all text-xs">{{ t('back_btn') }}</button>
                     <button onclick="verifyOTP()" id="btn-verify-otp" class="flex-1 py-4 bg-sw-highlight text-sw-background rounded-2xl font-black uppercase tracking-widest hover:scale-105 transition-all shadow-xl shadow-sw-highlight/20 text-xs relative">
-                        <span class="btn-text">Verify Identity</span>
+                        <span class="btn-text">{{ t('verify_identity') }}</span>
                     </button>
                 </div>
                 
-                <p class="text-center mt-4 text-[10px] uppercase font-bold text-sw-mint/40 hover:text-sw-mint cursor-pointer transition-colors tracking-widest">Resend Code</p>
+                <p class="text-center mt-4 text-[10px] uppercase font-bold text-sw-mint/40 hover:text-sw-mint cursor-pointer transition-colors tracking-widest">{{ t('resend_code') }}</p>
             </div>
         </div>
 
         <div class="mt-8 text-center">
             <p class="text-sw-mint/60 text-[10px] uppercase font-bold tracking-widest">
-                Don't have an account? 
-                <a href="/signup" class="text-sw-highlight hover:text-sw-mint transition-all ml-1 underline underline-offset-4 decoration-sw-highlight/30">Register Now</a>
+                {{ t('dont_have_acc') }} 
+                <a href="/signup" class="text-sw-highlight hover:text-sw-mint transition-all ml-1 underline underline-offset-4 decoration-sw-highlight/30">{{ t('register_now') }}</a>
             </p>
         </div>
     </div>
@@ -214,7 +214,7 @@
         const btn = document.getElementById('btn-email-submit');
         const text = btn.querySelector('.btn-text');
         
-        text.innerText = "Verifying...";
+        text.innerText = "{{ t('verifying_msg') }}";
         const username = document.getElementById('email-user').value;
         const password = document.getElementById('email-pass').value;
 
@@ -227,11 +227,11 @@
 
             const result = await response.json();
             if (result.success) {
-                text.innerText = "Authorized.";
+                text.innerText = "{{ t('authorized_msg') }}";
                 setTimeout(() => window.location.href = result.redirect, 300);
             } else {
                 alert(result.message || 'Verification failed. Denying access.');
-                text.innerText = "Authenticate";
+                text.innerText = "{{ t('authenticate') }}";
             }
         } catch (error) {
             alert('Grid connection error. Trace: ' + error.message);
@@ -248,7 +248,7 @@
         }
         
         const btn = document.getElementById('btn-request-otp');
-        btn.querySelector('.btn-text').innerText = "Sending...";
+        btn.querySelector('.btn-text').innerText = "{{ t('sending_msg') }}";
         
         // Simulate API call for sending SMS
         setTimeout(() => {
@@ -256,7 +256,7 @@
             document.getElementById('phone-step-1').classList.add('hidden');
             document.getElementById('phone-step-2').classList.remove('hidden');
             document.querySelector('.otp-box').focus();
-            btn.querySelector('.btn-text').innerText = "Send Secure Code";
+            btn.querySelector('.btn-text').innerText = "{{ t('send_secure_code') }}";
         }, 1000);
     }
 
@@ -271,7 +271,7 @@
         }
 
         const btn = document.getElementById('btn-verify-otp');
-        btn.querySelector('.btn-text').innerText = "Verifying...";
+        btn.querySelector('.btn-text').innerText = "{{ t('verifying_msg') }}";
         
         // Simulate backend token verification
         setTimeout(() => {
@@ -317,5 +317,11 @@
             window.location.href = "/dashboard";
         }
     }
+    // Dismiss on background click
+    document.getElementById('login-dismiss-overlay').addEventListener('click', function(e) {
+        if (e.target === this) {
+            window.location.href = '/';
+        }
+    });
 </script>
 {% endblock %}

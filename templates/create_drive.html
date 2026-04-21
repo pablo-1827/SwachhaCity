@@ -13,8 +13,8 @@
 <section class="section-container relative !min-h-screen pt-40 pb-20">
     <div class="max-w-4xl mx-auto px-6 w-full">
         <div class="text-center mb-16" data-aos="fade-down">
-            <h2 class="text-5xl font-black mb-4">Organize <span class="text-sw-highlight italic">Action</span></h2>
-            <p class="text-sw-mint/60">Define the parameters for your environmental cleanup mobilization.</p>
+            <h2 class="text-5xl font-black mb-4">{{ t('organize_action') | replace('Action', '<span class="text-sw-highlight italic">Action</span>') | safe }}</h2>
+            <p class="text-sw-mint/60">{{ t('drive_params_desc') }}</p>
         </div>
 
         <div class="glass p-12 md:p-16 rounded-[60px] relative overflow-hidden" data-aos="fade-up">
@@ -22,33 +22,33 @@
                 <!-- Title & Banner -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div class="space-y-2">
-                        <label class="text-[10px] uppercase font-black tracking-widest text-sw-highlight">Drive Title</label>
+                        <label class="text-[10px] uppercase font-black tracking-widest text-sw-highlight">{{ t('drive_title_label') }}</label>
                         <input type="text" id="drive-title" required placeholder="e.g., Pashan Lake Cleanup" class="w-full bg-sw-background/50 border border-sw-highlight/20 rounded-2xl px-6 py-4 text-sw-mint focus:border-sw-highlight outline-none transition-all">
                     </div>
                     <div class="space-y-2">
-                        <label class="text-[10px] uppercase font-black tracking-widest text-sw-highlight">Banner Image URL</label>
+                        <label class="text-[10px] uppercase font-black tracking-widest text-sw-highlight">{{ t('banner_url') }}</label>
                         <input type="url" id="drive-image" placeholder="https://..." class="w-full bg-sw-background/50 border border-sw-highlight/20 rounded-2xl px-6 py-4 text-sw-mint focus:border-sw-highlight outline-none transition-all">
                     </div>
                 </div>
 
                 <!-- Description -->
                 <div class="space-y-2">
-                    <label class="text-[10px] uppercase font-black tracking-widest text-sw-highlight">Mission Intelligence (Description)</label>
-                    <textarea id="drive-desc" rows="4" required placeholder="Describe the goals, meeting point, and what participants should bring..." class="w-full bg-sw-background/50 border border-sw-highlight/20 rounded-2xl px-6 py-4 text-sw-mint focus:border-sw-highlight outline-none resize-none transition-all"></textarea>
+                    <label class="text-[10px] uppercase font-black tracking-widest text-sw-highlight">{{ t('mission_intel') }}</label>
+                    <textarea id="drive-desc" rows="4" required placeholder="{{ t('mission_placeholder') }}" class="w-full bg-sw-background/50 border border-sw-highlight/20 rounded-2xl px-6 py-4 text-sw-mint focus:border-sw-highlight outline-none resize-none transition-all"></textarea>
                 </div>
 
                 <!-- Date, Time & Max Participants -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                     <div class="space-y-2">
-                        <label class="text-[10px] uppercase font-black tracking-widest text-sw-highlight">Date</label>
+                        <label class="text-[10px] uppercase font-black tracking-widest text-sw-highlight">{{ t('date_label') }}</label>
                         <input type="date" id="drive-date" required class="w-full bg-sw-background/50 border border-sw-highlight/20 rounded-2xl px-6 py-4 text-sw-mint focus:border-sw-highlight outline-none transition-all">
                     </div>
                     <div class="space-y-2">
-                        <label class="text-[10px] uppercase font-black tracking-widest text-sw-highlight">Time</label>
+                        <label class="text-[10px] uppercase font-black tracking-widest text-sw-highlight">{{ t('time_label') }}</label>
                         <input type="time" id="drive-time" required class="w-full bg-sw-background/50 border border-sw-highlight/20 rounded-2xl px-6 py-4 text-sw-mint focus:border-sw-highlight outline-none transition-all">
                     </div>
                     <div class="space-y-2">
-                        <label class="text-[10px] uppercase font-black tracking-widest text-sw-highlight">Max Participants</label>
+                        <label class="text-[10px] uppercase font-black tracking-widest text-sw-highlight">{{ t('max_limit') }}</label>
                         <input type="number" id="drive-max" value="50" min="5" class="w-full bg-sw-background/50 border border-sw-highlight/20 rounded-2xl px-6 py-4 text-sw-mint focus:border-sw-highlight outline-none transition-all">
                     </div>
                 </div>
@@ -56,17 +56,17 @@
                 <!-- Location Selector -->
                 <div class="space-y-4">
                     <div class="flex justify-between items-center">
-                        <label class="text-[10px] uppercase font-black tracking-widest text-sw-highlight">Target Coordinates (Map Pick)</label>
-                        <span id="loc-display" class="text-[10px] font-mono text-sw-mint/40 italic">Move pin to select location</span>
+                        <label class="text-[10px] uppercase font-black tracking-widest text-sw-highlight">{{ t('target_coords') }}</label>
+                        <span id="loc-display" class="text-[10px] font-mono text-sw-mint/40 italic">{{ t('move_pin_desc') }}</span>
                     </div>
                     <div id="map-picker"></div>
                     <input type="hidden" id="drive-lat">
                     <input type="hidden" id="drive-lng">
-                    <input type="text" id="drive-loc-name" required placeholder="Manually name the location (e.g., Sector 4 Entrance)" class="w-full bg-sw-background/50 border border-sw-highlight/20 rounded-2xl px-6 py-4 text-sw-mint focus:border-sw-highlight outline-none transition-all">
+                    <input type="text" id="drive-loc-name" required placeholder="{{ t('manual_loc') }}" class="w-full bg-sw-background/50 border border-sw-highlight/20 rounded-2xl px-6 py-4 text-sw-mint focus:border-sw-highlight outline-none transition-all">
                 </div>
 
                 <button type="submit" class="w-full py-6 bg-sw-highlight text-sw-background rounded-2xl font-black uppercase tracking-widest hover:scale-[1.02] active:scale-[0.98] shadow-xl shadow-sw-highlight/20 transition-all mt-6">
-                    Launch Mobilization
+                    {{ t('launch_mob') }}
                 </button>
             </form>
         </div>
@@ -90,7 +90,7 @@
         const pos = marker.getLatLng();
         document.getElementById('drive-lat').value = pos.lat;
         document.getElementById('drive-lng').value = pos.lng;
-        document.getElementById('loc-display').innerText = `Sync: ${pos.lat.toFixed(4)}, ${pos.lng.toFixed(4)}`;
+        document.getElementById('loc-display').innerText = `{{ t('sync_coord') }}: ${pos.lat.toFixed(4)}, ${pos.lng.toFixed(4)}`;
     });
 
     // Handle Form Submission
@@ -118,7 +118,7 @@
         const result = await res.json();
         if (result.success) {
             gsap.to('#create-drive-form', { opacity: 0, y: -20, duration: 0.5, onComplete: () => {
-                alert("Operation Launched Successfully.");
+                alert("{{ t('op_launched_success') }}");
                 window.location.href = '/drives';
             }});
         } else {

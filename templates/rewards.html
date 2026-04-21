@@ -8,11 +8,11 @@
         <!-- Rewards Header -->
         <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-8">
             <div data-aos="fade-right">
-                <p class="text-sw-highlight font-black uppercase tracking-[0.3em] text-xs mb-4">Redemption Portal • Sector 04</p>
+                <p class="text-sw-highlight font-black uppercase tracking-[0.3em] text-xs mb-4">{{ t('redemption_portal') }}</p>
                 <h1 class="text-6xl md:text-7xl font-black leading-tight">Swachh <br><span class="text-sw-highlight italic">-Coins</span></h1>
             </div>
             <div class="glass px-10 py-8 rounded-[40px] border-l-4 border-sw-highlight flex flex-col items-center" data-aos="fade-left">
-                <p class="text-sw-mint/50 text-[10px] uppercase font-black tracking-widest mb-2">Available Balance</p>
+                <p class="text-sw-mint/50 text-[10px] uppercase font-black tracking-widest mb-2">{{ t('available_balance') }}</p>
                 <div class="flex items-baseline gap-2">
                     <span class="text-6xl font-black text-sw-mint" id="coin-balance">0</span>
                     <span class="text-sw-highlight font-black text-xl">SC</span>
@@ -24,24 +24,24 @@
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
             <!-- Market Column -->
             <div class="lg:col-span-2 space-y-12">
-                <h2 class="text-3xl font-black mb-8" data-aos="fade-up">Eco <span class="text-sw-highlight">Market</span></h2>
+                <h2 class="text-3xl font-black mb-8" data-aos="fade-up">Eco <span class="text-sw-highlight">{{ t('eco_market') | replace('Eco Market', 'Market') }}</span></h2>
                 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <!-- Reward Item 1 -->
                     <div class="glass p-8 rounded-[40px] group hover:scale-[1.02] transition-all" data-aos="fade-up">
                         <div class="h-48 rounded-3xl bg-sw-highlight/10 mb-6 overflow-hidden relative">
                             <div class="absolute inset-0 bg-gradient-to-t from-sw-deep to-transparent opacity-60"></div>
-                            <span class="absolute top-4 right-4 bg-sw-highlight text-sw-background px-4 py-1 rounded-full text-[10px] font-black uppercase">Popular</span>
+                            <span class="absolute top-4 right-4 bg-sw-highlight text-sw-background px-4 py-1 rounded-full text-[10px] font-black uppercase">{{ t('popular') }}</span>
                             <div class="w-full h-full flex items-center justify-center text-6xl">📦</div>
                         </div>
-                        <h4 class="text-2xl font-black mb-2">Home Composting Kit</h4>
-                        <p class="text-sw-mint/60 text-sm mb-6 leading-relaxed">Turn your organic waste into bio-gold at home. Includes starter mix & aerated bin.</p>
+                        <h4 class="text-2xl font-black mb-2">{{ t('compost_kit') }}</h4>
+                        <p class="text-sw-mint/60 text-sm mb-6 leading-relaxed">{{ t('compost_kit_desc') }}</p>
                         <div class="flex justify-between items-center">
                             <div class="flex items-center gap-2">
                                 <span class="text-2xl font-black text-sw-highlight">500</span>
                                 <span class="text-xs font-bold opacity-40">SC</span>
                             </div>
-                            <button onclick="redeemItem('compost_kit', 500)" class="btn-premium btn-primary !px-8 !py-3">Redeem</button>
+                            <button onclick="redeemItem('compost_kit', 500)" class="btn-premium btn-primary !px-8 !py-3">{{ t('redeem') }}</button>
                         </div>
                     </div>
 
@@ -51,14 +51,14 @@
                             <div class="absolute inset-0 bg-gradient-to-t from-sw-deep to-transparent opacity-60"></div>
                             <div class="w-full h-full flex items-center justify-center text-6xl">🎫</div>
                         </div>
-                        <h4 class="text-2xl font-black mb-2">Public Transport Pass</h4>
-                        <p class="text-sw-mint/60 text-sm mb-6 leading-relaxed">PMPML Monthly City Pass valid for all eco-electric bus routes in Pune.</p>
+                        <h4 class="text-2xl font-black mb-2">{{ t('bus_pass') }}</h4>
+                        <p class="text-sw-mint/60 text-sm mb-6 leading-relaxed">{{ t('bus_pass_desc') }}</p>
                         <div class="flex justify-between items-center">
                             <div class="flex items-center gap-2">
                                 <span class="text-2xl font-black text-sw-highlight">1200</span>
                                 <span class="text-xs font-bold opacity-40">SC</span>
                             </div>
-                            <button onclick="redeemItem('bus_pass', 1200)" class="btn-premium btn-primary !px-8 !py-3">Redeem</button>
+                            <button onclick="redeemItem('bus_pass', 1200)" class="btn-premium btn-primary !px-8 !py-3">{{ t('redeem') }}</button>
                         </div>
                     </div>
 
@@ -68,33 +68,33 @@
                             <div class="absolute inset-0 bg-gradient-to-t from-sw-deep to-transparent opacity-60"></div>
                             <div class="w-full h-full flex items-center justify-center text-6xl">🌲</div>
                         </div>
-                        <h4 class="text-2xl font-black mb-2">Plant a Tree Legacy</h4>
-                        <p class="text-sw-mint/60 text-sm mb-6 leading-relaxed">We plant a native tree in your name at Vetal Hill. Includes digital certificate.</p>
+                        <h4 class="text-2xl font-black mb-2">{{ t('tree_legacy') }}</h4>
+                        <p class="text-sw-mint/60 text-sm mb-6 leading-relaxed">{{ t('tree_legacy_desc') }}</p>
                         <div class="flex justify-between items-center">
                             <div class="flex items-center gap-2">
                                 <span class="text-2xl font-black text-sw-highlight">300</span>
                                 <span class="text-xs font-bold opacity-40">SC</span>
                             </div>
-                            <button onclick="redeemItem('tree_order', 300)" class="btn-premium btn-primary !px-8 !py-3">Redeem</button>
+                            <button onclick="redeemItem('tree_order', 300)" class="btn-premium btn-primary !px-8 !py-3">{{ t('redeem') }}</button>
                         </div>
                     </div>
                 </div>
             </div>
 
             <!-- Transactions Column -->
-            <div class="space-y-12" data-aos="fade-left">
-                <h2 class="text-3xl font-black mb-8">Activity <span class="text-sw-highlight italic">History</span></h2>
+             <div class="space-y-12" data-aos="fade-left">
+                <h2 class="text-3xl font-black mb-8">{{ t('activity_history') | replace('History', '<span class="text-sw-highlight italic">History</span>') | safe }}</h2>
                 <div class="glass p-10 rounded-[50px] min-h-[600px] flex flex-col">
                     <div id="transaction-list" class="space-y-8 flex-1">
                         <!-- Loading State -->
                         <div class="flex flex-col items-center justify-center h-full opacity-40 py-20 translate-y-10">
                             <div class="w-8 h-8 border-2 border-sw-highlight border-t-transparent rounded-full animate-spin mb-4"></div>
-                            <p class="text-xs uppercase font-black tracking-widest">Syncing Ledger...</p>
+                            <p class="text-xs uppercase font-black tracking-widest">{{ t('syncing_ledger') }}</p>
                         </div>
                     </div>
                     
                     <div class="pt-8 border-t border-sw-highlight/10 mt-8">
-                        <p class="text-[10px] text-sw-mint/40 uppercase font-black tracking-widest text-center">Transactions are immutable on the SwachhaCity Ledger</p>
+                        <p class="text-[10px] text-sw-mint/40 uppercase font-black tracking-widest text-center">{{ t('immutable_ledger') }}</p>
                     </div>
                 </div>
             </div>

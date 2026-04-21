@@ -22,13 +22,13 @@ html {
 body {
     background-color: var(--sw-background);
     color: var(--sw-mint);
-    font-family: 'Inter', sans-serif;
+    font-family: 'Poppins', sans-serif;
     margin: 0;
     overflow-x: hidden;
 }
 
 h1, h2, h3, h4 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Poppins', sans-serif;
 }
 
 /* Glassmorphism Utility */
@@ -54,7 +54,7 @@ h1, h2, h3, h4 {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 6rem 1.5rem;
+    padding: 8rem 1.5rem 6rem 1.5rem;
     overflow: hidden;
     box-sizing: border-box;
 }

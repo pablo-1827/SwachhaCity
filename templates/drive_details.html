@@ -29,12 +29,12 @@
             <!-- Left Info -->
             <div class="lg:col-span-2 space-y-12">
                 <div class="glass p-12 rounded-[50px]" data-aos="fade-right">
-                    <h2 class="text-3xl font-black mb-8">Mission <span class="text-sw-highlight">Briefing</span></h2>
+                    <h2 class="text-3xl font-black mb-8">{{ t('mission_briefing') | replace('Briefing', '<span class="text-sw-highlight">Briefing</span>') | safe }}</h2>
                     <p class="text-sw-mint/70 text-lg leading-relaxed whitespace-pre-line">{{ drive.description }}</p>
                 </div>
 
                 <div class="glass p-12 rounded-[50px]" data-aos="fade-right" data-aos-delay="100">
-                    <h2 class="text-3xl font-black mb-8">Location <span class="text-sw-highlight">Intelligence</span></h2>
+                    <h2 class="text-3xl font-black mb-8">{{ t('loc_intel') | replace('Intelligence', '<span class="text-sw-highlight">Intelligence</span>') | safe }}</h2>
                     <p class="text-sw-mint/60 mb-6 flex items-center gap-2">
                         <svg class="w-5 h-5 text-sw-highlight" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                         {{ drive.location }}
@@ -50,11 +50,11 @@
                         <!-- Stats -->
                         <div class="grid grid-cols-2 gap-4">
                             <div class="p-4 bg-sw-teal/20 rounded-3xl border border-sw-highlight/10">
-                                <p class="text-[10px] uppercase font-black text-sw-highlight tracking-widest mb-1">Date</p>
+                                <p class="text-[10px] uppercase font-black text-sw-highlight tracking-widest mb-1">{{ t('date_label') }}</p>
                                 <p class="font-bold">{{ drive.date }}</p>
                             </div>
                             <div class="p-4 bg-sw-teal/20 rounded-3xl border border-sw-highlight/10">
-                                <p class="text-[10px] uppercase font-black text-sw-highlight tracking-widest mb-1">Time</p>
+                                <p class="text-[10px] uppercase font-black text-sw-highlight tracking-widest mb-1">{{ t('time_label') }}</p>
                                 <p class="font-bold">{{ drive.time }}</p>
                             </div>
                         </div>
@@ -74,15 +74,15 @@
                         {% if username in drive.participants %}
                         <button disabled class="w-full py-6 bg-sw-teal/40 text-sw-mint/60 rounded-2xl font-black uppercase tracking-widest border border-sw-highlight/20 flex items-center justify-center gap-2">
                             <svg class="w-5 h-5 text-sw-highlight" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                            Joined Operation
+                            {{ t('joined_op') }}
                         </button>
                         {% else %}
                         <button id="join-btn" onclick="joinDrive('{{ drive.id }}')" class="w-full py-6 bg-sw-highlight text-sw-background rounded-2xl font-black uppercase tracking-widest hover:scale-[1.05] shadow-xl shadow-sw-highlight/30 transition-all">
-                            Synchronize & Join
+                            {{ t('sync_join') }}
                         </button>
                         {% endif %}
 
-                        <p class="text-[10px] text-center text-sw-mint/40 leading-relaxed italic">By joining, you agree to follow environmental safety protocols during the drive.</p>
+                        <p class="text-[10px] text-center text-sw-mint/40 leading-relaxed italic">{{ t('agree_protocols') }}</p>
                     </div>
                 </div>
             </div>
@@ -94,9 +94,9 @@
 <div id="confirm-modal" class="fixed inset-0 z-[3000] flex items-center justify-center bg-sw-background/90 backdrop-blur-xl hidden opacity-0">
     <div class="glass p-16 rounded-[60px] text-center max-w-lg mx-6 scale-90 opacity-0" id="confirm-card">
         <div class="w-24 h-24 bg-sw-highlight/20 rounded-full flex items-center justify-center mx-auto mb-8 text-4xl">🌱</div>
-        <h2 class="text-4xl font-black mb-4">Identity <span class="text-sw-highlight">Synced</span></h2>
-        <p class="text-sw-mint/60 mb-10">You have been successfully added to the participant list. Prepare for environmental action.</p>
-        <button onclick="closeConfirmModal()" class="w-full py-5 bg-sw-highlight text-sw-background rounded-2xl font-black uppercase tracking-widest hover:scale-105 transition-all">Understood</button>
+        <h2 class="text-4xl font-black mb-4">{{ t('id_synced') | replace('Synced', '<span class="text-sw-highlight">Synced</span>') | safe }}</h2>
+        <p class="text-sw-mint/60 mb-10">{{ t('added_to_list') }}</p>
+        <button onclick="closeConfirmModal()" class="w-full py-5 bg-sw-highlight text-sw-background rounded-2xl font-black uppercase tracking-widest hover:scale-105 transition-all">{{ t('understood') }}</button>
     </div>
 </div>
 {% endblock %}
@@ -114,7 +114,7 @@
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
 
     L.marker([{{ drive.lat }}, {{ drive.lng }}]).addTo(map)
-     .bindPopup("<b>Target Site:</b><br>{{ drive.location }}").openPopup();
+     .bindPopup("<b>{{ t('target_site') }}:</b><br>{{ drive.location }}").openPopup();
 
     async function joinDrive(driveId) {
         const btn = document.getElementById('join-btn');
