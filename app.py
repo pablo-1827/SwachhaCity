@@ -946,12 +946,11 @@ def dashboard():
 
 @app.route('/settings')
 def settings():
-    if 'username' not in session:
-        return redirect(url_for('login'))
-    
-    conn = get_db_connection()
-    user = conn.execute('SELECT * FROM users WHERE username = ?', (session['username'],)).fetchone()
-    conn.close()
+    user = None
+    if 'username' in session:
+        conn = get_db_connection()
+        user = conn.execute('SELECT * FROM users WHERE username = ?', (session['username'],)).fetchone()
+        conn.close()
     
     return render_template('settings.html', user_data=user)
 

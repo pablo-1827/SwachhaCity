@@ -75,12 +75,10 @@
             <li><a href="/map" class="nav-link text-sm font-semibold text-sw-highlight hover:text-sw-mint transition-all">{{ t('map') }}</a></li>
         </ul>
         <div class="flex gap-6 items-center">
-            <!-- Language Switcher -->
-            <div class="hidden lg:flex gap-2 bg-sw-background/30 p-1 rounded-full border border-sw-highlight/10 shadow-inner">
-                <a href="/set_language/en" class="px-3 py-1 rounded-full text-[10px] font-black {% if lang == 'en' %}bg-sw-highlight text-sw-background shadow-lg{% else %}text-sw-highlight/60 hover:text-sw-highlight{% endif %} transition-all duration-300">EN</a>
-                <a href="/set_language/hi" class="px-3 py-1 rounded-full text-[10px] font-black {% if lang == 'hi' %}bg-sw-highlight text-sw-background shadow-lg{% else %}text-sw-highlight/60 hover:text-sw-highlight{% endif %} transition-all duration-300">HI</a>
-                <a href="/set_language/mr" class="px-3 py-1 rounded-full text-[10px] font-black {% if lang == 'mr' %}bg-sw-highlight text-sw-background shadow-lg{% else %}text-sw-highlight/60 hover:text-sw-highlight{% endif %} transition-all duration-300">MR</a>
-            </div>
+            <!-- Navbar Actions -->
+            <a href="/settings" class="w-10 h-10 rounded-full bg-sw-teal/40 border border-sw-highlight/20 flex items-center justify-center hover:bg-sw-highlight/20 hover:border-sw-highlight/40 hover:rotate-90 transition-all duration-500" title="Settings">
+                <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="#8EB69B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+            </a>
             {% if session.username %}
                 <a href="/drives/create" class="flex items-center gap-2 px-6 py-2.5 bg-sw-mint text-sw-background rounded-full text-xs font-bold uppercase tracking-widest hover:scale-105 transition-all duration-300 shadow-xl shadow-sw-mint/20">
                     {{ t('organize') }}
@@ -88,9 +86,6 @@
                 <a href="/dashboard" class="flex items-center gap-2 px-6 py-2.5 bg-sw-highlight text-sw-background rounded-full text-xs font-bold uppercase tracking-widest hover:scale-105 transition-all duration-300 shadow-xl shadow-sw-highlight/20">
                     <span class="w-1.5 h-1.5 bg-sw-background rounded-full animate-pulse"></span>
                     {{ t('citizen_hub') }}
-                </a>
-                <a href="/settings" class="w-10 h-10 rounded-full bg-sw-teal/40 border border-sw-highlight/20 flex items-center justify-center hover:bg-sw-highlight/20 hover:border-sw-highlight/40 hover:rotate-90 transition-all duration-500" title="Settings">
-                    <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="#8EB69B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
                 </a>
                 <a href="/logout" class="px-6 py-2.5 bg-red-500/10 border border-red-500/20 rounded-full text-xs font-bold uppercase tracking-widest text-red-300 hover:bg-red-500 hover:text-white transition-all duration-300">
                     {{ t('signout') }}

@@ -328,15 +328,18 @@
             <div class="settings-card" style="padding: 1.5rem;">
                 <!-- User Mini Profile -->
                 <div class="flex items-center gap-4 pb-5 mb-5 border-b border-sw-highlight/10">
-                    <div class="w-12 h-12 rounded-full bg-sw-highlight/20 flex items-center justify-center text-xl">👤</div>
+                    <div class="w-12 h-12 rounded-full bg-sw-highlight/20 flex items-center justify-center text-xl">
+                        {% if session.username %}👤{% else %}🌐{% endif %}
+                    </div>
                     <div>
-                        <h4 class="font-bold text-sw-mint text-sm">{{ session.username }}</h4>
-                        <p class="text-sw-highlight text-[10px] uppercase tracking-widest font-bold">{{ session.get('role', 'citizen') | capitalize }}</p>
+                        <h4 class="font-bold text-sw-mint text-sm">{% if session.username %}{{ session.username }}{% else %}Guest Citizen{% endif %}</h4>
+                        <p class="text-sw-highlight text-[10px] uppercase tracking-widest font-bold">{% if session.username %}{{ session.get('role', 'citizen') | capitalize }}{% else %}Public Access{% endif %}</p>
                     </div>
                 </div>
 
                 <!-- Navigation Items -->
                 <nav class="space-y-1">
+                    {% if session.username %}
                     <div class="settings-nav-item active" onclick="switchSettingsPanel('profile')" id="nav-profile">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                         <span>Profile</span>
@@ -345,14 +348,19 @@
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                         <span>Account</span>
                     </div>
-                    <div class="settings-nav-item" onclick="switchSettingsPanel('preferences')" id="nav-preferences">
+                    {% endif %}
+                    
+                    <div class="settings-nav-item {% if not session.username %}active{% endif %}" onclick="switchSettingsPanel('preferences')" id="nav-preferences">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
                         <span>Preferences</span>
                     </div>
+
+                    {% if session.username %}
                     <div class="settings-nav-item" onclick="switchSettingsPanel('privacy')" id="nav-privacy">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
                         <span>Privacy</span>
                     </div>
+                    {% endif %}
                 </nav>
             </div>
         </div>
@@ -360,6 +368,7 @@
         <!-- Content Panels -->
         <div data-aos="fade-left">
             <!-- ===== PROFILE PANEL ===== -->
+            {% if session.username %}
             <div class="settings-panel active" id="panel-profile">
                 <div class="settings-card">
                     <h3 class="text-xl font-black mb-1 text-sw-mint">Profile Information</h3>
@@ -411,8 +420,10 @@
                     <button class="settings-btn-primary" onclick="saveProfile()">Save Profile</button>
                 </div>
             </div>
+            {% endif %}
 
             <!-- ===== ACCOUNT PANEL ===== -->
+            {% if session.username %}
             <div class="settings-panel" id="panel-account">
                 <div class="settings-card">
                     <h3 class="text-xl font-black mb-1 text-sw-mint">Change Password</h3>
@@ -469,12 +480,25 @@
                     </div>
                 </div>
             </div>
+            {% endif %}
 
             <!-- ===== PREFERENCES PANEL ===== -->
-            <div class="settings-panel" id="panel-preferences">
+            <div class="settings-panel {% if not session.username %}active{% endif %}" id="panel-preferences">
                 <div class="settings-card">
                     <h3 class="text-xl font-black mb-1 text-sw-mint">Appearance</h3>
                     <p class="text-sw-mint/50 text-xs uppercase tracking-widest font-bold mb-6">Customize how SwachhaCity looks</p>
+
+                    <div class="settings-row">
+                        <div>
+                            <p class="text-sw-mint font-semibold text-sm">Display Language</p>
+                            <p class="text-sw-mint/40 text-xs">Choose your preferred interface language</p>
+                        </div>
+                        <div class="flex items-center gap-2 bg-sw-background/30 p-1 rounded-full border border-sw-highlight/10">
+                            <a href="/set_language/en" class="px-4 py-1.5 rounded-full text-[10px] font-black {% if lang == 'en' %}bg-sw-highlight text-sw-background shadow-lg{% else %}text-sw-highlight/60 hover:text-sw-highlight{% endif %} transition-all duration-300">EN</a>
+                            <a href="/set_language/hi" class="px-4 py-1.5 rounded-full text-[10px] font-black {% if lang == 'hi' %}bg-sw-highlight text-sw-background shadow-lg{% else %}text-sw-highlight/60 hover:text-sw-highlight{% endif %} transition-all duration-300">HI</a>
+                            <a href="/set_language/mr" class="px-4 py-1.5 rounded-full text-[10px] font-black {% if lang == 'mr' %}bg-sw-highlight text-sw-background shadow-lg{% else %}text-sw-highlight/60 hover:text-sw-highlight{% endif %} transition-all duration-300">MR</a>
+                        </div>
+                    </div>
 
                     <div class="settings-row">
                         <div>
@@ -503,6 +527,7 @@
                     </div>
                 </div>
 
+                {% if session.username %}
                 <div class="settings-card">
                     <h3 class="text-xl font-black mb-1 text-sw-mint">Notifications</h3>
                     <p class="text-sw-mint/50 text-xs uppercase tracking-widest font-bold mb-6">Control how you receive updates</p>
@@ -551,6 +576,7 @@
                         </label>
                     </div>
                 </div>
+                {% endif %}
 
                 <div class="flex gap-4 justify-end">
                     <button class="settings-btn-primary" onclick="savePreferences()">Save Preferences</button>
@@ -558,6 +584,7 @@
             </div>
 
             <!-- ===== PRIVACY PANEL ===== -->
+            {% if session.username %}
             <div class="settings-panel" id="panel-privacy">
                 <div class="settings-card">
                     <h3 class="text-xl font-black mb-1 text-sw-mint">Data Visibility</h3>
@@ -640,6 +667,7 @@
                     <button class="settings-btn-primary" onclick="savePrivacy()">Save Privacy Settings</button>
                 </div>
             </div>
+            {% endif %}
         </div>
     </div>
 </div>
