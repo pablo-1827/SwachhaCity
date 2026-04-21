@@ -1,0 +1,237 @@
+{% extends "base.html" %}
+
+{% block title %}Terms & Conditions | SwachhaCity{% endblock %}
+
+{% block head %}
+<style>
+    .terms-wrapper {
+        min-height: 100vh;
+        padding: 8rem 1.5rem 4rem;
+    }
+    .terms-content {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    .terms-card {
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        background: rgba(11, 43, 38, 0.4);
+        border: 1px solid rgba(142, 182, 155, 0.15);
+        border-radius: 32px;
+        padding: 3rem;
+        margin-bottom: 1.5rem;
+        transition: all 0.4s;
+    }
+    .terms-card:hover {
+        border-color: rgba(142, 182, 155, 0.3);
+    }
+    .terms-section-title {
+        font-size: 1.125rem;
+        font-weight: 800;
+        color: #8EB69B;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+    .terms-section-title .section-number {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: rgba(142, 182, 155, 0.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.7rem;
+        font-weight: 900;
+        color: #8EB69B;
+        flex-shrink: 0;
+    }
+    .terms-text {
+        color: rgba(218, 241, 222, 0.7);
+        font-size: 0.875rem;
+        line-height: 1.8;
+    }
+    .terms-text ul {
+        list-style: none;
+        padding: 0;
+        margin: 0.75rem 0;
+    }
+    .terms-text ul li {
+        padding: 0.375rem 0 0.375rem 1.5rem;
+        position: relative;
+    }
+    .terms-text ul li::before {
+        content: '→';
+        position: absolute;
+        left: 0;
+        color: #8EB69B;
+        font-weight: 700;
+    }
+    .terms-update-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.375rem 1rem;
+        background: rgba(142, 182, 155, 0.1);
+        border: 1px solid rgba(142, 182, 155, 0.2);
+        border-radius: 9999px;
+        font-size: 0.65rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: #8EB69B;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="terms-wrapper">
+    <div class="terms-content">
+        <!-- Header -->
+        <div class="mb-12" data-aos="fade-down">
+            <div class="flex items-center gap-4 mb-6">
+                <a href="javascript:history.back()" class="w-10 h-10 rounded-xl bg-sw-teal/30 border border-sw-highlight/20 flex items-center justify-center hover:bg-sw-highlight/20 transition-all">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8EB69B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+                </a>
+                <span class="terms-update-badge">
+                    <span class="w-1.5 h-1.5 rounded-full bg-sw-highlight animate-pulse"></span>
+                    Last Updated: April 2026
+                </span>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-black leading-tight mb-4">Terms & <span class="text-sw-highlight italic">Conditions</span></h1>
+            <p class="text-sw-mint/50 text-sm max-w-lg">Please read these terms carefully before using the SwachhaCity platform. By accessing our services, you agree to be bound by these terms.</p>
+        </div>
+
+        <!-- Section 1: Acceptance of Terms -->
+        <div class="terms-card" data-aos="fade-up">
+            <div class="terms-section-title">
+                <span class="section-number">01</span>
+                Acceptance of Terms
+            </div>
+            <div class="terms-text">
+                <p>By creating an account and using SwachhaCity ("the Platform"), you agree to be bound by these Terms & Conditions and our Privacy Policy. If you do not agree with any part of these terms, you may not access the Platform.</p>
+                <p style="margin-top: 0.75rem">These terms apply to all visitors, users, and contributors who access or use the service. You must be at least 13 years of age to use SwachhaCity.</p>
+            </div>
+        </div>
+
+        <!-- Section 2: User Accounts -->
+        <div class="terms-card" data-aos="fade-up" data-aos-delay="50">
+            <div class="terms-section-title">
+                <span class="section-number">02</span>
+                User Accounts
+            </div>
+            <div class="terms-text">
+                <p>When you create an account with us, you must provide accurate and complete information. You are responsible for safeguarding the password and for all activities that occur under your account.</p>
+                <ul>
+                    <li>You must provide a valid email address for verification</li>
+                    <li>You are responsible for maintaining the security of your account</li>
+                    <li>You must not share your account credentials with third parties</li>
+                    <li>You agree to notify us immediately of any unauthorized use</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section 3: Platform Usage -->
+        <div class="terms-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="terms-section-title">
+                <span class="section-number">03</span>
+                Platform Usage
+            </div>
+            <div class="terms-text">
+                <p>SwachhaCity is a civic engagement platform designed to promote urban cleanliness and environmental awareness in Pune. Users may:</p>
+                <ul>
+                    <li>Submit waste and pollution reports with photographic evidence</li>
+                    <li>Participate in community cleanup drives organized by verified NGOs</li>
+                    <li>Earn and redeem Swachh-Coins for verified environmental contributions</li>
+                    <li>Access real-time AQI monitoring and satellite data</li>
+                    <li>Contribute to donation campaigns supporting sanitation workers</li>
+                </ul>
+                <p style="margin-top: 0.75rem">You agree not to misuse the platform by submitting false reports, engaging in fraudulent activity, or violation of any applicable laws.</p>
+            </div>
+        </div>
+
+        <!-- Section 4: Data Collection & Privacy -->
+        <div class="terms-card" data-aos="fade-up" data-aos-delay="150">
+            <div class="terms-section-title">
+                <span class="section-number">04</span>
+                Data Collection & Privacy
+            </div>
+            <div class="terms-text">
+                <p>We collect and process personal data in accordance with our Privacy Policy. This includes:</p>
+                <ul>
+                    <li>Account information (name, email, phone number)</li>
+                    <li>Environmental reports and associated location data</li>
+                    <li>Participation records in community drives</li>
+                    <li>Swachh-Coin transaction history</li>
+                </ul>
+                <p style="margin-top: 0.75rem">We do not sell your personal data to third parties. Data is used solely to improve the platform and enhance Pune's environmental governance.</p>
+            </div>
+        </div>
+
+        <!-- Section 5: Intellectual Property -->
+        <div class="terms-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="terms-section-title">
+                <span class="section-number">05</span>
+                Intellectual Property
+            </div>
+            <div class="terms-text">
+                <p>The SwachhaCity platform, including its design, code, logos, and content, is the intellectual property of the SwachhaCity team. Users retain ownership of content they submit (photos, reports) but grant SwachhaCity a non-exclusive license to use such content for platform improvement and public awareness campaigns.</p>
+            </div>
+        </div>
+
+        <!-- Section 6: Rewards & Coins -->
+        <div class="terms-card" data-aos="fade-up" data-aos-delay="250">
+            <div class="terms-section-title">
+                <span class="section-number">06</span>
+                Swachh-Coins & Rewards
+            </div>
+            <div class="terms-text">
+                <p>Swachh-Coins are virtual tokens earned through verified environmental contributions. These coins:</p>
+                <ul>
+                    <li>Have no real monetary value and cannot be exchanged for cash</li>
+                    <li>May be redeemed for items and experiences as listed in the Rewards Market</li>
+                    <li>Are non-transferable between accounts</li>
+                    <li>May be adjusted or revoked if earned through fraudulent activity</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section 7: Limitation of Liability -->
+        <div class="terms-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="terms-section-title">
+                <span class="section-number">07</span>
+                Limitation of Liability
+            </div>
+            <div class="terms-text">
+                <p>SwachhaCity is provided on an "as is" and "as available" basis. We make no warranties regarding the accuracy of AQI data, satellite imagery, or the outcome of filed reports. The platform is not responsible for any decisions made based on data provided through the service.</p>
+            </div>
+        </div>
+
+        <!-- Section 8: Contact -->
+        <div class="terms-card" data-aos="fade-up" data-aos-delay="350">
+            <div class="terms-section-title">
+                <span class="section-number">08</span>
+                Contact Us
+            </div>
+            <div class="terms-text">
+                <p>If you have any questions about these Terms & Conditions, please contact us:</p>
+                <ul>
+                    <li>Email: support@swachhacity.in</li>
+                    <li>Social: @swachhacity.india on Instagram</li>
+                    <li>Address: Pune, Maharashtra, India</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Acceptance Footer -->
+        <div class="text-center mt-12 mb-8" data-aos="fade-up">
+            <p class="text-sw-mint/40 text-[10px] uppercase font-bold tracking-widest mb-6">By using SwachhaCity, you agree to these terms</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="/signup" class="settings-btn-primary" style="background: #8EB69B; color: #051F20; padding: 0.875rem 2rem; border-radius: 14px; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; text-decoration: none; display: inline-block;">Create Account</a>
+                <a href="/" class="settings-btn-outline" style="background: transparent; color: #8EB69B; padding: 0.875rem 2rem; border-radius: 14px; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; border: 1px solid rgba(142, 182, 155, 0.3); text-decoration: none; display: inline-block;">Back to Home</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

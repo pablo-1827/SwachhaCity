@@ -2,6 +2,77 @@
 
 {% block title %}Citizen Registration{% endblock %}
 
+{% block head %}
+<style>
+    /* Terms & Conditions Checkbox */
+    .tc-checkbox-wrapper {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        padding: 1rem 1.25rem;
+        background: rgba(5, 31, 32, 0.3);
+        border: 1px solid rgba(142, 182, 155, 0.1);
+        border-radius: 16px;
+        transition: all 0.3s;
+        cursor: pointer;
+    }
+    .tc-checkbox-wrapper:hover {
+        border-color: rgba(142, 182, 155, 0.25);
+        background: rgba(5, 31, 32, 0.5);
+    }
+    .tc-checkbox-wrapper.error {
+        border-color: rgba(239, 68, 68, 0.5);
+        background: rgba(239, 68, 68, 0.05);
+    }
+    .tc-checkbox {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 20px;
+        height: 20px;
+        min-width: 20px;
+        border: 2px solid rgba(142, 182, 155, 0.3);
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.3s;
+        position: relative;
+        margin-top: 1px;
+    }
+    .tc-checkbox:checked {
+        background: #8EB69B;
+        border-color: #8EB69B;
+    }
+    .tc-checkbox:checked::after {
+        content: '\2713';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: #051F20;
+        font-size: 12px;
+        font-weight: 900;
+    }
+    .tc-validation-msg {
+        font-size: 0.7rem;
+        color: #fca5a5;
+        margin-top: 0.5rem;
+        display: none;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+    }
+    .tc-validation-msg.show {
+        display: block;
+        animation: tcShake 0.5s ease;
+    }
+    @keyframes tcShake {
+        0%, 100% { transform: translateX(0); }
+        20% { transform: translateX(-6px); }
+        40% { transform: translateX(6px); }
+        60% { transform: translateX(-4px); }
+        80% { transform: translateX(4px); }
+    }
+</style>
+{% endblock %}
+
 {% block content %}
 <section class="section-container relative flex items-center justify-center py-32">
     <!-- Step Indicator -->
@@ -64,6 +135,15 @@
                             </label>
                         </div>
                     </div>
+
+                    <!-- Terms & Conditions Checkbox -->
+                    <div class="tc-checkbox-wrapper" id="tc-wrapper-signup" onclick="document.getElementById('tc-agree-signup').click()">
+                        <input type="checkbox" id="tc-agree-signup" class="tc-checkbox" onclick="event.stopPropagation()">
+                        <label for="tc-agree-signup" class="text-xs text-sw-mint/70 cursor-pointer leading-relaxed" onclick="event.stopPropagation()">
+                            I agree to the <a href="/terms" class="text-sw-highlight hover:text-sw-mint underline underline-offset-2 transition-colors" target="_blank" onclick="event.stopPropagation()">Terms & Conditions</a> and <a href="/terms" class="text-sw-highlight hover:text-sw-mint underline underline-offset-2 transition-colors" target="_blank" onclick="event.stopPropagation()">Privacy Policy</a>
+                        </label>
+                    </div>
+                    <div class="tc-validation-msg" id="tc-error-signup">⚠ You must agree to the Terms & Conditions to register</div>
 
                     <div class="pt-6">
                         <p class="text-[10px] uppercase font-black tracking-widest text-sw-highlight mb-4 text-center">{{ t('verify_via') }}</p>
@@ -135,6 +215,18 @@
     let signupUser = "";
     
     function submitStep1(method) {
+        // Validate Terms & Conditions
+        const tcCheckbox = document.getElementById('tc-agree-signup');
+        if (!tcCheckbox.checked) {
+            const wrapper = document.getElementById('tc-wrapper-signup');
+            const errMsg = document.getElementById('tc-error-signup');
+            wrapper.classList.add('error');
+            errMsg.classList.remove('show');
+            void errMsg.offsetWidth;
+            errMsg.classList.add('show');
+            return;
+        }
+
         const role = document.querySelector('input[name="role"]:checked').value;
         const data = {
             name: document.getElementById('reg-name').value,

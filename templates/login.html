@@ -72,6 +72,78 @@
         from { opacity: 0; transform: translateX(10px); }
         to { opacity: 1; transform: translateX(0); }
     }
+
+    /* Terms & Conditions Checkbox */
+    .tc-checkbox-wrapper {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        padding: 1rem 1.25rem;
+        background: rgba(5, 31, 32, 0.3);
+        border: 1px solid rgba(142, 182, 155, 0.1);
+        border-radius: 16px;
+        transition: all 0.3s;
+        cursor: pointer;
+    }
+    .tc-checkbox-wrapper:hover {
+        border-color: rgba(142, 182, 155, 0.25);
+        background: rgba(5, 31, 32, 0.5);
+    }
+    .tc-checkbox-wrapper.error {
+        border-color: rgba(239, 68, 68, 0.5);
+        background: rgba(239, 68, 68, 0.05);
+    }
+    .tc-checkbox {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 20px;
+        height: 20px;
+        min-width: 20px;
+        border: 2px solid rgba(142, 182, 155, 0.3);
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.3s;
+        position: relative;
+        margin-top: 1px;
+    }
+    .tc-checkbox:checked {
+        background: #8EB69B;
+        border-color: #8EB69B;
+    }
+    .tc-checkbox:checked::after {
+        content: '✓';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: #051F20;
+        font-size: 12px;
+        font-weight: 900;
+    }
+    .tc-validation-msg {
+        font-size: 0.7rem;
+        color: #fca5a5;
+        margin-top: 0.5rem;
+        display: none;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+    }
+    .tc-validation-msg.show {
+        display: block;
+        animation: tcShake 0.5s ease;
+    }
+    @keyframes tcShake {
+        0%, 100% { transform: translateX(0); }
+        20% { transform: translateX(-6px); }
+        40% { transform: translateX(6px); }
+        60% { transform: translateX(-4px); }
+        80% { transform: translateX(4px); }
+    }
+    .btn-disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
 </style>
 {% endblock %}
 
@@ -126,7 +198,16 @@
                 <a href="javascript:alert('Password reset link sent to your registered email.')" class="hover:text-sw-mint transition-colors underline underline-offset-4">{{ t('forgot_key') }}</a>
             </div>
 
-            <button id="btn-email-submit" type="submit" class="w-full btn-premium btn-primary py-4 text-sm relative overflow-hidden">
+            <!-- Terms & Conditions Checkbox -->
+            <div class="tc-checkbox-wrapper" id="tc-wrapper-email" onclick="document.getElementById('tc-agree-email').click()">
+                <input type="checkbox" id="tc-agree-email" class="tc-checkbox" onclick="event.stopPropagation(); updateLoginBtnState()">
+                <label for="tc-agree-email" class="text-xs text-sw-mint/70 cursor-pointer leading-relaxed" onclick="event.stopPropagation()">
+                    I agree to the <a href="/terms" class="text-sw-highlight hover:text-sw-mint underline underline-offset-2 transition-colors" target="_blank" onclick="event.stopPropagation()">Terms & Conditions</a> and <a href="/terms" class="text-sw-highlight hover:text-sw-mint underline underline-offset-2 transition-colors" target="_blank" onclick="event.stopPropagation()">Privacy Policy</a>
+                </label>
+            </div>
+            <div class="tc-validation-msg" id="tc-error-email">⚠ You must agree to the Terms & Conditions to continue</div>
+
+            <button id="btn-email-submit" type="submit" class="w-full btn-premium btn-primary py-4 text-sm relative overflow-hidden btn-disabled">
                 <span class="btn-text">{{ t('authenticate') }}</span>
                 <span class="loader hidden absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">...</span>
             </button>
@@ -141,7 +222,17 @@
                     <input type="tel" id="phone-input" class="input-field text-xl tracking-wider" placeholder=" " required>
                     <label for="phone-input" class="input-label">{{ t('mobile_number') }}</label>
                 </div>
-                <button type="button" onclick="requestOTP()" id="btn-request-otp" class="w-full py-4 bg-sw-teal/60 border border-sw-highlight/30 text-sw-mint rounded-2xl font-black uppercase tracking-widest hover:bg-sw-highlight hover:text-sw-background hover:scale-105 transition-all shadow-xl relative">
+
+                <!-- Terms & Conditions Checkbox for Phone -->
+                <div class="tc-checkbox-wrapper" id="tc-wrapper-phone" onclick="document.getElementById('tc-agree-phone').click()">
+                    <input type="checkbox" id="tc-agree-phone" class="tc-checkbox" onclick="event.stopPropagation(); updatePhoneBtnState()">
+                    <label for="tc-agree-phone" class="text-xs text-sw-mint/70 cursor-pointer leading-relaxed" onclick="event.stopPropagation()">
+                        I agree to the <a href="/terms" class="text-sw-highlight hover:text-sw-mint underline underline-offset-2 transition-colors" target="_blank" onclick="event.stopPropagation()">Terms & Conditions</a> and <a href="/terms" class="text-sw-highlight hover:text-sw-mint underline underline-offset-2 transition-colors" target="_blank" onclick="event.stopPropagation()">Privacy Policy</a>
+                    </label>
+                </div>
+                <div class="tc-validation-msg" id="tc-error-phone">⚠ You must agree to the Terms & Conditions to continue</div>
+
+                <button type="button" onclick="requestOTP()" id="btn-request-otp" class="w-full py-4 bg-sw-teal/60 border border-sw-highlight/30 text-sw-mint rounded-2xl font-black uppercase tracking-widest hover:bg-sw-highlight hover:text-sw-background hover:scale-105 transition-all shadow-xl relative btn-disabled">
                     <span class="btn-text">{{ t('send_secure_code') }}</span>
                 </button>
             </div>
@@ -181,6 +272,56 @@
 
 {% block scripts %}
 <script>
+    // ===== Terms & Conditions Validation =====
+    function updateLoginBtnState() {
+        const cb = document.getElementById('tc-agree-email');
+        const btn = document.getElementById('btn-email-submit');
+        const wrapper = document.getElementById('tc-wrapper-email');
+        const errMsg = document.getElementById('tc-error-email');
+        
+        if (cb.checked) {
+            btn.classList.remove('btn-disabled');
+            wrapper.classList.remove('error');
+            errMsg.classList.remove('show');
+        } else {
+            btn.classList.add('btn-disabled');
+        }
+    }
+
+    function updatePhoneBtnState() {
+        const cb = document.getElementById('tc-agree-phone');
+        const btn = document.getElementById('btn-request-otp');
+        const wrapper = document.getElementById('tc-wrapper-phone');
+        const errMsg = document.getElementById('tc-error-phone');
+        
+        if (cb.checked) {
+            btn.classList.remove('btn-disabled');
+            wrapper.classList.remove('error');
+            errMsg.classList.remove('show');
+        } else {
+            btn.classList.add('btn-disabled');
+        }
+    }
+
+    function showTcError(type) {
+        const wrapper = document.getElementById(`tc-wrapper-${type}`);
+        const errMsg = document.getElementById(`tc-error-${type}`);
+        wrapper.classList.add('error');
+        errMsg.classList.remove('show');
+        // Force reflow for re-triggering animation
+        void errMsg.offsetWidth;
+        errMsg.classList.add('show');
+    }
+
+    function isTcAccepted(type) {
+        const cb = document.getElementById(`tc-agree-${type}`);
+        if (!cb.checked) {
+            showTcError(type);
+            return false;
+        }
+        return true;
+    }
+
     // Tab Switching Logic
     function switchTab(tabId) {
         document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
@@ -200,9 +341,22 @@
 
     // Google Login Demo
     function googleLogin() {
+        // Check if either T&C checkbox is checked (email is the primary one)
+        const emailTc = document.getElementById('tc-agree-email');
+        const phoneTc = document.getElementById('tc-agree-phone');
+        if (!emailTc.checked && !phoneTc.checked) {
+            // Show error on whichever tab is currently active
+            const emailForm = document.getElementById('email-login-form');
+            if (emailForm.classList.contains('active')) {
+                showTcError('email');
+            } else {
+                showTcError('phone');
+            }
+            return;
+        }
+
         console.log("Initiating Google OAuth...");
         alert("Google OAuth Flow Simulated. You will be redirected to Google for authentication.");
-        // Simulate success and quick backend verification
         setTimeout(() => {
             handleDemoSuccess("google_user_demo");
         }, 800);
@@ -211,6 +365,10 @@
     // Email Login
     async function handleEmailLogin(e) {
         e.preventDefault();
+        
+        // Validate Terms & Conditions
+        if (!isTcAccepted('email')) return;
+
         const btn = document.getElementById('btn-email-submit');
         const text = btn.querySelector('.btn-text');
         
@@ -241,6 +399,9 @@
 
     // Phone OTP Flow
     function requestOTP() {
+        // Validate Terms & Conditions
+        if (!isTcAccepted('phone')) return;
+
         const phone = document.getElementById('phone-input').value;
         if (!phone || phone.length < 8) {
             alert("Please enter a valid mobile number.");
@@ -302,21 +463,19 @@
 
     // Dummy successful login fallback to bypass backend mismatch for new login methods
     async function handleDemoSuccess(demoUsername) {
-        // We use the existing API to force a session for the demo user
         try {
             const resp = await fetch('/api/login', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                // Assuming dev backend might have a hardcoded bypass or we just simulate redirect
                 body: JSON.stringify({ username: "admin", password: "password" })
             });
             const r = await resp.json();
             window.location.href = r.redirect || "/dashboard";
         } catch (e) {
-            // Alternatively, redirect directly 
             window.location.href = "/dashboard";
         }
     }
+
     // Dismiss on background click
     document.getElementById('login-dismiss-overlay').addEventListener('click', function(e) {
         if (e.target === this) {

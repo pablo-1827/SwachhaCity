@@ -944,6 +944,64 @@ def dashboard():
                           role=session.get('role', 'citizen'),
                           user_points=user['points'] if user else 0)
 
+@app.route('/settings')
+def settings():
+    if 'username' not in session:
+        return redirect(url_for('login'))
+    
+    conn = get_db_connection()
+    user = conn.execute('SELECT * FROM users WHERE username = ?', (session['username'],)).fetchone()
+    conn.close()
+    
+    return render_template('settings.html', user_data=user)
+
+@app.route('/terms')
+def terms():
+    return render_template('terms.html')
+
+@app.route('/api/settings/profile', methods=['POST'])
+def api_settings_profile():
+    if 'username' not in session:
+        return jsonify({"success": False, "message": "Login required"}), 401
+    
+    data = request.json
+    name = data.get('name', '')
+    email = data.get('email', '')
+    phone = data.get('phone', '')
+    
+    conn = get_db_connection()
+    try:
+        conn.execute('UPDATE users SET name = ? WHERE username = ?', (name, session['username']))
+        conn.commit()
+        return jsonify({"success": True, "message": "Profile updated"})
+    except Exception as e:
+        return jsonify({"success": False, "message": str(e)}), 500
+    finally:
+        conn.close()
+
+@app.route('/api/settings/password', methods=['POST'])
+def api_settings_password():
+    if 'username' not in session:
+        return jsonify({"success": False, "message": "Login required"}), 401
+    
+    data = request.json
+    current_password = data.get('current_password', '')
+    new_password = data.get('new_password', '')
+    
+    conn = get_db_connection()
+    user = conn.execute('SELECT * FROM users WHERE username = ?', (session['username'],)).fetchone()
+    
+    if not user or not check_password_hash(user['password'], current_password):
+        conn.close()
+        return jsonify({"success": False, "message": "Current password is incorrect"}), 400
+    
+    hashed_pw = generate_password_hash(new_password)
+    conn.execute('UPDATE users SET password = ? WHERE username = ?', (hashed_pw, session['username']))
+    conn.commit()
+    conn.close()
+    
+    return jsonify({"success": True, "message": "Password changed successfully"})
+
 @app.route('/api/signup/step1', methods=['POST'])
 def signup_step1():
     data = request.json
