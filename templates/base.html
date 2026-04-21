@@ -65,33 +65,30 @@
     </div>
 
     <!-- Premium Navbar (Glassmorphism & Pill Shape) -->
-    <nav class="fixed top-6 left-1/2 -translate-x-1/2 w-[90%] max-w-6xl z-[1000] backdrop-blur-xl bg-sw-deep/40 border border-sw-highlight/10 rounded-full py-4 px-8 flex justify-between items-center transition-all duration-500 hover:border-sw-highlight/30 hover:bg-sw-deep/50">
-        <a href="/" class="text-2xl font-serif font-black tracking-tight text-sw-mint hover:text-sw-highlight transition-colors duration-300">
+    <nav class="fixed top-6 left-1/2 -translate-x-1/2 w-[90%] max-w-6xl z-[1000] backdrop-blur-2xl bg-sw-background/30 border border-sw-highlight/20 shadow-[0_10px_30px_rgba(0,0,0,0.2),inset_0_0_10px_rgba(142,182,155,0.05)] rounded-full py-5 px-10 flex justify-between items-center transition-all duration-700 hover:border-sw-highlight/40 hover:bg-sw-background/40 hover:shadow-[0_15px_40px_rgba(0,0,0,0.3),inset_0_0_20px_rgba(142,182,155,0.1)]">
+        <a href="/" class="text-3xl font-serif font-black tracking-tight text-sw-mint hover:text-sw-highlight drop-shadow-md hover:drop-shadow-[0_0_10px_rgba(142,182,155,0.5)] transition-all duration-500">
             SwachhaCity
         </a>
-        <ul class="hidden md:flex gap-10 items-center">
-            <li><a href="/" class="nav-link text-sm font-semibold text-sw-highlight hover:text-sw-mint transition-all">{{ t('home') }}</a></li>
-            <li><a href="/solutions" class="nav-link text-sm font-semibold text-sw-highlight hover:text-sw-mint transition-all">{{ t('solutions') }}</a></li>
-            <li><a href="/map" class="nav-link text-sm font-semibold text-sw-highlight hover:text-sw-mint transition-all">{{ t('map') }}</a></li>
+        <ul class="hidden md:flex gap-12 items-center">
+            <li><a href="/" class="nav-link text-sm font-bold tracking-wide text-sw-highlight/80 hover:text-sw-mint transition-all hover:drop-shadow-[0_0_8px_rgba(218,241,222,0.5)]">{{ t('home') }}</a></li>
+            <li><a href="/solutions" class="nav-link text-sm font-bold tracking-wide text-sw-highlight/80 hover:text-sw-mint transition-all hover:drop-shadow-[0_0_8px_rgba(218,241,222,0.5)]">{{ t('solutions') }}</a></li>
+            <li><a href="/map" class="nav-link text-sm font-bold tracking-wide text-sw-highlight/80 hover:text-sw-mint transition-all hover:drop-shadow-[0_0_8px_rgba(218,241,222,0.5)]">{{ t('map') }}</a></li>
         </ul>
         <div class="flex gap-6 items-center">
             <!-- Navbar Actions -->
-            <a href="/settings" class="w-10 h-10 rounded-full bg-sw-teal/40 border border-sw-highlight/20 flex items-center justify-center hover:bg-sw-highlight/20 hover:border-sw-highlight/40 hover:rotate-90 transition-all duration-500" title="Settings">
-                <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="#8EB69B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+            <a href="/settings" class="w-12 h-12 rounded-full bg-gradient-to-br from-sw-teal/40 to-transparent border border-sw-highlight/20 shadow-[0_0_15px_rgba(0,0,0,0.15)] flex items-center justify-center hover:bg-sw-highlight/20 hover:border-sw-highlight/50 hover:shadow-[0_0_25px_rgba(142,182,155,0.4)] hover:rotate-90 hover:scale-110 transition-all duration-500" title="Settings">
+                <svg class="w-5 h-5 drop-shadow-[0_0_3px_rgba(142,182,155,0.5)]" viewBox="0 0 24 24" fill="none" stroke="#8EB69B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
             </a>
             {% if session.username %}
-                <a href="/drives/create" class="flex items-center gap-2 px-6 py-2.5 bg-sw-mint text-sw-background rounded-full text-xs font-bold uppercase tracking-widest hover:scale-105 transition-all duration-300 shadow-xl shadow-sw-mint/20">
+                <a href="/drives/create" class="flex items-center gap-3 px-8 py-3.5 bg-sw-mint text-sw-background rounded-full text-xs font-black uppercase tracking-[0.2em] hover:scale-105 hover:shadow-[0_0_20px_rgba(218,241,222,0.6)] hover:bg-white transition-all duration-500 shadow-[0_5px_15px_rgba(218,241,222,0.2)]">
                     {{ t('organize') }}
                 </a>
-                <a href="/dashboard" class="flex items-center gap-2 px-6 py-2.5 bg-sw-highlight text-sw-background rounded-full text-xs font-bold uppercase tracking-widest hover:scale-105 transition-all duration-300 shadow-xl shadow-sw-highlight/20">
-                    <span class="w-1.5 h-1.5 bg-sw-background rounded-full animate-pulse"></span>
+                <a href="/dashboard" class="flex items-center gap-3 px-8 py-3.5 bg-gradient-to-r from-sw-highlight to-sw-teal text-sw-background rounded-full text-xs font-black uppercase tracking-[0.2em] hover:scale-105 hover:shadow-[0_0_25px_rgba(142,182,155,0.6)] transition-all duration-500 shadow-[0_5px_20px_rgba(142,182,155,0.3)]">
+                    <span class="w-2 h-2 bg-sw-background rounded-full animate-pulse shadow-[0_0_8px_white]"></span>
                     {{ t('citizen_hub') }}
                 </a>
-                <a href="/logout" class="px-6 py-2.5 bg-red-500/10 border border-red-500/20 rounded-full text-xs font-bold uppercase tracking-widest text-red-300 hover:bg-red-500 hover:text-white transition-all duration-300">
-                    {{ t('signout') }}
-                </a>
             {% else %}
-                <a href="/login" class="px-8 py-2.5 bg-sw-teal/40 border border-sw-highlight/20 rounded-full text-xs font-bold uppercase tracking-widest text-sw-mint hover:bg-sw-highlight hover:text-sw-background hover:scale-105 transition-all duration-300 shadow-xl shadow-black/20">
+                <a href="/login" class="px-10 py-3.5 bg-gradient-to-br from-sw-teal/30 to-transparent backdrop-blur-md border border-sw-highlight/30 rounded-full text-xs font-black uppercase tracking-[0.2em] text-sw-mint shadow-[0_0_15px_rgba(0,0,0,0.2)] hover:bg-sw-highlight hover:text-sw-background hover:scale-105 hover:shadow-[0_0_25px_rgba(142,182,155,0.5)] hover:border-transparent transition-all duration-500">
                     {{ t('login') }}
                 </a>
             {% endif %}

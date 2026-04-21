@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwachhaCity - Citizen Hub | Your Environmental Impact</title>
+    
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (Latest v3 CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'sw-background': '#051F20',
+                        'sw-deep': '#0B2B26',
+                        'sw-mid': '#163832',
+                        'sw-teal': '#235347',
+                        'sw-highlight': '#8EB69B',
+                        'sw-mint': '#DAF1DE',
+                    },
+                    fontFamily: {
+                        'sans': ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Dependency Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/Draggable.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Three.js Import Map -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+        }
+    }
+    </script>
+
+    <!-- Custom Elite Styles -->
+    <link rel="stylesheet" href="/static/css/styles.css">
+    
+    
+<style>
+    .glass-card {
+        background: rgba(11, 43, 38, 0.4);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(142, 182, 155, 0.1);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    }
+    
+    .glow-border {
+        position: relative;
+    }
+    
+    .glow-border::before {
+        content: "";
+        position: absolute;
+        inset: -2px;
+        border-radius: inherit;
+        background: linear-gradient(45deg, rgba(142, 182, 155, 0.5), transparent, rgba(35, 83, 71, 0.5));
+        z-index: -1;
+        transition: opacity 0.3s ease;
+        opacity: 0;
+    }
+    
+    .glow-border:hover::before {
+        opacity: 1;
+    }
+
+    .text-gradient {
+        background: linear-gradient(135deg, #DAF1DE 0%, #8EB69B 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    
+    .particle-layer {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background-image: radial-gradient(circle at center, #8EB69B 1px, transparent 1px);
+        background-size: 40px 40px;
+        opacity: 0.05;
+        animation: floatParticles 20s linear infinite;
+    }
+    
+    @keyframes floatParticles {
+        0% { transform: translateY(0); }
+        100% { transform: translateY(-40px); }
+    }
+
+    .progress-bar-glow {
+        box-shadow: 0 0 15px rgba(142, 182, 155, 0.6);
+    }
+</style>
+
+</head>
+<body class="bg-sw-background text-sw-mint font-sans overflow-x-hidden selection:bg-sw-highlight selection:text-sw-background">
+    <!-- Global Animated Background -->
+    <div id="premium-bg-container" class="fixed inset-0 z-[-1] pointer-events-none">
+        <canvas id="bg-canvas"></canvas>
+        <canvas id="threeViewport" class="fixed inset-0 z-[-1] pointer-events-none opacity-40"></canvas>
+        <div class="noise-overlay"></div>
+        <div class="glow-orb" id="orb-1"></div>
+        <div class="glow-orb" id="orb-2"></div>
+        <div class="glow-orb" id="orb-3"></div>
+        <div class="glow-orb" id="orb-mouse"></div>
+    </div>
+
+    <!-- Premium Navbar (Glassmorphism & Pill Shape) -->
+    <nav class="fixed top-6 left-1/2 -translate-x-1/2 w-[90%] max-w-6xl z-[1000] backdrop-blur-xl bg-sw-deep/40 border border-sw-highlight/10 rounded-full py-4 px-8 flex justify-between items-center transition-all duration-500 hover:border-sw-highlight/30 hover:bg-sw-deep/50">
+        <a href="/" class="text-2xl font-serif font-black tracking-tight text-sw-mint hover:text-sw-highlight transition-colors duration-300">
+            SwachhaCity
+        </a>
+        <ul class="hidden md:flex gap-10 items-center">
+            <li><a href="/" class="nav-link text-sm font-semibold text-sw-highlight hover:text-sw-mint transition-all">Home</a></li>
+            <li><a href="/solutions" class="nav-link text-sm font-semibold text-sw-highlight hover:text-sw-mint transition-all">Solutions</a></li>
+            <li><a href="/map" class="nav-link text-sm font-semibold text-sw-highlight hover:text-sw-mint transition-all">Live Map</a></li>
+        </ul>
+        <div class="flex gap-6 items-center">
+            <!-- Navbar Actions -->
+            <a href="/settings" class="w-10 h-10 rounded-full bg-sw-teal/40 border border-sw-highlight/20 flex items-center justify-center hover:bg-sw-highlight/20 hover:border-sw-highlight/40 hover:rotate-90 transition-all duration-500" title="Settings">
+                <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="#8EB69B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+            </a>
+            
+                <a href="/drives/create" class="flex items-center gap-2 px-6 py-2.5 bg-sw-mint text-sw-background rounded-full text-xs font-bold uppercase tracking-widest hover:scale-105 transition-all duration-300 shadow-xl shadow-sw-mint/20">
+                    Organize
+                </a>
+                <a href="/dashboard" class="flex items-center gap-2 px-6 py-2.5 bg-sw-highlight text-sw-background rounded-full text-xs font-bold uppercase tracking-widest hover:scale-105 transition-all duration-300 shadow-xl shadow-sw-highlight/20">
+                    <span class="w-1.5 h-1.5 bg-sw-background rounded-full animate-pulse"></span>
+                    Citizen Hub
+                </a>
+                <a href="/logout" class="px-6 py-2.5 bg-red-500/10 border border-red-500/20 rounded-full text-xs font-bold uppercase tracking-widest text-red-300 hover:bg-red-500 hover:text-white transition-all duration-300">
+                    Sign Out
+                </a>
+            
+        </div>
+    </nav>
+
+    <!-- Main Content Area (Floating Layers) -->
+    <main class="relative z-10 w-full">
+        
+<section class="section-container relative min-h-screen pt-32 pb-20 overflow-hidden">
+    <!-- Animated Gradient Background & Textures -->
+    <div class="absolute inset-0 z-[-1] bg-gradient-to-br from-sw-background via-sw-deep to-sw-background"></div>
+    <div class="absolute inset-0 z-[-1] opacity-30 mix-blend-overlay" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E');"></div>
+    <div class="absolute inset-0 z-[-1] bg-[radial-gradient(circle_at_50%_0%,rgba(35,83,71,0.4)_0%,transparent_50%)]"></div>
+    <div class="particle-layer"></div>
+
+    <div class="max-w-7xl mx-auto px-6 relative z-10 pt-10">
+        
+        <!-- Dashboard Header & Profile -->
+        <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-20 gap-10">
+            <!-- Hero Title -->
+            <div class="header-anim">
+                <p class="text-sw-highlight font-black uppercase tracking-[0.4em] text-xs mb-4 opacity-80 flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-sw-highlight animate-pulse shadow-[0_0_8px_rgba(142,182,155,0.8)]"></span>
+                    Elite Sector 04 • Pune Central
+                </p>
+                <h1 class="text-6xl md:text-8xl font-black leading-tight tracking-tighter">
+                    Citizen <br>
+                    <span class="text-gradient italic drop-shadow-[0_0_25px_rgba(142,182,155,0.4)]">Hub</span>
+                </h1>
+            </div>
+
+            <!-- Enhanced User Profile Card -->
+            <div class="glass-card glow-border p-6 rounded-3xl w-full lg:w-auto min-w-[320px] relative group transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_10px_40px_rgba(35,83,71,0.4)]">
+                <div class="absolute inset-0 bg-gradient-to-r from-sw-highlight/5 to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <div class="flex items-center gap-6 relative z-10">
+                    <div class="relative">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-sw-teal to-sw-highlight flex items-center justify-center text-3xl shadow-[0_0_20px_rgba(142,182,155,0.4)]">
+                            👤
+                        </div>
+                        <div class="absolute -bottom-2 -right-2 w-6 h-6 bg-sw-background rounded-full flex items-center justify-center border border-sw-highlight/30">
+                            <span class="text-sw-highlight text-xs">🌿</span>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-sw-mint/50 text-[10px] uppercase font-black tracking-widest mb-1">Verified Identity</p>
+                        <h4 class="font-bold text-2xl text-sw-mint mb-1" id="dash-username">citizen_01</h4>
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded-md bg-sw-highlight/20 text-sw-highlight text-[10px] font-bold uppercase border border-sw-highlight/30">Lvl 4</span>
+                            <span class="text-sw-mint/70 text-xs">Eco Contributor</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Progress Bar -->
+                <div class="mt-5">
+                    <div class="flex justify-between text-[10px] text-sw-mint/60 mb-1 font-bold">
+                        <span>Progress to Next Lvl</span>
+                        <span>80%</span>
+                    </div>
+                    <div class="w-full h-2 bg-sw-background/50 rounded-full overflow-hidden border border-sw-highlight/10 relative">
+                        <div class="absolute top-0 left-0 h-full bg-gradient-to-r from-sw-teal to-sw-highlight w-[80%] rounded-full progress-bar-glow origin-left"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="w-full h-px bg-gradient-to-r from-transparent via-sw-highlight/20 to-transparent mb-16"></div>
+
+        <!-- Premium Stats Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16 stats-grid">
+            <!-- Impact Score -->
+            <div class="glass-card glow-border p-8 rounded-[32px] relative overflow-hidden group transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_15px_40px_rgba(0,0,0,0.3)]">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-sw-highlight to-transparent opacity-50 group-hover:opacity-100 transition-opacity"></div>
+                
+                <div class="flex justify-between items-start mb-6">
+                    <h3 class="text-sw-highlight font-black uppercase tracking-widest text-[11px] bg-sw-highlight/10 px-3 py-1 rounded-lg border border-sw-highlight/20">Impact Score</h3>
+                    <div class="w-10 h-10 rounded-xl bg-sw-teal/30 flex items-center justify-center text-xl shadow-[0_0_15px_rgba(142,182,155,0.2)] group-hover:scale-110 transition-transform">🌟</div>
+                </div>
+                
+                <div class="text-6xl font-black mb-3 counter text-gradient drop-shadow-md" id="dash-points" data-target="0">0</div>
+                <p class="text-sw-mint/60 text-sm leading-relaxed">Verified environment impact points earned through civic action.</p>
+                <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-sw-highlight/5 rounded-full blur-3xl group-hover:bg-sw-highlight/15 transition-colors"></div>
+            </div>
+
+            <!-- Reported Sites -->
+            <div class="glass-card glow-border p-8 rounded-[32px] relative overflow-hidden group transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_15px_40px_rgba(0,0,0,0.3)]">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-sw-mint to-transparent opacity-50 group-hover:opacity-100 transition-opacity"></div>
+                
+                <div class="flex justify-between items-start mb-6">
+                    <h3 class="text-sw-mint font-black uppercase tracking-widest text-[11px] bg-sw-mint/10 px-3 py-1 rounded-lg border border-sw-mint/20">Sites Cleansed</h3>
+                    <div class="w-10 h-10 rounded-xl bg-sw-teal/30 flex items-center justify-center text-xl shadow-[0_0_15px_rgba(218,241,222,0.2)] group-hover:scale-110 transition-transform">🗑️</div>
+                </div>
+                
+                <div class="text-6xl font-black mb-3 counter text-sw-mint drop-shadow-md" data-target="12">0</div>
+                <p class="text-sw-mint/60 text-sm leading-relaxed">Community reports successfully resolved via your coordination.</p>
+                <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-sw-mint/5 rounded-full blur-3xl group-hover:bg-sw-mint/10 transition-colors"></div>
+            </div>
+
+            <!-- Local AQI -->
+            <div class="glass-card glow-border p-8 rounded-[32px] relative overflow-hidden group transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_15px_40px_rgba(142,182,155,0.2)] border-b-4 border-b-sw-highlight">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-sw-highlight to-transparent opacity-50 group-hover:opacity-100 transition-opacity"></div>
+                
+                <div class="flex justify-between items-start mb-6">
+                    <h3 class="text-sw-highlight font-black uppercase tracking-widest text-[11px] bg-sw-highlight/10 px-3 py-1 rounded-lg border border-sw-highlight/20">Local AQI Hub</h3>
+                    <div class="w-10 h-10 rounded-xl bg-sw-teal/30 flex items-center justify-center text-xl shadow-[0_0_20px_rgba(142,182,155,0.4)] group-hover:scale-110 transition-transform">💨</div>
+                </div>
+                
+                <div class="flex items-end gap-3 mb-3">
+                    <div class="text-6xl font-black counter text-sw-highlight drop-shadow-[0_0_15px_rgba(142,182,155,0.5)]" data-target="42">0</div>
+                    <div class="text-sm font-bold text-sw-highlight pb-2 px-2 py-1 rounded bg-sw-highlight/10 border border-sw-highlight/20">Excellent</div>
+                </div>
+                <p class="text-sw-mint/60 text-sm leading-relaxed">Air quality index in your immediate vicinity is currently Air quality is optimal.</p>
+                <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-sw-highlight/10 rounded-full blur-3xl group-hover:bg-sw-highlight/20 transition-colors"></div>
+            </div>
+        </div>
+
+        <div class="w-full h-px bg-gradient-to-r from-transparent via-sw-highlight/20 to-transparent mb-16"></div>
+
+        <!-- Activity & Actions Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            
+            <!-- Left Column: Quick Actions & Upcoming Drives -->
+            <div class="lg:col-span-7 space-y-10" data-aos="fade-up">
+                
+                <!-- Advanced Quick Actions -->
+                <div>
+                    <h2 class="text-2xl font-black mb-6 flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-sw-highlight/20 flex items-center justify-center text-sm border border-sw-highlight/30">⚡</span>
+                        Priority Settings
+                    </h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <button onclick="toggleReportModal(true)" class="relative group overflow-hidden glass-card p-6 rounded-3xl text-left border border-sw-highlight/10 hover:border-sw-highlight/40 transition-all duration-300 hover:shadow-[0_0_20px_rgba(142,182,155,0.2)]">
+                            <div class="absolute inset-0 bg-sw-highlight translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out z-0"></div>
+                            <div class="relative z-10 group-hover:text-sw-background transition-colors duration-300">
+                                <div class="w-12 h-12 rounded-xl bg-sw-background/50 border border-sw-highlight/20 flex items-center justify-center mb-4 group-hover:bg-sw-background/20 group-hover:border-sw-background/30 transition-colors">
+                                    <svg class="w-6 h-6 stroke-sw-highlight group-hover:stroke-sw-background transition-colors" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v8"/><path d="m16 6-4 4-4-4"/><rect width="20" height="8" x="2" y="14" rx="2"/></svg>
+                                </div>
+                                <h4 class="font-bold text-lg mb-1">Report Issue</h4>
+                                <p class="text-[10px] uppercase font-black tracking-widest opacity-60">Civic Intelligence</p>
+                            </div>
+                        </button>
+
+                        <a href="/drives" class="relative group overflow-hidden glass-card p-6 rounded-3xl text-left border border-sw-highlight/10 hover:border-sw-highlight/40 transition-all duration-300 hover:shadow-[0_0_20px_rgba(142,182,155,0.2)] block">
+                            <div class="absolute inset-0 bg-sw-highlight translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out z-0"></div>
+                            <div class="relative z-10 group-hover:text-sw-background transition-colors duration-300">
+                                <div class="w-12 h-12 rounded-xl bg-sw-background/50 border border-sw-highlight/20 flex items-center justify-center mb-4 group-hover:bg-sw-background/20 group-hover:border-sw-background/30 transition-colors">
+                                    <svg class="w-6 h-6 stroke-sw-highlight group-hover:stroke-sw-background transition-colors" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                                </div>
+                                <h4 class="font-bold text-lg mb-1">Community Drives</h4>
+                                <p class="text-[10px] uppercase font-black tracking-widest opacity-60">Civic Mobilization</p>
+                            </div>
+                        </a>
+                        
+                        <a href="/rewards" class="relative group overflow-hidden glass-card p-6 rounded-3xl text-left border border-sw-mint/10 hover:border-sw-mint/40 transition-all duration-300 hover:shadow-[0_0_20px_rgba(218,241,222,0.2)] md:col-span-2 flex items-center justify-between block">
+                            <div class="absolute inset-0 bg-gradient-to-r from-sw-mint/5 to-transparent group-hover:opacity-100 transition-opacity opacity-0 z-0"></div>
+                            <div class="flex items-center gap-5 relative z-10">
+                                <div class="w-14 h-14 rounded-full bg-sw-teal/30 border border-sw-mint/20 flex items-center justify-center shadow-[0_0_15px_rgba(218,241,222,0.1)] group-hover:scale-110 transition-transform">
+                                    <svg class="w-7 h-7 stroke-sw-mint" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-xl text-sw-mint mb-1">Rewards Center</h4>
+                                    <p class="text-[10px] uppercase font-black tracking-widest opacity-60 text-sw-mint/80">Redeem Earned Points</p>
+                                </div>
+                            </div>
+                            <div class="text-right relative z-10">
+                                <div class="text-2xl font-black text-sw-mint drop-shadow-[0_0_10px_rgba(218,241,222,0.5)]">0 SC</div>
+                                <div class="text-[10px] uppercase font-bold text-sw-mint/50 flex items-center gap-1 justify-end">
+                                    Available <span class="w-1.5 h-1.5 rounded-full bg-sw-mint animate-pulse"></span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Upcoming Drives -->
+                <div class="glass-card p-8 rounded-[32px] border border-sw-highlight/10 relative overflow-hidden group hover:shadow-[0_10px_40px_rgba(142,182,155,0.1)] transition-all">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-black flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-sw-highlight/20 flex items-center justify-center text-sm border border-sw-highlight/30">📅</span>
+                            Upcoming Drives
+                        </h2>
+                        <a href="/drives" class="text-xs font-bold uppercase tracking-widest text-sw-highlight hover:text-sw-mint transition-colors">View All</a>
+                    </div>
+                    
+                    <div class="space-y-4 relative z-10">
+                        <div class="flex gap-5 items-center p-4 rounded-2xl bg-sw-background/40 border border-sw-highlight/5 hover:border-sw-highlight/30 hover:bg-sw-highlight/5 transition-all group/item cursor-pointer">
+                            <div class="text-center px-4 py-2 bg-sw-highlight/10 rounded-xl border border-sw-highlight/20 group-hover/item:bg-sw-highlight group-hover/item:text-sw-background transition-colors">
+                                <div class="text-[10px] font-black uppercase">Apr</div>
+                                <div class="text-xl font-black">24</div>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-lg group-hover/item:text-sw-highlight transition-colors">Mula-Mutha River Cleanup</h4>
+                                <p class="text-xs text-sw-mint/60 flex items-center gap-1 mt-1">
+                                    <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                                    Deccan Gymkhana
+                                </p>
+                            </div>
+                            <div class="hidden sm:flex text-xs font-bold text-sw-highlight bg-sw-highlight/10 px-3 py-1 rounded-lg">
+                                45 Joined
+                            </div>
+                        </div>
+
+                        <div class="flex gap-5 items-center p-4 rounded-2xl bg-sw-background/40 border border-sw-highlight/5 hover:border-sw-highlight/30 hover:bg-sw-highlight/5 transition-all group/item cursor-pointer">
+                            <div class="text-center px-4 py-2 bg-sw-highlight/10 rounded-xl border border-sw-highlight/20 group-hover/item:bg-sw-highlight group-hover/item:text-sw-background transition-colors">
+                                <div class="text-[10px] font-black uppercase">May</div>
+                                <div class="text-xl font-black">02</div>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-lg group-hover/item:text-sw-highlight transition-colors">Vetal Tekdi Plastic Drive</h4>
+                                <p class="text-xs text-sw-mint/60 flex items-center gap-1 mt-1">
+                                    <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                                    Kothrud
+                                </p>
+                            </div>
+                            <div class="hidden sm:flex text-xs font-bold text-sw-highlight bg-sw-highlight/10 px-3 py-1 rounded-lg">
+                                120 Joined
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Recent Activity & Donation -->
+            <div class="lg:col-span-5 space-y-10" data-aos="fade-up" data-aos-delay="100">
+                
+                <!-- Premium Activity Log -->
+                <div class="glass-card p-8 rounded-[32px] border border-sw-highlight/10 relative overflow-hidden group hover:shadow-[0_10px_40px_rgba(142,182,155,0.1)] transition-all">
+                    <div class="absolute -right-10 -top-10 w-40 h-40 bg-sw-highlight/5 rounded-full blur-3xl transition-colors duration-700 group-hover:bg-sw-highlight/15"></div>
+                    <div class="flex justify-between items-center mb-8 relative z-10">
+                        <h2 class="text-2xl font-black">Recent Activity</h2>
+                        <div class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-sw-highlight animate-pulse shadow-[0_0_10px_rgba(142,182,155,0.8)]"></span>
+                            <span class="text-[10px] uppercase font-bold tracking-widest text-sw-highlight">Live</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6 relative z-10 before:absolute before:inset-y-0 before:left-[19px] before:w-[2px] before:bg-gradient-to-b before:from-sw-highlight/20 before:via-sw-highlight/10 before:to-transparent before:-z-10">
+                        <!-- Activity Item 1 -->
+                        <div class="flex gap-5 items-start group/act">
+                            <div class="w-10 h-10 rounded-full bg-sw-background border-2 border-sw-highlight flex items-center justify-center shrink-0 z-10 group-hover/act:scale-110 group-hover/act:shadow-[0_0_15px_rgba(142,182,155,0.4)] transition-all group-hover/act:bg-sw-highlight/10">
+                                <span class="text-sw-highlight text-sm">✅</span>
+                            </div>
+                            <div class="bg-sw-background/30 rounded-2xl p-4 flex-1 border border-sw-highlight/5 group-hover/act:border-sw-highlight/30 group-hover/act:bg-sw-highlight/5 transition-all">
+                                <div class="flex justify-between items-start mb-1">
+                                    <h5 class="font-bold text-sm text-sw-mint group-hover/act:text-sw-highlight transition-colors">Zero-Waste Verified</h5>
+                                    <span class="text-[9px] text-sw-highlight font-bold">2H AGO</span>
+                                </div>
+                                <p class="text-xs text-sw-mint/60">Successfully separated organic waste. +10 SC earned.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Activity Item 2 -->
+                        <div class="flex gap-5 items-start group/act">
+                            <div class="w-10 h-10 rounded-full bg-sw-background border-2 border-sw-teal flex items-center justify-center shrink-0 z-10 group-hover/act:scale-110 group-hover/act:shadow-[0_0_15px_rgba(35,83,71,0.6)] transition-all group-hover/act:bg-sw-teal/10">
+                                <span class="text-sw-teal text-sm">📍</span>
+                            </div>
+                            <div class="bg-sw-background/30 rounded-2xl p-4 flex-1 border border-sw-highlight/5 group-hover/act:border-sw-teal/30 group-hover/act:bg-sw-teal/5 transition-all">
+                                <div class="flex justify-between items-start mb-1">
+                                    <h5 class="font-bold text-sm text-sw-mint group-hover/act:text-white transition-colors">New Area Reported</h5>
+                                    <span class="text-[9px] text-sw-mint/40 font-bold">YESTERDAY</span>
+                                </div>
+                                <p class="text-xs text-sw-mint/60">Illegal dumping spotted at Koregaon Park. Under review.</p>
+                            </div>
+                        </div>
+
+                        <!-- Activity Item 3 -->
+                        <div class="flex gap-5 items-start group/act">
+                            <div class="w-10 h-10 rounded-full bg-sw-background border-2 border-sw-mint/30 flex items-center justify-center shrink-0 z-10 group-hover/act:scale-110 group-hover/act:shadow-[0_0_15px_rgba(218,241,222,0.2)] transition-all group-hover/act:bg-sw-mint/5">
+                                <span class="text-sw-mint/80 text-sm opacity-60 group-hover/act:opacity-100 transition-opacity">🤝</span>
+                            </div>
+                            <div class="bg-sw-background/30 rounded-2xl p-4 flex-1 border border-sw-highlight/5 group-hover/act:border-sw-mint/20 group-hover/act:bg-sw-mint/5 transition-all">
+                                <div class="flex justify-between items-start mb-1">
+                                    <h5 class="font-bold text-sm text-sw-mint group-hover/act:text-white transition-colors">Joined Community Drive</h5>
+                                    <span class="text-[9px] text-sw-mint/40 font-bold">3 DAYS AGO</span>
+                                </div>
+                                <p class="text-xs text-sw-mint/60">Registered for Mula-Mutha river cleanup initiative.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Call to Action: Buy Us a Mask -->
+                <div class="glass-card p-1 rounded-3xl bg-gradient-to-br from-sw-highlight/30 via-sw-background to-sw-teal/30 relative group overflow-hidden hover:shadow-[0_10px_30px_rgba(142,182,155,0.2)] transition-shadow duration-500">
+                    <div class="absolute inset-0 opacity-50 z-0 bg-[radial-gradient(circle_at_50%_50%,rgba(142,182,155,0.1)_0%,transparent_50%)] group-hover:scale-150 transition-transform duration-700"></div>
+                    <div class="bg-sw-background/80 backdrop-blur-xl p-8 rounded-[30px] relative z-10 flex flex-col items-center text-center border border-sw-highlight/10 h-full justify-center">
+                        <div class="w-16 h-16 rounded-full bg-sw-highlight/10 flex items-center justify-center text-3xl mb-4 group-hover:scale-110 group-hover:-rotate-12 transition-transform duration-500 shadow-[0_0_20px_rgba(142,182,155,0.2)] border border-sw-highlight/20">😷</div>
+                        <h3 class="text-2xl font-black mb-2">Buy Us A Mask</h3>
+                        <p class="text-sm text-sw-mint/60 mb-6">Support frontline workers with protective gear.</p>
+                        <button onclick="openDonationModal()" class="w-full py-4 bg-sw-highlight/10 border border-sw-highlight/40 text-sw-highlight text-xs font-black uppercase tracking-widest rounded-xl hover:bg-sw-highlight hover:text-sw-background hover:shadow-[0_0_25px_rgba(142,182,155,0.5)] transition-all duration-300 group-hover:bg-sw-highlight/20">
+                            Make a Contribution
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Donation Modal -->
+<div id="donation-modal" class="fixed inset-0 z-[2000] flex items-center justify-center bg-sw-background/90 backdrop-blur-md hidden opacity-0 transition-all duration-500">
+    <div class="glass-card p-10 md:p-14 rounded-[40px] w-full max-w-xl mx-6 relative border border-sw-highlight/20 shadow-[0_20px_60px_rgba(0,0,0,0.5)] glow-border">
+        <button onclick="toggleDonationModal(false)" class="absolute top-6 right-6 text-sw-mint/40 hover:text-sw-highlight hover:rotate-90 text-4xl transition-all duration-300">×</button>
+        
+        <div class="text-center mb-10">
+            <div class="w-20 h-20 bg-sw-highlight/10 rounded-full flex items-center justify-center text-4xl mx-auto mb-6 shadow-[0_0_20px_rgba(142,182,155,0.2)] border border-sw-highlight/20">😷</div>
+            <h2 class="text-3xl font-black mb-3">Buy Us <span class="text-gradient italic"> A Mask</span></h2>
+            <p class="text-sw-mint/60 text-sm max-w-xs mx-auto leading-relaxed">Directly support front-line sanitation workers. Your contribution provides essential protective gear.</p>
+        </div>
+
+        <div class="space-y-6">
+            <div class="grid grid-cols-3 gap-4">
+                <button onclick="selectAmount(50, this)" class="amt-btn py-4 rounded-xl bg-sw-background border border-sw-highlight/20 text-sw-mint font-bold hover:bg-sw-highlight/20 hover:border-sw-highlight transition-all">₹50</button>
+                <button onclick="selectAmount(100, this)" class="amt-btn py-4 rounded-xl bg-sw-background border border-sw-highlight/20 text-sw-mint font-bold hover:bg-sw-highlight/20 hover:border-sw-highlight transition-all">₹100</button>
+                <button onclick="selectAmount(500, this)" class="amt-btn py-4 rounded-xl bg-sw-background border border-sw-highlight/20 text-sw-mint font-bold hover:bg-sw-highlight/20 hover:border-sw-highlight transition-all">₹500</button>
+            </div>
+            
+            <div class="space-y-2">
+                <label class="text-[10px] uppercase font-black tracking-widest text-sw-highlight ml-1">Custom Amount (INR)</label>
+                <input type="number" id="custom-amt" placeholder="Enter amount..." class="w-full bg-sw-background border border-sw-highlight/20 rounded-xl px-6 py-4 text-sw-mint focus:border-sw-highlight focus:ring-1 focus:ring-sw-highlight outline-none text-lg font-bold transition-all placeholder:text-sw-mint/20">
+            </div>
+
+            <div id="impact-preview" class="text-center py-4 bg-sw-highlight/5 rounded-xl border border-dashed border-sw-highlight/30 hidden transition-all">
+                <p class="text-xs text-sw-mint/80 font-medium">Equips frontline with <span id="mask-count" class="text-sw-highlight font-black text-sm">0</span> high-grade masks</p>
+            </div>
+
+            <button onclick="processDonation()" id="donate-submit-btn" class="w-full py-5 bg-gradient-to-r from-sw-highlight to-sw-teal text-sw-background rounded-xl font-black uppercase tracking-widest hover:scale-[1.02] shadow-[0_10px_20px_rgba(142,182,155,0.3)] transition-all mt-4 border border-sw-highlight">
+                Initiate Secure Contribution
+            </button>
+            
+            <p class="text-[9px] text-center text-sw-mint/40 uppercase tracking-[0.2em] font-medium mt-6 flex justify-center items-center gap-2">
+                <svg class="w-3 h-3 text-sw-highlight/50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                256-bit Secure Gateway
+            </p>
+        </div>
+    </div>
+</div>
+
+    </main>
+
+    <!-- Global Footer -->
+    <footer class="relative z-10 w-full overflow-hidden mt-12">
+        <!-- Optional Top Highlight/Gradient -->
+        <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-sw-highlight/30 to-transparent"></div>
+        
+        <div class="glass border-x-0 border-b-0 rounded-t-[50px] md:rounded-t-[80px] bg-sw-deep/60 pt-20 pb-12 relative">
+            <div class="max-w-7xl mx-auto px-8 md:px-12 grid grid-cols-1 md:grid-cols-4 gap-16 md:gap-12 mb-16 relative z-10">
+                <!-- Branding & About Col -->
+                <div class="space-y-6 md:col-span-1">
+                    <a href="/" class="block text-3xl font-serif font-black tracking-tight text-sw-mint hover:text-sw-highlight transition-colors duration-300">
+                        SwachhaCity<span class="text-sw-highlight text-4xl leading-[0]">.</span>
+                    </a>
+                    <p class="text-sw-mint/70 text-sm leading-relaxed">
+                        Join the movement to transform Pune into a smarter, cleaner, and greener urban ecosystem.
+                    </p>
+                </div>
+                <!-- Goals Col -->
+                <div class="space-y-6 md:col-span-1">
+                    <h4 class="text-xs font-black uppercase tracking-widest text-sw-highlight mb-4">Our Directives</h4>
+                        <li><a href="/map" class="hover:text-sw-mint hover:translate-x-1 transition-transform inline-block">AQI Improvement</a></li>
+                        <li><a href="/" class="hover:text-sw-mint hover:translate-x-1 transition-transform inline-block">Zero-Waste Operations</a></li>
+                        <li><a href="/drives" class="hover:text-sw-mint hover:translate-x-1 transition-transform inline-block">Community Action</a></li>
+                        
+                    </ul>
+                </div>
+                <!-- Legal Col -->
+                <div class="space-y-6 md:col-span-1">
+                    <h4 class="text-xs font-black uppercase tracking-widest text-sw-highlight mb-4">Integrity</h4>
+                    <ul class="space-y-4 text-sw-mint/80 text-sm font-medium">
+                        <li><a href="/terms" class="hover:text-sw-mint hover:translate-x-1 transition-transform inline-block">Privacy Protocol</a></li>
+                        <li><a href="/terms" class="hover:text-sw-mint hover:translate-x-1 transition-transform inline-block">Terms of Service</a></li>
+                        <li><a href="/terms" class="hover:text-sw-mint hover:translate-x-1 transition-transform inline-block">Data Transparency</a></li>
+                    </ul>
+                </div>
+                <!-- Social Col -->
+                <div class="space-y-6 md:col-span-1">
+                    <h4 class="text-xs font-black uppercase tracking-widest text-sw-highlight mb-4">Communications</h4>
+                    <div class="flex gap-4">
+                        <a href="https://www.instagram.com/swachhacity.india?igsh=MWJ1MGNlaTIyc2Q2eg==" target="_blank" class="w-12 h-12 rounded-2xl glass border border-sw-highlight/20 flex items-center justify-center hover:bg-sw-highlight/10 hover:border-sw-highlight/60 transition-all duration-300 group hover:-translate-y-1">
+                           <svg class="w-5 h-5 fill-sw-highlight group-hover:fill-sw-mint transition-colors" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.332 3.608 1.308.975.975 1.247 2.242 1.308 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.332 2.633-1.308 3.608-.975.975-2.242 1.247-3.608 1.308-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.332-3.608-1.308-.975-.975-1.247-2.242-1.308-3.608-.058-1.266-.07-1.646-.07-4.85s.012-3.584.07-4.85c.062-1.366.332-2.633 1.308-3.608.975-.975 2.242-1.247 3.608-1.308 1.266-.058 1.646-.07 4.85-.07zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948s.014 3.667.072 4.947c.2 4.337 2.617 6.78 6.979 6.98 1.281.058 1.689.072 4.948.072s3.667-.014 4.947-.072c4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948s-.014-3.667-.072-4.947c-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                        <a href="https://x.com" target="_blank" class="w-12 h-12 rounded-2xl glass border border-sw-highlight/20 flex items-center justify-center hover:bg-sw-highlight/10 hover:border-sw-highlight/60 transition-all duration-300 group hover:-translate-y-1">
+                           <svg class="w-4 h-4 fill-sw-highlight group-hover:fill-sw-mint transition-colors" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932 6.064-6.932zm-1.292 19.494h2.039L6.486 3.24H4.298l13.311 17.407z"/></svg>
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" class="w-12 h-12 rounded-2xl glass border border-sw-highlight/20 flex items-center justify-center hover:bg-sw-highlight/10 hover:border-sw-highlight/60 transition-all duration-300 group hover:-translate-y-1">
+                           <svg class="w-5 h-5 fill-sw-highlight group-hover:fill-sw-mint transition-colors" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.761 0 5-2.239 5-5v-14c0-2.761-2.239-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bottom Legal Bar -->
+            <div class="relative z-10 max-w-7xl mx-auto px-8 md:px-12 pt-8 border-t border-sw-highlight/10 flex flex-col md:flex-row justify-between items-center gap-6">
+                <p class="text-sw-mint/50 text-[10px] font-bold tracking-widest uppercase">
+                    &copy; 2026 SWACHHACITY. DRIVING PUNE'S URBAN RENEWAL.
+                </p>
+                <div class="flex items-center gap-2 text-sw-mint/50 text-[10px] font-bold tracking-widest uppercase">
+                    <span class="w-2 h-2 rounded-full bg-sw-highlight animate-pulse shadow-[0_0_8px_rgba(142,182,155,0.8)]"></span>
+                    SYSTEMS OPERATIONAL
+                </div>
+            </div>
+            
+            <!-- Atmospheric background element -->
+            <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[80%] h-32 bg-sw-highlight/5 blur-[100px] pointer-events-none"></div>
+        </div>
+    </footer>
+
+    <!-- Global Reporting Modal (5-Field Intelligence Capture) -->
+    <div id="report-modal" class="fixed inset-0 z-[2000] flex items-center justify-center bg-sw-background/90 backdrop-blur-sm hidden opacity-0">
+        <div class="glass p-12 md:p-16 rounded-[60px] w-full max-w-2xl mx-6 relative">
+            <button onclick="toggleReportModal(false)" class="absolute top-8 right-8 text-sw-mint/40 hover:text-sw-mint text-3xl">×</button>
+            
+            <div class="text-center mb-10">
+                <h2 class="text-4xl font-black mb-4 text-sw-highlight">Civic <span class="text-sw-mint italic">Intel</span></h2>
+                <p class="text-sw-mint/60 text-sm">Every report is a point of verified environmental action.</p>
+            </div>
+
+            <form id="global-report-form" class="space-y-6">
+                <!-- 1. Category & 2. Area -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                        <label class="text-[10px] uppercase font-black tracking-widest text-sw-highlight">1. Category</label>
+                        <select id="rep-cat" class="w-full bg-sw-background/50 border border-sw-highlight/20 rounded-2xl px-6 py-4 text-sw-mint focus:border-sw-highlight outline-none">
+                            <option value="waste">Waste Accumulation</option>
+                            <option value="drive">Request Community Cleanup</option>
+                            <option value="air">Air Quality Violation</option>
+                            <option value="water">Industrial Water Discharge</option>
+                            <option value="plastic">Single-Use Plastic Violation</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-[10px] uppercase font-black tracking-widest text-sw-highlight">2. Area (Pune Sector)</label>
+                        <select id="rep-area" class="w-full bg-sw-background/50 border border-sw-highlight/20 rounded-2xl px-6 py-4 text-sw-mint focus:border-sw-highlight outline-none">
+                            <optgroup label="Pune Sectors">
+                                <option value="shivajinagar">Shivajinagar</option>
+                                <option value="deccan">Deccan Gymkhana</option>
+                                <option value="camp">Pune Camp</option>
+                                <option value="khadki">Khadki</option>
+                                <option value="bopodi">Bopodi</option>
+                                <option value="yerwada">Yerwada</option>
+                                <option value="vishrantwadi">Vishrantwadi</option>
+                                <option value="dhanori">Dhanori</option>
+                                <option value="lohegaon">Lohegaon</option>
+                                <option value="kalyani">Kalyani Nagar</option>
+                                <option value="koregaon">Koregaon Park</option>
+                                <option value="viman">Viman Nagar</option>
+                                <option value="shaniwar">Shaniwar Peth</option>
+                                <option value="kasba">Kasba Peth</option>
+                                <option value="rasta">Rasta Peth</option>
+                            </optgroup>
+                            <optgroup label="Pune West">
+                                <option value="kothrud">Kothrud</option>
+                                <option value="erandwane">Erandwane</option>
+                                <option value="karve">Karve Nagar</option>
+                                <option value="warje">Warje</option>
+                                <option value="bavdhan">Bavdhan</option>
+                                <option value="pashan">Pashan</option>
+                                <option value="baner">Baner</option>
+                                <option value="balewadi">Balewadi</option>
+                                <option value="aundh">Aundh</option>
+                                <option value="sus">Sus</option>
+                                <option value="lavale">Lavale</option>
+                            </optgroup>
+                            <optgroup label="Pune East">
+                                <option value="kharadi">Kharadi</option>
+                                <option value="wagholi">Wagholi</option>
+                                <option value="hadapsar">Hadapsar</option>
+                                <option value="magarpatta">Magarpatta</option>
+                                <option value="amanora">Amanora</option>
+                                <option value="mundhwa">Mundhwa</option>
+                                <option value="fursungi">Fursungi</option>
+                                <option value="loni">Loni Kalbhor</option>
+                                <option value="wadgaon-sheri">Wadgaon Sheri</option>
+                            </optgroup>
+                            <optgroup label="Pune South">
+                                <option value="swargate">Swargate</option>
+                                <option value="gultekdi">Gultekdi</option>
+                                <option value="sahakar">Sahakar Nagar</option>
+                                <option value="parvati">Parvati</option>
+                                <option value="dhankawadi">Dhankawadi</option>
+                                <option value="bibwewadi">Bibwewadi</option>
+                                <option value="katraj">Katraj</option>
+                                <option value="kondhwa">Kondhwa</option>
+                                <option value="wanowrie">Wanowrie</option>
+                                <option value="undri">Undri</option>
+                                <option value="pisoli">Pisoli</option>
+                                <option value="dhayari">Dhayari</option>
+                                <option value="nanded">Nanded City</option>
+                                <option value="narhe">Narhe</option>
+                                <option value="ambegaon">Ambegaon</option>
+                            </optgroup>
+                            <optgroup label="PCMC (Pimpri-Chinchwad)">
+                                <option value="pimpri">Pimpri</option>
+                                <option value="chinchwad">Chinchwad</option>
+                                <option value="akurdi">Akurdi</option>
+                                <option value="nigdi">Nigdi</option>
+                                <option value="bhosari">Bhosari</option>
+                                <option value="moshi">Moshi</option>
+                                <option value="charholi">Charholi</option>
+                                <option value="dighi">Dighi</option>
+                                <option value="sangvi">Sangvi</option>
+                                <option value="pimple-nilakh">Pimple Nilakh</option>
+                                <option value="pimple-saudagar">Pimple Saudagar</option>
+                                <option value="pimple-gurav">Pimple Gurav</option>
+                                <option value="rahatani">Rahatani</option>
+                                <option value="kalewadi">Kalewadi</option>
+                                <option value="thergaon">Thergaon</option>
+                                <option value="wakad">Wakad</option>
+                                <option value="hinjewadi-pcmc">Hinjewadi</option>
+                                <option value="ravet">Ravet</option>
+                                <option value="kiwale">Kiwale</option>
+                                <option value="chikhali">Chikhali</option>
+                                <option value="talawade">Talawade</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 3. Detailed Address -->
+                <div class="space-y-2">
+                    <label class="text-[10px] uppercase font-black tracking-widest text-sw-highlight">3. Detailed Address</label>
+                    <input type="text" id="rep-addr" placeholder="Street no, landmark, sector..." class="w-full bg-sw-background/50 border border-sw-highlight/20 rounded-2xl px-6 py-4 text-sw-mint focus:border-sw-highlight outline-none">
+                </div>
+
+                <!-- 4. Intelligence Description -->
+                <div class="space-y-2">
+                    <label class="text-[10px] uppercase font-black tracking-widest text-sw-highlight">4. Intelligence Description</label>
+                    <textarea id="rep-desc" rows="3" placeholder="Describe the environmental situation in detail..." class="w-full bg-sw-background/50 border border-sw-highlight/20 rounded-2xl px-6 py-4 text-sw-mint focus:border-sw-highlight outline-none resize-none"></textarea>
+                </div>
+
+                <!-- 5. Photo/Video Proof -->
+                <div class="space-y-2">
+                    <label class="text-[10px] uppercase font-black tracking-widest text-sw-highlight">5. Photo/Video Proof</label>
+                    <input type="file" id="rep-media" class="w-full text-xs text-sw-mint/50 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-[10px] file:font-black file:uppercase file:bg-sw-highlight/10 file:text-sw-highlight hover:file:bg-sw-highlight hover:file:text-sw-background transition-all">
+                </div>
+
+                <button type="submit" class="w-full py-5 bg-sw-highlight text-sw-background rounded-2xl font-black uppercase tracking-widest hover:scale-[1.02] shadow-xl shadow-sw-highlight/20 transition-all mt-6">
+                    Transmit Intel
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- AOS Library Initialization -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- 3D Motion JS Implementation -->
+    <script type="module" src="/static/js/three_core.js"></script>
+    <script type="module" src="/static/js/three_journey.js"></script>
+    
+    <script>
+        function toggleReportModal(show) {
+            const modal = document.getElementById('report-modal');
+            if (show) {
+                modal.classList.remove('hidden');
+                gsap.to(modal, { opacity: 1, duration: 0.4, ease: "power2.out" });
+                gsap.fromTo(modal.querySelector('.glass'), { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.7)" });
+            } else {
+                gsap.to(modal, { opacity: 0, duration: 0.3, onComplete: () => modal.classList.add('hidden') });
+            }
+        }
+
+        if (document.getElementById('global-report-form')) {
+            document.getElementById('global-report-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const btn = e.target.querySelector('button[type="submit"]');
+                const originalText = btn.innerText;
+                btn.innerText = "TRANSMITTING...";
+                btn.disabled = true;
+
+                const reportData = {
+                    category: document.getElementById('rep-cat').value,
+                    area: document.getElementById('rep-area').value,
+                    address: document.getElementById('rep-addr').value,
+                    description: document.getElementById('rep-desc').value
+                };
+
+                try {
+                    const response = await fetch('/api/reports', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(reportData)
+                    });
+                    const d = await response.json();
+                    
+                    if (d.success) {
+                        alert("Intelligence Transmitted. Verification ID: #SW-" + d.report_id + "\n\n+50 Swachh-Coins added to your ledger!");
+                        toggleReportModal(false);
+                        // Refresh rewards data if we are on the rewards page
+                        if (typeof fetchRewardsData === 'function') fetchRewardsData();
+                    } else {
+                        alert("Transmission Failed: " + d.message);
+                    }
+                } catch (error) {
+                    console.error("Report submission failed:", error);
+                } finally {
+                    btn.innerText = originalText;
+                    btn.disabled = false;
+                }
+            });
+        }
+    </script>
+    
+    <script src="/static/js/animations.js"></script>
+    
+<script>
+    let selectedDonationAmount = 0;
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Init AOS with premium settings
+        if(typeof AOS !== 'undefined') {
+            AOS.init({
+                duration: 800,
+                once: true,
+                offset: 50,
+                easing: 'ease-out-cubic'
+            });
+        }
+
+        // GSAP Header Animation
+        const headerAnim = gsap.timeline();
+        headerAnim.from(".header-anim p", { y: 20, opacity: 0, duration: 0.6, ease: "power2.out", delay: 0.2 })
+                  .from(".header-anim h1", { y: 30, opacity: 0, duration: 0.8, ease: "power3.out" }, "-=0.3")
+                  .from(".glass-card", { y: 40, opacity: 0, duration: 0.8, stagger: 0.1, ease: "back.out(1.2)" }, "-=0.5");
+
+        // Counter Animation Setup
+        const counters = document.querySelectorAll('.counter');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter(entry.target);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        counters.forEach(counter => observer.observe(counter));
+        
+        // Progress bar animation
+        gsap.from(".progress-bar-glow", { width: "0%", duration: 1.5, ease: "power3.out", delay: 0.8 });
+    });
+
+    function animateCounter(counter) {
+        const target = +counter.getAttribute('data-target') || parseInt(counter.innerText) || 0;
+        if (!target) return;
+        
+        const duration = 2000;
+        const startTime = performance.now();
+
+        const updateCount = (currentTime) => {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            // Easing function: easeOutQuart
+            const easeProgress = 1 - Math.pow(1 - progress, 4);
+            const current = Math.floor(easeProgress * target);
+            counter.innerText = current;
+
+            if (progress < 1) {
+                requestAnimationFrame(updateCount);
+            } else {
+                counter.innerText = target; // Ensure exact final value
+            }
+        };
+
+        requestAnimationFrame(updateCount);
+    }
+
+    // Donation Logic
+    function openDonationModal() {
+        toggleDonationModal(true);
+    }
+
+    function toggleDonationModal(show) {
+        const modal = document.getElementById('donation-modal');
+        if (show) {
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                gsap.fromTo(modal.querySelector('.glass-card'), 
+                    { scale: 0.95, y: 30, opacity: 0 }, 
+                    { scale: 1, y: 0, opacity: 1, duration: 0.6, ease: "back.out(1.2)" }
+                );
+            }, 10);
+        } else {
+            modal.classList.add('opacity-0');
+            setTimeout(() => modal.classList.add('hidden'), 500);
+        }
+    }
+
+    function selectAmount(amt, btn) {
+        selectedDonationAmount = amt;
+        document.getElementById('custom-amt').value = '';
+        document.querySelectorAll('.amt-btn').forEach(b => {
+            b.classList.remove('bg-sw-highlight/20', 'border-sw-highlight');
+            b.classList.add('bg-sw-background', 'border-sw-highlight/20');
+        });
+        btn.classList.remove('bg-sw-background', 'border-sw-highlight/20');
+        btn.classList.add('bg-sw-highlight/20', 'border-sw-highlight');
+        updateImpactPreview(amt);
+    }
+
+    document.getElementById('custom-amt').addEventListener('input', (e) => {
+        const amt = parseFloat(e.target.value) || 0;
+        selectedDonationAmount = amt;
+        document.querySelectorAll('.amt-btn').forEach(b => {
+            b.classList.remove('bg-sw-highlight/20', 'border-sw-highlight');
+            b.classList.add('bg-sw-background', 'border-sw-highlight/20');
+        });
+        updateImpactPreview(amt);
+    });
+
+    function updateImpactPreview(amt) {
+        const preview = document.getElementById('impact-preview');
+        const count = document.getElementById('mask-count');
+        if (amt > 0) {
+            preview.classList.remove('hidden');
+            // Animate number change
+            gsap.fromTo(count, { scale: 1.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3 });
+            count.innerText = Math.floor(amt / 20); // 20 INR per mask
+        } else {
+            preview.classList.add('hidden');
+        }
+    }
+
+    async function processDonation() {
+        const amt = selectedDonationAmount;
+        if (amt < 10) {
+            alert("Minimum contribution is ₹10.");
+            return;
+        }
+
+        const btn = document.getElementById('donate-submit-btn');
+        btn.innerHTML = `<span class="flex items-center justify-center gap-2"><svg class="w-5 h-5 animate-spin" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" class="opacity-25"></circle><path fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" class="opacity-75"></path></svg> OPENING GATEWAY...</span>`;
+        btn.disabled = true;
+
+        try {
+            const initResponse = await fetch('/api/donate/initiate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ amount: amt })
+            });
+            const initData = await initResponse.json();
+
+            if (!initData.success) {
+                alert("Initiation Failed: " + initData.message);
+                return;
+            }
+
+            btn.innerHTML = `<span class="flex items-center justify-center gap-2"><svg class="w-5 h-5 animate-spin" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" class="opacity-25"></circle><path fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" class="opacity-75"></path></svg> AUTHENTICATING...</span>`;
+            await new Promise(r => setTimeout(r, 1500));
+
+            const verifyResponse = await fetch('/api/donate/verify', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ transaction_id: initData.transaction_id })
+            });
+            const verifyData = await verifyResponse.json();
+
+            if (verifyData.success) {
+                alert(`Mission Success: ${verifyData.message}\n\nA receipt has been issued.`);
+                toggleDonationModal(false);
+                location.reload(); 
+            } else {
+                alert("Verification Failed: " + verifyData.message);
+            }
+        } catch (error) {
+            console.error("Donation flow failed:", error);
+            alert("Connection error. Please try again.");
+        } finally {
+            btn.innerText = "INITIATE CONTRIBUTION";
+            btn.disabled = false;
+        }
+    }
+</script>
+
+</body>
+</html>
