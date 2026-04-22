@@ -4,16 +4,18 @@
  */
 
 :root {
-    --sw-background: #F8FAFC;
+    --sw-background: #F4F8F6;
     --sw-surface: #FFFFFF;
-    --sw-primary: #059669;
-    --sw-accent: #D97706;
-    --sw-text-primary: #0F172A;
-    --sw-text-secondary: #475569;
-    --sw-border: #E2E8F0;
-    --glass-bg: rgba(255, 255, 255, 0.7);
-    --glass-border: rgba(226, 232, 240, 0.8);
-    --shadow-elevation: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --sw-primary: #1B7F5E;
+    --sw-primary-dark: #0F2E2E;
+    --sw-accent: #34D399;
+    --sw-light-green: #A7D7C5;
+    --sw-text-primary: #1A1A1A;
+    --sw-text-secondary: #4A5568;
+    --sw-border: #A7D7C5;
+    --glass-bg: rgba(255, 255, 255, 0.8);
+    --glass-border: rgba(167, 215, 197, 0.5);
+    --shadow-elevation: 0 4px 20px -2px rgba(15, 46, 46, 0.05), 0 2px 10px -2px rgba(15, 46, 46, 0.05);
 }
 
 html {
@@ -83,13 +85,13 @@ h1, h2, h3, h4 {
 .btn-primary {
     background-color: var(--sw-primary);
     color: #FFFFFF;
-    box-shadow: 0 10px 30px rgba(5, 150, 105, 0.2);
+    box-shadow: 0 10px 20px rgba(27, 127, 94, 0.15);
 }
 
 .btn-primary:hover {
-    background-color: #047857;
-    transform: translateY(-2px);
-    box-shadow: 0 15px 40px rgba(5, 150, 105, 0.3);
+    background-color: var(--sw-accent);
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(52, 211, 153, 0.25);
 }
 
 .btn-outline {
@@ -116,6 +118,7 @@ h1, h2, h3, h4 {
 
 .nav-link:hover {
     color: var(--sw-primary);
+    transform: translateY(-1px);
 }
 
 .nav-link::after {
@@ -155,8 +158,8 @@ h1, h2, h3, h4 {
 }
 
 #orb-1 { width: 400px; height: 400px; background: var(--sw-primary); top: -100px; left: -100px; }
-#orb-2 { width: 500px; height: 500px; background: var(--sw-accent); bottom: -150px; right: -100px; }
-#orb-3 { width: 300px; height: 300px; background: #E2E8F0; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+#orb-2 { width: 500px; height: 500px; background: var(--sw-light-green); bottom: -150px; right: -100px; }
+#orb-3 { width: 300px; height: 300px; background: var(--sw-accent); top: 50%; left: 50%; transform: translate(-50%, -50%); }
 #orb-mouse { 
     width: 300px; 
     height: 300px; 
@@ -189,14 +192,14 @@ h1, h2, h3, h4 {
 }
 
 .feature-card:hover {
-    transform: translateY(-0.5rem);
-    border-color: var(--sw-primary);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+    transform: translateY(-0.5rem) scale(1.01);
+    border-color: var(--sw-accent);
+    box-shadow: 0 25px 50px rgba(15, 46, 46, 0.08);
 }
 
 /* Icon Background Utility */
 .icon-circle {
-    background: rgba(5, 150, 105, 0.1);
+    background: rgba(27, 127, 94, 0.1);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -205,7 +208,7 @@ h1, h2, h3, h4 {
 }
 
 .group:hover .icon-circle {
-    background: rgba(5, 150, 105, 0.2);
+    background: rgba(27, 127, 94, 0.2);
     transform: scale(1.1);
 }
 

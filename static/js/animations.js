@@ -54,7 +54,7 @@ function initInteractiveWordAnimations() {
                 
                 headline.addEventListener('mouseenter', () => {
                     gsap.to(textEl, { opacity: 1, y: -5, duration: 0.6, ease: "power2.out", overwrite: true });
-                    gsap.to(headline, { color: '#8EB69B', scale: 1.02, duration: 0.4 });
+                    gsap.to(headline, { color: '#1B7F5E', scale: 1.02, duration: 0.4 });
                 });
                 
                 headline.addEventListener('mouseleave', () => {
@@ -86,14 +86,14 @@ function initInteractiveWordAnimations() {
                         opacity: 1,
                         y: -8,
                         scale: 1.05,
-                        color: '#DAF1DE',
-                        textShadow: '0 0 20px rgba(142, 182, 155, 0.8)',
+                        color: '#34D399',
+                        textShadow: '0 0 20px rgba(52, 211, 153, 0.6)',
                         duration: 0.6,
                         stagger: { amount: 0.4, from: "start" },
                         ease: "back.out(3)",
                         overwrite: true
                     });
-                    gsap.to(headline, { color: '#8EB69B', scale: 1.02, duration: 0.4 });
+                    gsap.to(headline, { color: '#1B7F5E', scale: 1.02, duration: 0.4 });
                 });
 
                 headline.addEventListener('mouseleave', () => {

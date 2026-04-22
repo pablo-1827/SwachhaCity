@@ -28,16 +28,16 @@ function init3DEngine() {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
     // Fog: Volumetric Ethereal Swirl
-    scene.fog = new THREE.FogExp2(0x8EB69B, 0.015);
+    scene.fog = new THREE.FogExp2(0xA7D7C5, 0.01);
 
     // Deep Gradient Background Simulation
-    scene.background = new THREE.Color(0x051F20);
+    scene.background = new THREE.Color(0xF4F8F6);
 
     // Light Setup
     const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
     scene.add(ambientLight);
     
-    const pointLight = new THREE.PointLight(0xDAF1DE, 1);
+    const pointLight = new THREE.PointLight(0x34D399, 1);
     pointLight.position.set(5, 5, 5);
     scene.add(pointLight);
 
@@ -58,7 +58,7 @@ function createFloatingElements() {
     ];
 
     const material = new THREE.MeshPhongMaterial({
-        color: 0xDAF1DE,
+        color: 0x1B7F5E,
         transparent: true,
         opacity: 0.3,
         shininess: 100

@@ -71,7 +71,7 @@ function initParticles() {
         draw() {
             ctx.beginPath();
             ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(5, 150, 105, ${this.opacity * 0.5})`;
+            ctx.fillStyle = `rgba(27, 127, 94, ${this.opacity * 0.5})`;
             ctx.fill();
         }
     }
@@ -175,10 +175,10 @@ function initBackgroundTransitions() {
 
 function updateBackgroundTheme(index) {
     const auraColors = [
-        '#059669', // Hero - Emerald
-        '#10B981', // Features - Light Emerald
-        '#D97706', // AQI - Amber
-        '#E2E8F0'  // Contact - Slate
+        '#1B7F5E', // Hero - Primary Green
+        '#34D399', // Features - Accent Green
+        '#A7D7C5', // AQI - Light Green
+        '#F4F8F6'  // Contact - Background
     ];
     
     const color = auraColors[index % auraColors.length];
