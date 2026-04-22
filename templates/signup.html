@@ -10,19 +10,19 @@
         align-items: flex-start;
         gap: 0.75rem;
         padding: 1rem 1.25rem;
-        background: rgba(5, 31, 32, 0.3);
-        border: 1px solid rgba(142, 182, 155, 0.1);
+        background: #F8FAFC;
+        border: 1px solid #E2E8F0;
         border-radius: 16px;
         transition: all 0.3s;
         cursor: pointer;
     }
     .tc-checkbox-wrapper:hover {
-        border-color: rgba(142, 182, 155, 0.25);
-        background: rgba(5, 31, 32, 0.5);
+        border-color: #059669;
+        background: white;
     }
     .tc-checkbox-wrapper.error {
-        border-color: rgba(239, 68, 68, 0.5);
-        background: rgba(239, 68, 68, 0.05);
+        border-color: #EF4444;
+        background: #FEF2F2;
     }
     .tc-checkbox {
         appearance: none;
@@ -30,7 +30,7 @@
         width: 20px;
         height: 20px;
         min-width: 20px;
-        border: 2px solid rgba(142, 182, 155, 0.3);
+        border: 2px solid #E2E8F0;
         border-radius: 6px;
         cursor: pointer;
         transition: all 0.3s;
@@ -38,8 +38,8 @@
         margin-top: 1px;
     }
     .tc-checkbox:checked {
-        background: #8EB69B;
-        border-color: #8EB69B;
+        background: #059669;
+        border-color: #059669;
     }
     .tc-checkbox:checked::after {
         content: '\2713';
@@ -47,13 +47,13 @@
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
-        color: #051F20;
+        color: white;
         font-size: 12px;
         font-weight: 900;
     }
     .tc-validation-msg {
         font-size: 0.7rem;
-        color: #fca5a5;
+        color: #EF4444;
         margin-top: 0.5rem;
         display: none;
         font-weight: 600;
@@ -77,60 +77,60 @@
 <section class="section-container relative flex items-center justify-center py-32">
     <!-- Step Indicator -->
     <div class="absolute top-32 left-1/2 -translate-x-1/2 flex gap-4 items-center z-20">
-        <div id="step-dot-1" class="w-3 h-3 rounded-full bg-sw-highlight border-4 border-sw-highlight/30"></div>
-        <div class="h-0.5 w-10 bg-sw-highlight/20"></div>
-        <div id="step-dot-2" class="w-3 h-3 rounded-full bg-sw-highlight/20 border-4 border-transparent"></div>
-        <div class="h-0.5 w-10 bg-sw-highlight/20"></div>
-        <div id="step-dot-3" class="w-3 h-3 rounded-full bg-sw-highlight/20 border-4 border-transparent"></div>
+        <div id="step-dot-1" class="w-3 h-3 rounded-full bg-sw-primary border-4 border-sw-primary/30"></div>
+        <div class="h-0.5 w-10 bg-sw-border"></div>
+        <div id="step-dot-2" class="w-3 h-3 rounded-full bg-sw-border border-4 border-transparent"></div>
+        <div class="h-0.5 w-10 bg-sw-border"></div>
+        <div id="step-dot-3" class="w-3 h-3 rounded-full bg-sw-border border-4 border-transparent"></div>
     </div>
 
     <div class="w-full max-w-xl mx-auto px-6 z-10">
-        <div class="glass p-12 md:p-16 rounded-[60px] relative overflow-hidden" id="signup-card">
+        <div class="bg-white p-12 md:p-16 rounded-[60px] relative overflow-hidden border border-sw-border shadow-2xl" id="signup-card">
             
             <!-- Step 1: Identification -->
             <div id="step-1" class="signup-step space-y-8">
                 <div class="text-center">
-                    <h2 class="text-4xl font-black mb-4">{{ t('elite_id') | replace('Identification', '<span class="text-sw-highlight">Identification</span>') | safe }}</h2>
-                    <p class="text-sw-mint/60 text-sm">{{ t('sync_grid_desc') }}</p>
+                    <h2 class="text-4xl font-black mb-4 text-sw-text-primary">{{ t('elite_id') | replace('Identification', '<span class="text-sw-primary">Identification</span>') | safe }}</h2>
+                    <p class="text-sw-text-secondary text-sm">{{ t('sync_grid_desc') }}</p>
                 </div>
                 
                 <div class="space-y-6">
                     <div class="space-y-2">
-                        <label class="text-[10px] uppercase font-black tracking-widest text-sw-highlight">{{ t('full_name') }}</label>
-                        <input type="text" id="reg-name" placeholder="John Doe" class="w-full bg-sw-background/50 border border-sw-highlight/20 rounded-2xl px-6 py-4 text-sw-mint focus:border-sw-highlight outline-none transition-all">
+                        <label class="text-[10px] uppercase font-black tracking-widest text-sw-primary">{{ t('full_name') }}</label>
+                        <input type="text" id="reg-name" placeholder="John Doe" class="w-full bg-sw-background border border-sw-border rounded-2xl px-6 py-4 text-sw-text-primary focus:border-sw-primary outline-none transition-all">
                     </div>
                     
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div class="space-y-2">
-                            <label class="text-[10px] uppercase font-black tracking-widest text-sw-highlight">{{ t('unique_user') }}</label>
-                            <input type="text" id="reg-user" placeholder="citizen_01" class="w-full bg-sw-background/50 border border-sw-highlight/20 rounded-2xl px-6 py-4 text-sw-mint focus:border-sw-highlight outline-none transition-all">
+                            <label class="text-[10px] uppercase font-black tracking-widest text-sw-primary">{{ t('unique_user') }}</label>
+                            <input type="text" id="reg-user" placeholder="citizen_01" class="w-full bg-sw-background border border-sw-border rounded-2xl px-6 py-4 text-sw-text-primary focus:border-sw-primary outline-none transition-all">
                         </div>
                         <div class="space-y-2">
-                            <label class="text-[10px] uppercase font-black tracking-widest text-sw-highlight">{{ t('mobile_no') }}</label>
-                            <input type="tel" id="reg-mobile" placeholder="+91 9876..." class="w-full bg-sw-background/50 border border-sw-highlight/20 rounded-2xl px-6 py-4 text-sw-mint focus:border-sw-highlight outline-none transition-all">
+                            <label class="text-[10px] uppercase font-black tracking-widest text-sw-primary">{{ t('mobile_no') }}</label>
+                            <input type="tel" id="reg-mobile" placeholder="+91 9876..." class="w-full bg-sw-background border border-sw-border rounded-2xl px-6 py-4 text-sw-text-primary focus:border-sw-primary outline-none transition-all">
                         </div>
                     </div>
 
                     <div class="space-y-2">
-                        <label class="text-[10px] uppercase font-black tracking-widest text-sw-highlight">{{ t('email_addr') }}</label>
-                        <input type="email" id="reg-email" placeholder="john@pune.gov.in" class="w-full bg-sw-background/50 border border-sw-highlight/20 rounded-2xl px-6 py-4 text-sw-mint focus:border-sw-highlight outline-none transition-all">
+                        <label class="text-[10px] uppercase font-black tracking-widest text-sw-primary">{{ t('email_addr') }}</label>
+                        <input type="email" id="reg-email" placeholder="john@pune.gov.in" class="w-full bg-sw-background border border-sw-border rounded-2xl px-6 py-4 text-sw-text-primary focus:border-sw-primary outline-none transition-all">
                     </div>
 
                     <div class="space-y-4">
-                        <label class="text-[10px] uppercase font-black tracking-widest text-sw-highlight">{{ t('acc_type') }}</label>
+                        <label class="text-[10px] uppercase font-black tracking-widest text-sw-primary">{{ t('acc_type') }}</label>
                         <div class="grid grid-cols-2 gap-4">
                             <label class="relative cursor-pointer group">
                                 <input type="radio" name="role" value="citizen" checked class="peer sr-only">
-                                <div class="p-4 rounded-2xl border-2 border-sw-highlight/20 bg-sw-teal/10 text-center peer-checked:border-sw-highlight peer-checked:bg-sw-highlight/20 transition-all group-hover:bg-sw-teal/20">
-                                    <p class="font-bold text-sm">{{ t('citizen_role') }}</p>
-                                    <p class="text-[8px] uppercase tracking-widest opacity-50">{{ t('impact_maker') }}</p>
+                                <div class="p-4 rounded-2xl border-2 border-sw-border bg-sw-background text-center peer-checked:border-sw-primary peer-checked:bg-sw-primary/10 transition-all group-hover:bg-sw-primary/5">
+                                    <p class="font-bold text-sm text-sw-text-primary">{{ t('citizen_role') }}</p>
+                                    <p class="text-[8px] uppercase tracking-widest text-sw-text-secondary opacity-50">{{ t('impact_maker') }}</p>
                                 </div>
                             </label>
                             <label class="relative cursor-pointer group">
                                 <input type="radio" name="role" value="NGO" class="peer sr-only">
-                                <div class="p-4 rounded-2xl border-2 border-sw-highlight/20 bg-sw-teal/10 text-center peer-checked:border-sw-highlight peer-checked:bg-sw-highlight/20 transition-all group-hover:bg-sw-teal/20">
-                                    <p class="font-bold text-sm">{{ t('ngo_role') }}</p>
-                                    <p class="text-[8px] uppercase tracking-widest opacity-50">{{ t('auth_hub') }}</p>
+                                <div class="p-4 rounded-2xl border-2 border-sw-border bg-sw-background text-center peer-checked:border-sw-primary peer-checked:bg-sw-primary/10 transition-all group-hover:bg-sw-primary/5">
+                                    <p class="font-bold text-sm text-sw-text-primary">{{ t('ngo_role') }}</p>
+                                    <p class="text-[8px] uppercase tracking-widest text-sw-text-secondary opacity-50">{{ t('auth_hub') }}</p>
                                 </div>
                             </label>
                         </div>
@@ -139,17 +139,17 @@
                     <!-- Terms & Conditions Checkbox -->
                     <div class="tc-checkbox-wrapper" id="tc-wrapper-signup" onclick="document.getElementById('tc-agree-signup').click()">
                         <input type="checkbox" id="tc-agree-signup" class="tc-checkbox" onclick="event.stopPropagation()">
-                        <label for="tc-agree-signup" class="text-xs text-sw-mint/70 cursor-pointer leading-relaxed" onclick="event.stopPropagation()">
-                            I agree to the <a href="/terms" class="text-sw-highlight hover:text-sw-mint underline underline-offset-2 transition-colors" target="_blank" onclick="event.stopPropagation()">Terms & Conditions</a> and <a href="/terms" class="text-sw-highlight hover:text-sw-mint underline underline-offset-2 transition-colors" target="_blank" onclick="event.stopPropagation()">Privacy Policy</a>
+                        <label for="tc-agree-signup" class="text-xs text-sw-text-secondary cursor-pointer leading-relaxed" onclick="event.stopPropagation()">
+                            I agree to the <a href="/terms" class="text-sw-primary hover:text-sw-text-primary underline underline-offset-2 transition-colors" target="_blank" onclick="event.stopPropagation()">Terms & Conditions</a> and <a href="/terms" class="text-sw-primary hover:text-sw-text-primary underline underline-offset-2 transition-colors" target="_blank" onclick="event.stopPropagation()">Privacy Policy</a>
                         </label>
                     </div>
                     <div class="tc-validation-msg" id="tc-error-signup">⚠ You must agree to the Terms & Conditions to register</div>
 
                     <div class="pt-6">
-                        <p class="text-[10px] uppercase font-black tracking-widest text-sw-highlight mb-4 text-center">{{ t('verify_via') }}</p>
+                        <p class="text-[10px] uppercase font-black tracking-widest text-sw-primary mb-4 text-center">{{ t('verify_via') }}</p>
                         <div class="flex gap-4">
-                            <button onclick="submitStep1('mobile')" class="flex-1 py-4 bg-sw-teal/30 hover:bg-sw-highlight hover:text-sw-background rounded-2xl font-bold transition-all border border-sw-highlight/20">{{ t('mobile_sms') }}</button>
-                            <button onclick="submitStep1('email')" class="flex-1 py-4 bg-sw-teal/30 hover:bg-sw-highlight hover:text-sw-background rounded-2xl font-bold transition-all border border-sw-highlight/20">{{ t('email_otp') }}</button>
+                            <button onclick="submitStep1('mobile')" class="flex-1 py-4 bg-sw-background hover:bg-sw-primary hover:text-white rounded-2xl font-bold transition-all border border-sw-border">{{ t('mobile_sms') }}</button>
+                            <button onclick="submitStep1('email')" class="flex-1 py-4 bg-sw-background hover:bg-sw-primary hover:text-white rounded-2xl font-bold transition-all border border-sw-border">{{ t('email_otp') }}</button>
                         </div>
                     </div>
                 </div>
@@ -158,50 +158,45 @@
             <!-- Step 2: Verification -->
             <div id="step-2" class="signup-step hidden space-y-8">
                 <div class="text-center">
-                    <h2 class="text-4xl font-black mb-4">{{ t('grid_verif') | replace('Verification', '<span class="text-sw-highlight">Verification</span>') | safe }}</h2>
-                    <p id="verification-msg" class="text-sw-mint/60 text-sm">{{ t('auth_trans_desc') }}</p>
+                    <h2 class="text-4xl font-black mb-4 text-sw-text-primary">{{ t('grid_verif') | replace('Verification', '<span class="text-sw-primary">Verification</span>') | safe }}</h2>
+                    <p id="verification-msg" class="text-sw-text-secondary text-sm">{{ t('auth_trans_desc') }}</p>
                 </div>
 
                 <div class="space-y-8">
                     <div class="flex justify-center gap-4">
-                        <input type="text" maxlength="4" id="otp-input" placeholder="0000" class="w-40 text-center text-4xl bg-sw-background/50 border border-sw-highlight/20 rounded-2xl py-6 font-black tracking-[0.5em] text-sw-highlight focus:border-sw-mint outline-none transition-all">
+                        <input type="text" maxlength="4" id="otp-input" placeholder="0000" class="w-40 text-center text-4xl bg-sw-background border border-sw-border rounded-2xl py-6 font-black tracking-[0.5em] text-sw-text-primary focus:border-sw-primary outline-none transition-all">
                     </div>
                     
-                    <button onclick="submitStep2()" class="w-full py-5 bg-sw-highlight text-sw-background rounded-2xl font-black uppercase tracking-widest hover:scale-105 transition-all shadow-xl shadow-sw-highlight/20">{{ t('verify_identity') }}</button>
+                    <button onclick="submitStep2()" class="w-full py-6 bg-sw-primary text-white rounded-2xl font-black uppercase tracking-widest hover:scale-105 transition-all shadow-xl shadow-sw-primary/20">{{ t('verify_identity') }}</button>
                     
-                    <button onclick="resetSteps()" class="w-full text-[10px] uppercase font-black tracking-widest text-sw-mint/40 hover:text-sw-mint transition-colors">{{ t('abort_edit') }}</button>
+                    <button onclick="resetSteps()" class="w-full text-[10px] uppercase font-black tracking-widest text-sw-text-secondary/40 hover:text-sw-primary transition-colors">{{ t('abort_edit') }}</button>
                 </div>
             </div>
 
             <!-- Step 3: Password Setting -->
             <div id="step-3" class="signup-step hidden space-y-8">
                 <div class="text-center">
-                    <h2 class="text-4xl font-black mb-4">{{ t('master_key') | replace('Key', '<span class="text-sw-highlight">Key</span>') | safe }}</h2>
-                    <p class="text-sw-mint/60 text-sm">{{ t('secure_hub_desc') }}</p>
-                </div>
-
-                <div class="space-y-6">
-                    <h2 class="text-4xl font-black mb-4">{{ t('master') }} <span class="text-sw-highlight">{{ t('key') }}</span></h2>
-                    <p class="text-sw-mint/60 text-sm">{{ t('secure_hub') }}</p>
+                    <h2 class="text-4xl font-black mb-4 text-sw-text-primary">{{ t('master_key') | replace('Key', '<span class="text-sw-primary">Key</span>') | safe }}</h2>
+                    <p class="text-sw-text-secondary text-sm">{{ t('secure_hub_desc') }}</p>
                 </div>
 
                 <div class="space-y-6">
                     <div class="space-y-2">
-                        <label class="text-[10px] uppercase font-black tracking-widest text-sw-highlight">{{ t('set_key') }}</label>
-                        <input type="password" id="reg-pass" placeholder="••••••••" class="w-full bg-sw-background/50 border border-sw-highlight/20 rounded-2xl px-6 py-4 text-sw-mint focus:border-sw-highlight outline-none transition-all">
+                        <label class="text-[10px] uppercase font-black tracking-widest text-sw-primary">{{ t('set_key') }}</label>
+                        <input type="password" id="reg-pass" placeholder="••••••••" class="w-full bg-sw-background border border-sw-border rounded-2xl px-6 py-4 text-sw-text-primary focus:border-sw-primary outline-none transition-all">
                     </div>
                     <div class="space-y-2">
-                        <label class="text-[10px] uppercase font-black tracking-widest text-sw-highlight">{{ t('confirm_key') }}</label>
-                        <input type="password" id="reg-pass-conf" placeholder="••••••••" class="w-full bg-sw-background/50 border border-sw-highlight/20 rounded-2xl px-6 py-4 text-sw-mint focus:border-sw-highlight outline-none transition-all">
+                        <label class="text-[10px] uppercase font-black tracking-widest text-sw-primary">{{ t('confirm_key') }}</label>
+                        <input type="password" id="reg-pass-conf" placeholder="••••••••" class="w-full bg-sw-background border border-sw-border rounded-2xl px-6 py-4 text-sw-text-primary focus:border-sw-primary outline-none transition-all">
                     </div>
-                    <button onclick="finalizeRegistration()" class="w-full py-5 bg-sw-highlight text-sw-background rounded-2xl font-black uppercase tracking-widest hover:scale-105 transition-all shadow-xl shadow-sw-highlight/20">{{ t('complete_reg') }}</button>
+                    <button onclick="finalizeRegistration()" class="w-full py-6 bg-sw-primary text-white rounded-2xl font-black uppercase tracking-widest hover:scale-105 transition-all shadow-xl shadow-sw-primary/20">{{ t('complete_reg') }}</button>
                 </div>
             </div>
 
             <div class="mt-12 text-center relative z-20">
-                <p class="text-sw-mint/60 text-[10px] uppercase font-bold tracking-widest">
+                <p class="text-sw-text-secondary text-[10px] uppercase font-bold tracking-widest">
                     {{ t('already_have_acc') }} 
-                    <a href="/login" class="text-sw-highlight hover:text-sw-mint transition-all ml-1 underline underline-offset-4 decoration-sw-highlight/30">{{ t('login_now') }}</a>
+                    <a href="/login" class="text-sw-primary hover:text-sw-text-primary transition-all ml-1 underline underline-offset-4">{{ t('login_now') }}</a>
                 </p>
             </div>
 
@@ -301,8 +296,8 @@
         });
 
         // Update dots
-        document.getElementById(`step-dot-${to}`).classList.remove('bg-sw-highlight/20');
-        document.getElementById(`step-dot-${to}`).classList.add('bg-sw-highlight', 'border-sw-highlight/30');
+        document.getElementById(`step-dot-${to}`).classList.remove('bg-sw-border');
+        document.getElementById(`step-dot-${to}`).classList.add('bg-sw-primary', 'border-sw-primary/30');
     }
 
     function resetSteps() {

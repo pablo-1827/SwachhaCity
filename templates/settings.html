@@ -36,20 +36,19 @@
         border-radius: 16px;
         cursor: pointer;
         transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        color: rgba(218, 241, 222, 0.6);
+        color: #64748B;
         font-weight: 600;
         font-size: 0.875rem;
         border: 1px solid transparent;
     }
     .settings-nav-item:hover {
-        background: rgba(35, 83, 71, 0.3);
-        color: #DAF1DE;
-        border-color: rgba(142, 182, 155, 0.1);
+        background: #F1F5F9;
+        color: #0F172A;
     }
     .settings-nav-item.active {
-        background: rgba(142, 182, 155, 0.15);
-        color: #8EB69B;
-        border-color: rgba(142, 182, 155, 0.3);
+        background: #ECFDF5;
+        color: #059669;
+        border-color: #D1FAE5;
         font-weight: 700;
     }
     .settings-nav-item svg {
@@ -73,41 +72,40 @@
 
     /* Settings Card */
     .settings-card {
-        backdrop-filter: blur(24px);
-        -webkit-backdrop-filter: blur(24px);
-        background: rgba(11, 43, 38, 0.4);
-        border: 1px solid rgba(142, 182, 155, 0.15);
+        background: white;
+        border: 1px solid #E2E8F0;
         border-radius: 32px;
         padding: 2.5rem;
         transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         margin-bottom: 1.5rem;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
     }
     .settings-card:hover {
-        border-color: rgba(142, 182, 155, 0.3);
-        background: rgba(11, 43, 38, 0.55);
+        border-color: #CBD5E1;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
     }
 
     /* Form Inputs */
     .settings-input {
         width: 100%;
-        background: rgba(5, 31, 32, 0.5);
-        border: 1px solid rgba(142, 182, 155, 0.15);
+        background: #F8FAFC;
+        border: 1px solid #E2E8F0;
         border-radius: 14px;
         padding: 0.875rem 1.25rem;
-        color: #DAF1DE;
-        font-family: 'Poppins', sans-serif;
+        color: #0F172A;
+        font-family: 'Inter', sans-serif;
         font-size: 0.875rem;
         transition: all 0.3s;
         box-sizing: border-box;
     }
     .settings-input:focus {
         outline: none;
-        border-color: #8EB69B;
-        box-shadow: 0 0 20px rgba(142, 182, 155, 0.1);
-        background: rgba(5, 31, 32, 0.7);
+        border-color: #059669;
+        box-shadow: 0 0 20px rgba(5, 150, 105, 0.1);
+        background: white;
     }
     .settings-input::placeholder {
-        color: rgba(142, 182, 155, 0.4);
+        color: #94A3B8;
     }
 
     /* Settings Label */
@@ -117,7 +115,7 @@
         text-transform: uppercase;
         font-weight: 800;
         letter-spacing: 0.15em;
-        color: #8EB69B;
+        color: #059669;
         margin-bottom: 0.5rem;
     }
 
@@ -129,17 +127,17 @@
         border-radius: 50%;
         overflow: hidden;
         cursor: pointer;
-        border: 3px solid rgba(142, 182, 155, 0.3);
+        border: 3px solid #E2E8F0;
         transition: all 0.3s;
     }
     .avatar-upload:hover {
-        border-color: #8EB69B;
+        border-color: #059669;
         transform: scale(1.05);
     }
     .avatar-upload .avatar-overlay {
         position: absolute;
         inset: 0;
-        background: rgba(5, 31, 32, 0.7);
+        background: rgba(15, 23, 42, 0.6);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -171,10 +169,10 @@
         position: absolute;
         cursor: pointer;
         inset: 0;
-        background: rgba(35, 83, 71, 0.5);
+        background: #E2E8F0;
         border-radius: 28px;
         transition: all 0.3s;
-        border: 1px solid rgba(142, 182, 155, 0.2);
+        border: 1px solid transparent;
     }
     .toggle-slider:before {
         content: '';
@@ -183,24 +181,22 @@
         width: 20px;
         left: 3px;
         bottom: 3px;
-        background: rgba(218, 241, 222, 0.6);
+        background: white;
         border-radius: 50%;
         transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
     }
     .toggle-switch input:checked + .toggle-slider {
-        background: rgba(142, 182, 155, 0.4);
-        border-color: rgba(142, 182, 155, 0.6);
+        background: #059669;
     }
     .toggle-switch input:checked + .toggle-slider:before {
         transform: translateX(24px);
-        background: #8EB69B;
-        box-shadow: 0 0 10px rgba(142, 182, 155, 0.5);
     }
 
     /* Settings Button Styles */
     .settings-btn-primary {
-        background: #8EB69B;
-        color: #051F20;
+        background: #059669;
+        color: white;
         padding: 0.875rem 2rem;
         border-radius: 14px;
         font-weight: 700;
@@ -212,43 +208,43 @@
         transition: all 0.3s;
     }
     .settings-btn-primary:hover {
-        background: #DAF1DE;
+        background: #047857;
         transform: scale(1.03);
-        box-shadow: 0 10px 30px rgba(142, 182, 155, 0.2);
+        box-shadow: 0 10px 30px rgba(5, 150, 105, 0.2);
     }
     .settings-btn-outline {
-        background: transparent;
-        color: #8EB69B;
+        background: white;
+        color: #059669;
         padding: 0.875rem 2rem;
         border-radius: 14px;
         font-weight: 700;
         font-size: 0.75rem;
         text-transform: uppercase;
         letter-spacing: 0.1em;
-        border: 1px solid rgba(142, 182, 155, 0.3);
+        border: 1px solid #E2E8F0;
         cursor: pointer;
         transition: all 0.3s;
     }
     .settings-btn-outline:hover {
-        border-color: #8EB69B;
-        background: rgba(142, 182, 155, 0.1);
+        border-color: #059669;
+        background: #ECFDF5;
     }
     .settings-btn-danger {
-        background: rgba(239, 68, 68, 0.1);
-        color: #fca5a5;
+        background: #FEF2F2;
+        color: #EF4444;
         padding: 0.875rem 2rem;
         border-radius: 14px;
         font-weight: 700;
         font-size: 0.75rem;
         text-transform: uppercase;
         letter-spacing: 0.1em;
-        border: 1px solid rgba(239, 68, 68, 0.2);
+        border: 1px solid #FEE2E2;
         cursor: pointer;
         transition: all 0.3s;
     }
     .settings-btn-danger:hover {
-        background: rgba(239, 68, 68, 0.2);
-        border-color: rgba(239, 68, 68, 0.5);
+        background: #FEE2E2;
+        border-color: #EF4444;
     }
 
     /* Settings Row */
@@ -256,8 +252,8 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 1rem 0;
-        border-bottom: 1px solid rgba(142, 182, 155, 0.08);
+        padding: 1.25rem 0;
+        border-bottom: 1px solid #F1F5F9;
     }
     .settings-row:last-child {
         border-bottom: none;
@@ -265,11 +261,11 @@
 
     /* Privacy Visibility Select */
     .visibility-select {
-        background: rgba(5, 31, 32, 0.5);
-        border: 1px solid rgba(142, 182, 155, 0.2);
+        background: #F8FAFC;
+        border: 1px solid #E2E8F0;
         border-radius: 10px;
         padding: 0.5rem 1rem;
-        color: #8EB69B;
+        color: #0F172A;
         font-size: 0.75rem;
         font-weight: 600;
         cursor: pointer;
@@ -277,7 +273,7 @@
     }
     .visibility-select:focus {
         outline: none;
-        border-color: #8EB69B;
+        border-color: #059669;
     }
 
     /* Success Toast */
@@ -295,21 +291,21 @@
         transform: translateY(100px);
         opacity: 0;
         transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        backdrop-filter: blur(20px);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
     }
     .settings-toast.show {
         transform: translateY(0);
         opacity: 1;
     }
     .settings-toast.success {
-        background: rgba(142, 182, 155, 0.2);
-        border: 1px solid rgba(142, 182, 155, 0.4);
-        color: #8EB69B;
+        background: white;
+        border-left: 5px solid #059669;
+        color: #0F172A;
     }
     .settings-toast.error {
-        background: rgba(239, 68, 68, 0.2);
-        border: 1px solid rgba(239, 68, 68, 0.4);
-        color: #fca5a5;
+        background: white;
+        border-left: 5px solid #EF4444;
+        color: #0F172A;
     }
     /* View Only Mode */
     .settings-input.is-view-only {
@@ -319,7 +315,7 @@
         padding-left: 0;
         cursor: default;
         font-weight: 600;
-        color: #DAF1DE;
+        color: #0F172A;
     }
     .settings-input.is-view-only:focus {
         border-color: transparent;
@@ -335,8 +331,8 @@
 <div class="settings-wrapper">
     <!-- Page Header -->
     <div class="max-w-[1200px] mx-auto mb-10" data-aos="fade-down">
-        <p class="text-sw-highlight font-black uppercase tracking-[0.3em] text-xs mb-4">Citizen Control Panel</p>
-        <h1 class="text-5xl md:text-6xl font-black leading-tight">Settings</h1>
+        <p class="text-sw-primary font-black uppercase tracking-[0.3em] text-xs mb-4">Citizen Control Panel</p>
+        <h1 class="text-5xl md:text-6xl font-black leading-tight text-sw-text-primary">Settings</h1>
     </div>
 
     <div class="settings-grid">
@@ -344,13 +340,13 @@
         <div class="settings-sidebar" data-aos="fade-right">
             <div class="settings-card" style="padding: 1.5rem;">
                 <!-- User Mini Profile -->
-                <div class="flex items-center gap-4 pb-5 mb-5 border-b border-sw-highlight/10">
-                    <div class="w-12 h-12 rounded-full bg-sw-highlight/20 flex items-center justify-center text-xl">
+                <div class="flex items-center gap-4 pb-5 mb-5 border-b border-sw-border">
+                    <div class="w-12 h-12 rounded-full bg-sw-primary/10 flex items-center justify-center text-xl">
                         {% if session.username %}👤{% else %}🌐{% endif %}
                     </div>
                     <div>
-                        <h4 class="font-bold text-sw-mint text-sm">{% if session.username %}{{ session.username }}{% else %}Guest Citizen{% endif %}</h4>
-                        <p class="text-sw-highlight text-[10px] uppercase tracking-widest font-bold">{% if session.username %}{{ session.get('role', 'citizen') | capitalize }}{% else %}Public Access{% endif %}</p>
+                        <h4 class="font-bold text-sw-text-primary text-sm">{% if session.username %}{{ session.username }}{% else %}Guest Citizen{% endif %}</h4>
+                        <p class="text-sw-text-secondary text-[10px] uppercase tracking-widest font-bold">{% if session.username %}{{ session.get('role', 'citizen') | capitalize }}{% else %}Public Access{% endif %}</p>
                     </div>
                 </div>
 
@@ -388,19 +384,20 @@
             {% if session.username %}
             <div class="settings-panel active" id="panel-profile">
                 <div class="settings-card">
-                    <h3 class="text-xl font-black mb-1 text-sw-mint">Profile Information</h3>
-                    <p class="text-sw-mint/50 text-xs uppercase tracking-widest font-bold mb-8">Manage your personal details</p>
+                    <h3 class="text-xl font-black mb-1 text-sw-text-primary">Profile Information</h3>
+                    <p class="text-sw-text-secondary text-xs uppercase tracking-widest font-bold mb-8">Manage your personal details</p>
 
                     <!-- Avatar Section -->
                     <div class="flex items-center gap-8 mb-10">
                         <div class="avatar-upload" onclick="document.getElementById('avatar-input').click()">
-                            <img src="https://api.dicebear.com/7.x/initials/svg?seed={{ session.username }}&backgroundColor=235347&textColor=8EB69B" alt="Avatar" id="avatar-preview">
+                            <img src="https://api.dicebear.com/7.x/initials/svg?seed={{ session.username }}&backgroundColor=ECFDF5&textColor=059669" alt="Avatar" id="avatar-preview">
                             <div class="avatar-overlay">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8EB69B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
                             </div>
                             <input type="file" id="avatar-input" accept="image/*" class="hidden" onchange="previewAvatar(event)">
                         </div>
-                            <p class="text-sw-highlight text-xs uppercase tracking-widest font-bold mb-3">{{ session.get('role', 'citizen') | capitalize }} • Pune Sector</p>
+                        <div>
+                            <p class="text-sw-primary text-xs uppercase tracking-widest font-bold mb-3">{{ session.get('role', 'citizen') | capitalize }} • Pune Sector</p>
                             <button class="settings-btn-outline" onclick="document.getElementById('avatar-input').click()" style="padding: 0.5rem 1.25rem; font-size: 0.65rem;">Upload Photo</button>
                         </div>
                     </div>
@@ -432,7 +429,7 @@
 
                 <div class="flex gap-4 justify-end">
                     <div id="profile-view-actions" class="flex gap-4">
-                        <a href="/logout" class="settings-btn-outline hover:!bg-red-500/10 hover:!text-red-400 hover:!border-red-500/20" style="padding: 0.75rem 1.5rem; display: flex; align-items: center; gap: 0.75rem;">
+                        <a href="/logout" class="settings-btn-outline hover:!bg-red-50 hover:!text-red-600 hover:!border-red-200" style="padding: 0.75rem 1.5rem; display: flex; align-items: center; gap: 0.75rem;">
                             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
                             {{ t('signout') }}
                         </a>
@@ -450,8 +447,8 @@
             {% if session.username %}
             <div class="settings-panel" id="panel-account">
                 <div class="settings-card">
-                    <h3 class="text-xl font-black mb-1 text-sw-mint">Change Password</h3>
-                    <p class="text-sw-mint/50 text-xs uppercase tracking-widest font-bold mb-8">Secure your account with a strong password</p>
+                    <h3 class="text-xl font-black mb-1 text-sw-text-primary">Change Password</h3>
+                    <p class="text-sw-text-secondary text-xs uppercase tracking-widest font-bold mb-8">Secure your account with a strong password</p>
 
                     <div class="space-y-6">
                         <div>
@@ -473,10 +470,10 @@
                     <!-- Password Strength Indicator -->
                     <div class="mt-4">
                         <div class="flex items-center gap-3">
-                            <div class="flex-1 h-1.5 rounded-full bg-sw-background/50 overflow-hidden">
-                                <div id="password-strength-bar" class="h-full rounded-full transition-all duration-500" style="width: 0; background: #8EB69B;"></div>
+                            <div class="flex-1 h-1.5 rounded-full bg-sw-background overflow-hidden">
+                                <div id="password-strength-bar" class="h-full rounded-full transition-all duration-500" style="width: 0; background: #059669;"></div>
                             </div>
-                            <span id="password-strength-text" class="text-[10px] uppercase font-black tracking-widest text-sw-mint/40">Strength</span>
+                            <span id="password-strength-text" class="text-[10px] uppercase font-black tracking-widest text-sw-text-secondary opacity-50">Strength</span>
                         </div>
                     </div>
                 </div>
@@ -484,47 +481,46 @@
                 <div class="flex gap-4 justify-end mb-8">
                     <button class="settings-btn-primary" onclick="changePassword()">Update Password</button>
                 </div>
-
             </div>
             {% endif %}
 
             <!-- ===== PREFERENCES PANEL ===== -->
             <div class="settings-panel {% if not session.username %}active{% endif %}" id="panel-preferences">
                 <div class="settings-card">
-                    <h3 class="text-xl font-black mb-1 text-sw-mint">Appearance</h3>
-                    <p class="text-sw-mint/50 text-xs uppercase tracking-widest font-bold mb-6">Customize how SwachhaCity looks</p>
+                    <h3 class="text-xl font-black mb-1 text-sw-text-primary">Appearance</h3>
+                    <p class="text-sw-text-secondary text-xs uppercase tracking-widest font-bold mb-6">Customize how SwachhaCity looks</p>
 
                     <div class="settings-row">
                         <div>
-                            <p class="text-sw-mint font-semibold text-sm">Display Language</p>
-                            <p class="text-sw-mint/40 text-xs">Choose your preferred interface language</p>
+                            <p class="text-sw-text-primary font-semibold text-sm">Display Language</p>
+                            <p class="text-sw-text-secondary text-xs">Choose your preferred interface language</p>
                         </div>
-                        <div class="flex items-center gap-2 bg-sw-background/30 p-1 rounded-full border border-sw-highlight/10">
-                            <a href="/set_language/en" class="px-4 py-1.5 rounded-full text-[10px] font-black {% if lang == 'en' %}bg-sw-highlight text-sw-background shadow-lg{% else %}text-sw-highlight/60 hover:text-sw-highlight{% endif %} transition-all duration-300">EN</a>
-                            <a href="/set_language/hi" class="px-4 py-1.5 rounded-full text-[10px] font-black {% if lang == 'hi' %}bg-sw-highlight text-sw-background shadow-lg{% else %}text-sw-highlight/60 hover:text-sw-highlight{% endif %} transition-all duration-300">HI</a>
-                            <a href="/set_language/mr" class="px-4 py-1.5 rounded-full text-[10px] font-black {% if lang == 'mr' %}bg-sw-highlight text-sw-background shadow-lg{% else %}text-sw-highlight/60 hover:text-sw-highlight{% endif %} transition-all duration-300">MR</a>
+                        <div class="flex items-center gap-2 bg-sw-background p-1 rounded-full border border-sw-border">
+                            <a href="/set_language/en" class="px-4 py-1.5 rounded-full text-[10px] font-black {% if lang == 'en' %}bg-sw-primary text-white shadow-lg{% else %}text-sw-text-secondary hover:text-sw-primary{% endif %} transition-all duration-300">EN</a>
+                            <a href="/set_language/hi" class="px-4 py-1.5 rounded-full text-[10px] font-black {% if lang == 'hi' %}bg-sw-primary text-white shadow-lg{% else %}text-sw-text-secondary hover:text-sw-primary{% endif %} transition-all duration-300">HI</a>
+                            <a href="/set_language/mr" class="px-4 py-1.5 rounded-full text-[10px] font-black {% if lang == 'mr' %}bg-sw-primary text-white shadow-lg{% else %}text-sw-text-secondary hover:text-sw-primary{% endif %} transition-all duration-300">MR</a>
                         </div>
                     </div>
 
                     <div class="settings-row">
                         <div>
-                            <p class="text-sw-mint font-semibold text-sm">Theme Mode</p>
-                            <p class="text-sw-mint/40 text-xs">Switch between dark and light themes</p>
+                            <p class="text-sw-text-primary font-semibold text-sm">Theme Mode</p>
+                            <p class="text-sw-text-secondary text-xs">Crystal Vitality (Light Theme Active)</p>
                         </div>
                         <div class="flex items-center gap-3">
-                            <span class="text-xs font-bold text-sw-highlight/60">🌙 Dark</span>
+                            <span class="text-xs font-bold text-sw-text-secondary opacity-40">🌙 Dark</span>
                             <label class="toggle-switch">
-                                <input type="checkbox" id="theme-toggle">
+                                <input type="checkbox" id="theme-toggle" checked disabled>
                                 <span class="toggle-slider"></span>
                             </label>
-                            <span class="text-xs font-bold text-sw-mint/40">☀️ Light</span>
+                            <span class="text-xs font-bold text-sw-primary">☀️ Light</span>
                         </div>
                     </div>
 
                     <div class="settings-row">
                         <div>
-                            <p class="text-sw-mint font-semibold text-sm">Reduce Animations</p>
-                            <p class="text-sw-mint/40 text-xs">Minimize motion effects for better accessibility</p>
+                            <p class="text-sw-text-primary font-semibold text-sm">Reduce Animations</p>
+                            <p class="text-sw-text-secondary text-xs">Minimize motion effects for better accessibility</p>
                         </div>
                         <label class="toggle-switch">
                             <input type="checkbox" id="reduce-motion-toggle">
@@ -535,13 +531,13 @@
 
                 {% if session.username %}
                 <div class="settings-card">
-                    <h3 class="text-xl font-black mb-1 text-sw-mint">Notifications</h3>
-                    <p class="text-sw-mint/50 text-xs uppercase tracking-widest font-bold mb-6">Control how you receive updates</p>
+                    <h3 class="text-xl font-black mb-1 text-sw-text-primary">Notifications</h3>
+                    <p class="text-sw-text-secondary text-xs uppercase tracking-widest font-bold mb-6">Control how you receive updates</p>
 
                     <div class="settings-row">
                         <div>
-                            <p class="text-sw-mint font-semibold text-sm">Push Notifications</p>
-                            <p class="text-sw-mint/40 text-xs">Receive alerts for drive updates and reports</p>
+                            <p class="text-sw-text-primary font-semibold text-sm">Push Notifications</p>
+                            <p class="text-sw-text-secondary text-xs">Receive alerts for drive updates and reports</p>
                         </div>
                         <label class="toggle-switch">
                             <input type="checkbox" id="push-notifications" checked>
@@ -551,8 +547,8 @@
 
                     <div class="settings-row">
                         <div>
-                            <p class="text-sw-mint font-semibold text-sm">Email Notifications</p>
-                            <p class="text-sw-mint/40 text-xs">Get summaries and important updates via email</p>
+                            <p class="text-sw-text-primary font-semibold text-sm">Email Notifications</p>
+                            <p class="text-sw-text-secondary text-xs">Get summaries and important updates via email</p>
                         </div>
                         <label class="toggle-switch">
                             <input type="checkbox" id="email-notifications" checked>
@@ -562,8 +558,8 @@
 
                     <div class="settings-row">
                         <div>
-                            <p class="text-sw-mint font-semibold text-sm">AQI Alerts</p>
-                            <p class="text-sw-mint/40 text-xs">Notify when air quality drops below safe levels</p>
+                            <p class="text-sw-text-primary font-semibold text-sm">AQI Alerts</p>
+                            <p class="text-sw-text-secondary text-xs">Notify when air quality drops below safe levels</p>
                         </div>
                         <label class="toggle-switch">
                             <input type="checkbox" id="aqi-alerts" checked>
@@ -573,8 +569,8 @@
 
                     <div class="settings-row">
                         <div>
-                            <p class="text-sw-mint font-semibold text-sm">Community Drives</p>
-                            <p class="text-sw-mint/40 text-xs">Get notified about new cleanup drives in your area</p>
+                            <p class="text-sw-text-primary font-semibold text-sm">Community Drives</p>
+                            <p class="text-sw-text-secondary text-xs">Get notified about new cleanup drives in your area</p>
                         </div>
                         <label class="toggle-switch">
                             <input type="checkbox" id="drive-notifications" checked>
@@ -593,13 +589,13 @@
             {% if session.username %}
             <div class="settings-panel" id="panel-privacy">
                 <div class="settings-card">
-                    <h3 class="text-xl font-black mb-1 text-sw-mint">Data Visibility</h3>
-                    <p class="text-sw-mint/50 text-xs uppercase tracking-widest font-bold mb-6">Control who can see your information</p>
+                    <h3 class="text-xl font-black mb-1 text-sw-text-primary">Data Visibility</h3>
+                    <p class="text-sw-text-secondary text-xs uppercase tracking-widest font-bold mb-6">Control who can see your information</p>
 
                     <div class="settings-row">
                         <div>
-                            <p class="text-sw-mint font-semibold text-sm">Profile Visibility</p>
-                            <p class="text-sw-mint/40 text-xs">Who can view your profile details</p>
+                            <p class="text-sw-text-primary font-semibold text-sm">Profile Visibility</p>
+                            <p class="text-sw-text-secondary text-xs">Who can view your profile details</p>
                         </div>
                         <select class="visibility-select" id="profile-visibility">
                             <option value="public">Everyone</option>
@@ -610,8 +606,8 @@
 
                     <div class="settings-row">
                         <div>
-                            <p class="text-sw-mint font-semibold text-sm">Impact Score</p>
-                            <p class="text-sw-mint/40 text-xs">Display your environmental impact score publicly</p>
+                            <p class="text-sw-text-primary font-semibold text-sm">Impact Score</p>
+                            <p class="text-sw-text-secondary text-xs">Display your environmental impact score publicly</p>
                         </div>
                         <select class="visibility-select" id="score-visibility">
                             <option value="public" selected>Everyone</option>
@@ -622,8 +618,8 @@
 
                     <div class="settings-row">
                         <div>
-                            <p class="text-sw-mint font-semibold text-sm">Activity History</p>
-                            <p class="text-sw-mint/40 text-xs">Control visibility of your reports and contributions</p>
+                            <p class="text-sw-text-primary font-semibold text-sm">Activity History</p>
+                            <p class="text-sw-text-secondary text-xs">Control visibility of your reports and contributions</p>
                         </div>
                         <select class="visibility-select" id="activity-visibility">
                             <option value="public">Everyone</option>
@@ -634,8 +630,8 @@
 
                     <div class="settings-row">
                         <div>
-                            <p class="text-sw-mint font-semibold text-sm">Location Data</p>
-                            <p class="text-sw-mint/40 text-xs">Share your sector information in community drives</p>
+                            <p class="text-sw-text-primary font-semibold text-sm">Location Data</p>
+                            <p class="text-sw-text-secondary text-xs">Share your sector information in community drives</p>
                         </div>
                         <select class="visibility-select" id="location-visibility">
                             <option value="public">Everyone</option>
@@ -646,13 +642,13 @@
                 </div>
 
                 <div class="settings-card">
-                    <h3 class="text-xl font-black mb-1 text-sw-mint">Data & Privacy</h3>
-                    <p class="text-sw-mint/50 text-xs uppercase tracking-widest font-bold mb-6">Manage your data preferences</p>
+                    <h3 class="text-xl font-black mb-1 text-sw-text-primary">Data & Privacy</h3>
+                    <p class="text-sw-text-secondary text-xs uppercase tracking-widest font-bold mb-6">Manage your data preferences</p>
 
                     <div class="settings-row">
                         <div>
-                            <p class="text-sw-mint font-semibold text-sm">Analytics Participation</p>
-                            <p class="text-sw-mint/40 text-xs">Help improve SwachhaCity with anonymous usage data</p>
+                            <p class="text-sw-text-primary font-semibold text-sm">Analytics Participation</p>
+                            <p class="text-sw-text-secondary text-xs">Help improve SwachhaCity with anonymous usage data</p>
                         </div>
                         <label class="toggle-switch">
                             <input type="checkbox" id="analytics-toggle" checked>
@@ -662,8 +658,8 @@
 
                     <div class="settings-row">
                         <div>
-                            <p class="text-sw-mint font-semibold text-sm">Terms & Conditions</p>
-                            <p class="text-sw-mint/40 text-xs">Review our terms and privacy policy</p>
+                            <p class="text-sw-text-primary font-semibold text-sm">Terms & Conditions</p>
+                            <p class="text-sw-text-secondary text-xs">Review our terms and privacy policy</p>
                         </div>
                         <a href="/terms" class="settings-btn-outline" style="padding: 0.5rem 1.25rem; font-size: 0.65rem;">View Terms</a>
                     </div>

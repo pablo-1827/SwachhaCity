@@ -9,24 +9,24 @@
     <div class="relative z-10 text-center max-w-4xl px-6">
         <h1 class="text-7xl md:text-9xl font-black tracking-tighter leading-none mb-8 reveal-up interactive-headline" id="hero-title">
             {{ t('hero_title') }}<br>
-            <span class="text-sw-highlight italic">{{ t('hero_subtitle') }}</span>
+            <span class="text-sw-teal italic">{{ t('hero_subtitle') }}</span>
         </h1>
-        <p class="text-xl md:text-2xl text-sw-mint/80 font-medium mb-12 max-w-2xl mx-auto reveal-up interactive-text" id="hero-subtext">
+        <p class="text-xl md:text-2xl text-sw-mint/60 font-medium mb-12 max-w-2xl mx-auto reveal-up interactive-text" id="hero-subtext">
             {{ t('hero_subtext') }}
         </p>
         <div class="flex flex-col md:flex-row gap-6 justify-center items-center reveal-up" id="hero-btns">
             {% if not session.username %}
-            <a href="/signup" class="btn-premium btn-primary shadow-sw-highlight/30">
+            <a href="/signup" class="btn-premium btn-primary">
                 {{ t('get_started') }}
             </a>
-            <a href="/login" class="btn-premium btn-outline text-sw-highlight">
+            <a href="/login" class="btn-premium btn-outline">
                 {{ t('login') }}
             </a>
             {% else %}
-            <a href="/map" class="btn-premium btn-primary shadow-sw-highlight/30">
+            <a href="/map" class="btn-premium btn-primary">
                 {{ t('explore_map') }}
             </a>
-            <a href="/dashboard" class="btn-premium btn-outline text-sw-highlight">
+            <a href="/dashboard" class="btn-premium btn-outline">
                 {{ t('dashboard') }}
             </a>
             {% endif %}
@@ -35,51 +35,51 @@
 </section>
 
 <!-- Features Section -->
-<section id="features" class="section-container bg-sw-deep/10">
+<section id="features" class="section-container bg-white/50 border-y border-sw-mid">
     <div class="max-w-7xl mx-auto w-full px-6">
         <div class="text-center mb-24">
             <h2 class="text-5xl md:text-6xl font-black mb-4 interactive-headline" data-aos="fade-up">{{ t('env_core') }}</h2>
-            <p class="text-sw-highlight uppercase tracking-[0.3em] font-bold text-sm interactive-text" data-aos="fade-up" data-aos-delay="100">{{ t('four_pillars') }}</p>
+            <p class="text-sw-teal uppercase tracking-[0.3em] font-bold text-sm interactive-text" data-aos="fade-up" data-aos-delay="100">{{ t('four_pillars') }}</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             <!-- Feature 1: Satellite AQI -->
             <div class="feature-card group" data-aos="fade-up" data-aos-delay="200">
-                <div class="w-28 h-28 p-6 bg-sw-teal/20 rounded-full flex items-center justify-center mb-6 transition-all duration-500 group-hover:scale-110 group-hover:bg-sw-teal/30 group-hover:shadow-[0_0_30px_rgba(142,182,155,0.2)]">
-                    <img src="{{ url_for('static', filename='images/satellite.png') }}" class="w-20 h-20 object-contain transition-transform duration-500 group-hover:rotate-6" alt="Satellite Intel">
+                <div class="w-28 h-28 icon-circle mb-6">
+                    <img src="{{ url_for('static', filename='images/satellite.png') }}" class="w-16 h-16 object-contain transition-transform duration-500 group-hover:rotate-6" alt="Satellite Intel">
                 </div>
                 <h3 class="text-2xl font-bold interactive-headline">{{ t('sat_intel') }}</h3>
-                <p class="text-sw-mint/70 text-sm leading-relaxed interactive-text">
+                <p class="text-sw-mint/60 text-sm leading-relaxed interactive-text">
                     {{ t('sat_intel_desc') }}
                 </p>
             </div>
             <!-- Feature 2: Track Complaints -->
             <div class="feature-card group" data-aos="fade-up" data-aos-delay="300">
-                <div class="w-28 h-28 p-6 bg-sw-teal/20 rounded-full flex items-center justify-center mb-6 transition-all duration-500 group-hover:scale-110 group-hover:bg-sw-teal/30 group-hover:shadow-[0_0_30px_rgba(35,83,71,0.2)]">
-                    <img src="{{ url_for('static', filename='images/graph.png') }}" class="w-20 h-20 object-contain transition-transform duration-500 group-hover:-rotate-6" alt="Live Tracking">
+                <div class="w-28 h-28 icon-circle mb-6">
+                    <img src="{{ url_for('static', filename='images/graph.png') }}" class="w-16 h-16 object-contain transition-transform duration-500 group-hover:-rotate-6" alt="Live Tracking">
                 </div>
                 <h3 class="text-2xl font-bold interactive-headline">{{ t('live_tracking') }}</h3>
-                <p class="text-sw-mint/70 text-sm leading-relaxed interactive-text">
+                <p class="text-sw-mint/60 text-sm leading-relaxed interactive-text">
                     {{ t('live_tracking_desc') }}
                 </p>
             </div>
             <!-- Feature 3: AQI Monitoring -->
             <div class="feature-card group" data-aos="fade-up" data-aos-delay="400">
-                <div class="w-28 h-28 p-6 bg-sw-teal/20 rounded-full flex items-center justify-center mb-6 transition-all duration-500 group-hover:scale-110 group-hover:bg-sw-teal/30 group-hover:shadow-[0_0_30px_rgba(218,241,222,0.1)]">
-                    <img src="{{ url_for('static', filename='images/leaves.png') }}" class="w-20 h-20 object-contain transition-transform duration-500 group-hover:scale-110" alt="AQI Monitor">
+                <div class="w-28 h-28 icon-circle mb-6">
+                    <img src="{{ url_for('static', filename='images/leaves.png') }}" class="w-16 h-16 object-contain transition-transform duration-500 group-hover:scale-110" alt="AQI Monitor">
                 </div>
                 <h3 class="text-2xl font-bold interactive-headline">{{ t('aqi_monitor') }}</h3>
-                <p class="text-sw-mint/70 text-sm leading-relaxed interactive-text">
+                <p class="text-sw-mint/60 text-sm leading-relaxed interactive-text">
                     {{ t('aqi_monitor_desc') }}
                 </p>
             </div>
             <!-- Feature 4: Community Impact -->
-            <a href="/drives" class="feature-card group hover:bg-sw-highlight hover:text-sw-background transition-all duration-500" data-aos="fade-up" data-aos-delay="500">
-                <div class="w-28 h-28 p-6 bg-sw-teal/20 rounded-full flex items-center justify-center group-hover:bg-sw-background/10 transition-all duration-500 mb-6 group-hover:scale-110 group-hover:shadow-[0_0_30px_rgba(0,0,0,0.2)]">
-                    <img src="{{ url_for('static', filename='images/colaborate.png') }}" class="w-20 h-20 object-contain group-hover:invert transition-all duration-500 group-hover:rotate-12" alt="Impact Drive">
+            <a href="/drives" class="feature-card group hover:bg-sw-teal hover:text-white transition-all duration-500" data-aos="fade-up" data-aos-delay="500">
+                <div class="w-28 h-28 icon-circle mb-6 group-hover:bg-white/20">
+                    <img src="{{ url_for('static', filename='images/colaborate.png') }}" class="w-16 h-16 object-contain transition-all duration-500 group-hover:rotate-12 group-hover:brightness-0 group-hover:invert" alt="Impact Drive">
                 </div>
                 <h3 class="text-2xl font-bold interactive-headline">{{ t('impact_drive') }}</h3>
-                <p class="text-sw-mint/70 text-sm leading-relaxed interactive-text group-hover:text-sw-background/80">
+                <p class="text-sw-mint/60 text-sm leading-relaxed interactive-text group-hover:text-white/80">
                     {{ t('impact_drive_desc') }}
                 </p>
                 <div class="mt-4 text-[10px] font-black uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">View Active Operations →</div>
@@ -89,11 +89,11 @@
 </section>
 
 <!-- Live Intel Preview Section -->
-<section id="intel-preview" class="section-container bg-sw-deep/5">
+<section id="intel-preview" class="section-container">
     <div class="max-w-7xl mx-auto w-full px-6 flex flex-col md:flex-row items-center gap-16">
         <div class="w-full md:w-1/2" data-aos="fade-right">
-            <h2 class="text-6xl font-black mb-8 leading-tight">{{ t('env_intel_hub') | replace('Intelligence Hub', '<br><span class="text-sw-highlight">Intelligence Hub</span>') | safe }}</h2>
-            <p class="text-lg text-sw-mint/80 mb-10 leading-relaxed">
+            <h2 class="text-6xl font-black mb-8 leading-tight">{{ t('env_intel_hub') | replace('Intelligence Hub', '<br><span class="text-sw-teal">Intelligence Hub</span>') | safe }}</h2>
+            <p class="text-lg text-sw-mint/60 mb-10 leading-relaxed">
                 {{ t('intel_hub_desc') }}
             </p>
             <a href="/map" class="btn-premium btn-primary px-12 py-5 text-lg inline-block">
@@ -101,11 +101,11 @@
             </a>
         </div>
         <div class="w-full md:w-1/2" data-aos="zoom-in">
-            <div class="glass p-4 rounded-[40px] overflow-hidden group cursor-pointer" onclick="window.location.href='/map'">
+            <div class="bg-white p-4 rounded-[40px] border border-sw-mid shadow-lg overflow-hidden group cursor-pointer" onclick="window.location.href='/map'">
                 <div class="relative h-[400px] rounded-[30px] overflow-hidden">
                     <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Satellite View">
-                    <div class="absolute inset-0 bg-sw-deep/40 flex items-center justify-center">
-                        <span class="px-8 py-4 bg-sw-highlight/20 backdrop-blur-md rounded-full border border-sw-highlight/40 text-sw-mint font-black uppercase tracking-widest text-sm">{{ t('preview_data') }}</span>
+                    <div class="absolute inset-0 bg-sw-teal/10 flex items-center justify-center">
+                        <span class="px-8 py-4 bg-white/90 backdrop-blur-md rounded-full border border-sw-teal/20 text-sw-teal font-black uppercase tracking-widest text-sm shadow-xl">{{ t('preview_data') }}</span>
                     </div>
                 </div>
             </div>
@@ -113,57 +113,57 @@
     </div>
 </section>
 
-<!-- Regional Impact Operations (New Community Drive Section) -->
-<section id="community-mobilization" class="section-container bg-sw-deep/10 overflow-hidden">
+<!-- Regional Impact Operations -->
+<section id="community-mobilization" class="section-container bg-sw-teal/[0.03] border-y border-sw-mid overflow-hidden">
     <div class="max-w-7xl mx-auto w-full px-6">
         <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
             <div data-aos="fade-right">
-                <h2 class="text-5xl md:text-6xl font-black mb-4 leading-tight">{{ t('regional_ops') | replace('Impact Operations', '<br><span class="text-sw-highlight">Impact Operations</span>') | safe }}</h2>
-                <p class="text-sw-mint/60 text-sm uppercase font-black tracking-[0.3em]">{{ t('citizen_intervention') }}</p>
+                <h2 class="text-5xl md:text-6xl font-black mb-4 leading-tight">{{ t('regional_ops') | replace('Impact Operations', '<br><span class="text-sw-teal">Impact Operations</span>') | safe }}</h2>
+                <p class="text-sw-mint/40 text-sm uppercase font-black tracking-[0.3em]">{{ t('citizen_intervention') }}</p>
             </div>
-            <a href="/drives" class="btn-premium btn-outline text-sw-highlight px-8 py-3 text-xs" data-aos="fade-left">
+            <a href="/drives" class="btn-premium btn-outline px-8 py-3 text-xs" data-aos="fade-left">
                 {{ t('view_all_ops') }}
             </a>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
             <!-- Mock Drive 1 -->
-            <div class="glass group rounded-[40px] overflow-hidden hover:translate-y-[-10px] transition-all duration-500" data-aos="fade-up">
+            <div class="bg-white group rounded-[40px] border border-sw-mid overflow-hidden hover:translate-y-[-10px] transition-all duration-500 shadow-sm hover:shadow-xl" data-aos="fade-up">
                 <div class="relative h-48 overflow-hidden">
                     <img src="/static/images/mula_mutha_riverfront.jpg" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
-                    <div class="absolute inset-0 bg-sw-deep/40"></div>
+                    <div class="absolute inset-0 bg-sw-teal/10"></div>
                 </div>
                 <div class="p-8">
-                    <span class="text-[10px] font-black text-sw-highlight uppercase tracking-widest mb-2 block">Shivajinagar Sector</span>
+                    <span class="text-[10px] font-black text-sw-teal uppercase tracking-widest mb-2 block">Shivajinagar Sector</span>
                     <h3 class="text-xl font-bold mb-4">Mutha Riverfront Cleanup</h3>
                     <p class="text-xs text-sw-mint/60 mb-6 line-clamp-2">Removing industrial debris and plastic waste from the riverbanks.</p>
-                    <a href="/drives" class="text-xs font-black uppercase tracking-widest text-sw-highlight hover:text-sw-mint transition-colors">{{ t('join_op') }} →</a>
+                    <a href="/drives" class="text-xs font-black uppercase tracking-widest text-sw-teal hover:text-sw-accent transition-colors">{{ t('join_op') }} →</a>
                 </div>
             </div>
             <!-- Mock Drive 2 -->
-            <div class="glass group rounded-[40px] overflow-hidden hover:translate-y-[-10px] transition-all duration-500" data-aos="fade-up" data-aos-delay="100">
+            <div class="bg-white group rounded-[40px] border border-sw-mid overflow-hidden hover:translate-y-[-10px] transition-all duration-500 shadow-sm hover:shadow-xl" data-aos="fade-up" data-aos-delay="100">
                 <div class="relative h-48 overflow-hidden">
                     <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
-                    <div class="absolute inset-0 bg-sw-deep/40"></div>
+                    <div class="absolute inset-0 bg-sw-teal/10"></div>
                 </div>
                 <div class="p-8">
-                    <span class="text-[10px] font-black text-sw-highlight uppercase tracking-widest mb-2 block">Baner Hill</span>
+                    <span class="text-[10px] font-black text-sw-teal uppercase tracking-widest mb-2 block">Baner Hill</span>
                     <h3 class="text-xl font-bold mb-4">Hill Plantation Drive</h3>
                     <p class="text-xs text-sw-mint/60 mb-6 line-clamp-2">Restoring Pune's green cover through native species plantation.</p>
-                    <a href="/drives" class="text-xs font-black uppercase tracking-widest text-sw-highlight hover:text-sw-mint transition-colors">{{ t('join_op') }} →</a>
+                    <a href="/drives" class="text-xs font-black uppercase tracking-widest text-sw-teal hover:text-sw-accent transition-colors">{{ t('join_op') }} →</a>
                 </div>
             </div>
             <!-- Mock Drive 3 -->
-            <div class="glass group rounded-[40px] overflow-hidden hover:translate-y-[-10px] transition-all duration-500" data-aos="fade-up" data-aos-delay="200">
+            <div class="bg-white group rounded-[40px] border border-sw-mid overflow-hidden hover:translate-y-[-10px] transition-all duration-500 shadow-sm hover:shadow-xl" data-aos="fade-up" data-aos-delay="200">
                 <div class="relative h-48 overflow-hidden">
                     <img src="/static/images/zero_waste_awareness.jpg" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
-                    <div class="absolute inset-0 bg-sw-deep/40"></div>
+                    <div class="absolute inset-0 bg-sw-teal/10"></div>
                 </div>
                 <div class="p-8">
-                    <span class="text-[10px] font-black text-sw-highlight uppercase tracking-widest mb-2 block">Kharadi IT Park</span>
+                    <span class="text-[10px] font-black text-sw-teal uppercase tracking-widest mb-2 block">Kharadi IT Park</span>
                     <h3 class="text-xl font-bold mb-4">Zero-Waste Awareness</h3>
                     <p class="text-xs text-sw-mint/60 mb-6 line-clamp-2">Educational workshop and community waste sorting operation.</p>
-                    <a href="/drives" class="text-xs font-black uppercase tracking-widest text-sw-highlight hover:text-sw-mint transition-colors">{{ t('join_op') }} →</a>
+                    <a href="/drives" class="text-xs font-black uppercase tracking-widest text-sw-teal hover:text-sw-accent transition-colors">{{ t('join_op') }} →</a>
                 </div>
             </div>
         </div>
@@ -171,10 +171,10 @@
 </section>
 
 <!-- Contact/CTA Section -->
-<section id="contact" class="section-container bg-sw-deep/20">
-    <div class="glass max-w-5xl w-full p-20 rounded-[50px] text-center space-y-10" data-aos="flip-up">
+<section id="contact" class="section-container">
+    <div class="bg-white border border-sw-mid shadow-2xl max-w-5xl w-full p-20 rounded-[50px] text-center space-y-10" data-aos="flip-up">
         <h2 class="text-6xl font-black interactive-headline">{{ t('ready_action') }}</h2>
-        <p class="text-2xl text-sw-mint/80 interactive-text">{{ t('submit_report_cta') }}</p>
+        <p class="text-2xl text-sw-mint/60 interactive-text">{{ t('submit_report_cta') }}</p>
         <button class="btn-premium btn-primary px-16 py-6 text-base" onclick="openReportModal()">
             {{ t('submit_report_btn') }}
         </button>
@@ -182,116 +182,41 @@
 </section>
 
 <!-- Report Modal -->
-<div id="report-modal" class="fixed inset-0 z-[2000] flex items-center justify-center p-6 opacity-0 pointer-events-none transition-all duration-500 backdrop-blur-md bg-sw-background/80">
-    <div class="glass max-w-xl w-full p-10 rounded-[30px] relative overflow-hidden shadow-2xl">
-        <button class="absolute top-6 right-6 text-3xl text-sw-highlight hover:text-sw-mint transition-colors" onclick="closeReportModal()">×</button>
+<div id="report-modal" class="fixed inset-0 z-[2000] flex items-center justify-center p-6 opacity-0 pointer-events-none transition-all duration-500 backdrop-blur-md bg-white/80">
+    <div class="bg-white max-w-xl w-full p-10 rounded-[30px] relative overflow-hidden shadow-2xl border border-sw-mid">
+        <button class="absolute top-6 right-6 text-3xl text-sw-teal hover:text-sw-accent transition-colors" onclick="closeReportModal()">×</button>
         
         <h3 class="text-4xl font-black mb-2">{{ t('report_waste') }}</h3>
-        <p class="text-sw-highlight font-bold mb-8 uppercase tracking-widest text-xs">{{ t('help_pune_clean') }}</p>
+        <p class="text-sw-teal font-bold mb-8 uppercase tracking-widest text-xs">{{ t('help_pune_clean') }}</p>
         
         <form class="space-y-6" id="report-form" onsubmit="event.preventDefault(); alert('Report Submitted Successfully!'); closeReportModal();">
             <div class="space-y-2">
-                <label class="text-xs uppercase tracking-widest font-black text-sw-highlight ml-2">{{ t('area_sector') }}</label>
-                <select id="rep-area-index" class="w-full bg-sw-background/50 border border-sw-highlight/20 rounded-2xl py-4 px-6 focus:border-sw-mint focus:outline-none focus:ring-1 focus:ring-sw-mint/30 transition-all text-sw-mint">
-                    <optgroup label="Pune Central & North">
-                        <option value="shivajinagar">Shivajinagar</option>
-                        <option value="deccan">Deccan Gymkhana</option>
-                        <option value="camp">Pune Camp</option>
-                        <option value="khadki">Khadki</option>
-                        <option value="bopodi">Bopodi</option>
-                        <option value="yerwada">Yerwada</option>
-                        <option value="vishrantwadi">Vishrantwadi</option>
-                        <option value="dhanori">Dhanori</option>
-                        <option value="lohegaon">Lohegaon</option>
-                        <option value="kalyani">Kalyani Nagar</option>
-                        <option value="koregaon">Koregaon Park</option>
-                        <option value="viman">Viman Nagar</option>
-                        <option value="shaniwar">Shaniwar Peth</option>
-                        <option value="kasba">Kasba Peth</option>
-                        <option value="rasta">Rasta Peth</option>
-                    </optgroup>
-                    <optgroup label="Pune West">
-                        <option value="kothrud">Kothrud</option>
-                        <option value="erandwane">Erandwane</option>
-                        <option value="karve">Karve Nagar</option>
-                        <option value="warje">Warje</option>
-                        <option value="bavdhan">Bavdhan</option>
-                        <option value="pashan">Pashan</option>
-                        <option value="baner">Baner</option>
-                        <option value="balewadi">Balewadi</option>
-                        <option value="aundh">Aundh</option>
-                        <option value="sus">Sus</option>
-                        <option value="lavale">Lavale</option>
-                    </optgroup>
-                    <optgroup label="Pune East">
-                        <option value="kharadi">Kharadi</option>
-                        <option value="wagholi">Wagholi</option>
-                        <option value="hadapsar">Hadapsar</option>
-                        <option value="magarpatta">Magarpatta</option>
-                        <option value="amanora">Amanora</option>
-                        <option value="mundhwa">Mundhwa</option>
-                        <option value="fursungi">Fursungi</option>
-                        <option value="loni">Loni Kalbhor</option>
-                        <option value="wadgaon-sheri">Wadgaon Sheri</option>
-                    </optgroup>
-                    <optgroup label="Pune South">
-                        <option value="swargate">Swargate</option>
-                        <option value="gultekdi">Gultekdi</option>
-                        <option value="sahakar">Sahakar Nagar</option>
-                        <option value="parvati">Parvati</option>
-                        <option value="dhankawadi">Dhankawadi</option>
-                        <option value="bibwewadi">Bibwewadi</option>
-                        <option value="katraj">Katraj</option>
-                        <option value="kondhwa">Kondhwa</option>
-                        <option value="wanowrie">Wanowrie</option>
-                        <option value="undri">Undri</option>
-                        <option value="pisoli">Pisoli</option>
-                        <option value="dhayari">Dhayari</option>
-                        <option value="nanded">Nanded City</option>
-                        <option value="narhe">Narhe</option>
-                        <option value="ambegaon">Ambegaon</option>
-                    </optgroup>
-                    <optgroup label="PCMC (Pimpri-Chinchwad)">
-                        <option value="pimpri">Pimpri</option>
-                        <option value="chinchwad">Chinchwad</option>
-                        <option value="akurdi">Akurdi</option>
-                        <option value="nigdi">Nigdi</option>
-                        <option value="bhosari">Bhosari</option>
-                        <option value="moshi">Moshi</option>
-                        <option value="charholi">Charholi</option>
-                        <option value="dighi">Dighi</option>
-                        <option value="sangvi">Sangvi</option>
-                        <option value="pimple-nilakh">Pimple Nilakh</option>
-                        <option value="pimple-saudagar">Pimple Saudagar</option>
-                        <option value="pimple-gurav">Pimple Gurav</option>
-                        <option value="rahatani">Rahatani</option>
-                        <option value="kalewadi">Kalewadi</option>
-                        <option value="thergaon">Thergaon</option>
-                        <option value="wakad">Wakad</option>
-                        <option value="hinjewadi-pcmc">Hinjewadi</option>
-                        <option value="ravet">Ravet</option>
-                        <option value="kiwale">Kiwale</option>
-                        <option value="chikhali">Chikhali</option>
-                        <option value="talawade">Talawade</option>
-                    </optgroup>
+                <label class="text-xs uppercase tracking-widest font-black text-sw-teal ml-2">{{ t('area_sector') }}</label>
+                <select id="rep-area-index" class="w-full bg-sw-background border border-sw-mid rounded-2xl py-4 px-6 focus:border-sw-teal focus:outline-none focus:ring-1 focus:ring-sw-teal/30 transition-all text-sw-mint">
+                    <option value="">Select Area...</option>
+                    <option value="shivajinagar">Shivajinagar</option>
+                    <option value="kothrud">Kothrud</option>
+                    <option value="baner">Baner</option>
+                    <option value="viman">Viman Nagar</option>
+                    <option value="hadapsar">Hadapsar</option>
                 </select>
             </div>
             <div class="space-y-2">
-                <label class="text-xs uppercase tracking-widest font-black text-sw-highlight ml-2">{{ t('detailed_address') }}</label>
-                <input type="text" placeholder="{{ t('street_placeholder') }}" class="w-full bg-sw-background/50 border border-sw-highlight/20 rounded-2xl py-4 px-6 focus:border-sw-mint focus:outline-none focus:ring-1 focus:ring-sw-mint/30 transition-all text-sw-mint">
+                <label class="text-xs uppercase tracking-widest font-black text-sw-teal ml-2">{{ t('detailed_address') }}</label>
+                <input type="text" placeholder="{{ t('street_placeholder') }}" class="w-full bg-sw-background border border-sw-mid rounded-2xl py-4 px-6 focus:border-sw-teal focus:outline-none focus:ring-1 focus:ring-sw-teal/30 transition-all text-sw-mint">
             </div>
             <div class="space-y-2">
-                <label class="text-xs uppercase tracking-widest font-black text-sw-highlight ml-2">{{ t('description') }}</label>
-                <textarea rows="3" placeholder="{{ t('desc_placeholder') }}" class="w-full bg-sw-background/50 border border-sw-highlight/20 rounded-2xl py-4 px-6 focus:border-sw-mint focus:outline-none focus:ring-1 focus:ring-sw-mint/30 transition-all"></textarea>
+                <label class="text-xs uppercase tracking-widest font-black text-sw-teal ml-2">{{ t('description') }}</label>
+                <textarea rows="3" placeholder="{{ t('desc_placeholder') }}" class="w-full bg-sw-background border border-sw-mid rounded-2xl py-4 px-6 focus:border-sw-teal focus:outline-none focus:ring-1 focus:ring-sw-teal/30 transition-all"></textarea>
             </div>
             <div class="space-y-2">
-                <label class="text-xs uppercase tracking-widest font-black text-sw-highlight ml-2">{{ t('upload_evidence') }}</label>
-                <div class="w-full h-32 border-2 border-dashed border-sw-highlight/20 rounded-2xl flex flex-col items-center justify-center text-sw-highlight/50 cursor-pointer hover:border-sw-mint hover:text-sw-mint transition-all">
+                <label class="text-xs uppercase tracking-widest font-black text-sw-teal ml-2">{{ t('upload_evidence') }}</label>
+                <div class="w-full h-32 border-2 border-dashed border-sw-mid rounded-2xl flex flex-col items-center justify-center text-sw-mint/40 cursor-pointer hover:border-sw-teal hover:text-sw-teal transition-all">
                     <span class="text-3xl mb-2">📸</span>
                     <span class="text-xs font-bold">{{ t('click_upload') }}</span>
                 </div>
             </div>
-            <button type="submit" class="w-full btn-premium btn-primary py-5">{{ t('submit_verified') }}</button>
+            <button type="submit" class="w-full btn-premium btn-primary py-5 shadow-emerald-500/20">{{ t('submit_verified') }}</button>
         </form>
     </div>
 </div>

@@ -5,26 +5,27 @@
 {% block content %}
 <section class="section-container relative !min-h-screen pt-40 pb-24 overflow-hidden">
     <!-- Atmospheric Floating Shapes -->
-    <div class="absolute top-20 left-[10%] w-[500px] h-[500px] bg-sw-highlight/5 rounded-full blur-[120px] pointer-events-none mix-blend-screen animate-pulse duration-10000"></div>
-    <div class="absolute bottom-10 right-[10%] w-[600px] h-[600px] bg-sw-teal/10 rounded-full blur-[150px] pointer-events-none mix-blend-screen animate-pulse duration-[15000ms] delay-1000"></div>
-    <div class="absolute inset-0 bg-[url('/static/images/noise.png')] opacity-[0.03] pointer-events-none mix-blend-overlay"></div>
+    <div class="absolute top-20 left-[10%] w-[500px] h-[500px] bg-sw-primary/5 rounded-full blur-[120px] pointer-events-none animate-pulse duration-10000"></div>
+    <div class="absolute bottom-10 right-[10%] w-[600px] h-[600px] bg-sw-accent/10 rounded-full blur-[150px] pointer-events-none animate-pulse duration-[15000ms] delay-1000"></div>
 
     <div class="max-w-7xl mx-auto px-6 relative z-10">
         <!-- Dashboard Header -->
         <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-20 gap-10">
             <div data-aos="fade-right" class="relative">
-                <p class="text-sw-highlight/90 font-black uppercase tracking-[0.4em] text-sm mb-4 drop-shadow-[0_0_10px_rgba(142,182,155,0.4)]">{{ t('elite_sector') }}</p>
-                <h1 class="text-6xl md:text-8xl font-black leading-tight bg-clip-text text-transparent bg-gradient-to-br from-white via-sw-mint to-sw-highlight drop-shadow-[0_0_15px_rgba(255,255,255,0.1)] font-serif">
-                    Citizen <br><span class="italic drop-shadow-[0_0_20px_rgba(142,182,155,0.3)] text-sw-highlight">Hub</span>
+                <p class="text-sw-primary font-black uppercase tracking-[0.4em] text-sm mb-4">{{ t('elite_sector') }}</p>
+                <h1 class="text-6xl md:text-8xl font-black leading-tight text-sw-text-primary">
+                    Citizen <br><span class="italic text-sw-primary">Hub</span>
                 </h1>
             </div>
-            <a href="/settings" class="glass backdrop-blur-2xl px-12 py-10 rounded-[2.5rem] border border-sw-highlight/20 shadow-[0_10px_40px_rgba(0,0,0,0.2),inset_0_0_20px_rgba(142,182,155,0.05)] group hover:scale-[1.02] hover:shadow-[0_15px_50px_rgba(142,182,155,0.15),inset_0_0_30px_rgba(142,182,155,0.1)] transition-all duration-700 block" data-aos="fade-left">
-                <p class="text-sw-mint/60 text-[11px] uppercase font-black tracking-[0.25em] mb-5">{{ t('verified_id') }}</p>
+            <a href="/settings" class="bg-white px-12 py-10 rounded-[2.5rem] border border-sw-border shadow-lg group hover:scale-[1.02] hover:shadow-xl transition-all duration-700 block" data-aos="fade-left">
+                <p class="text-sw-text-secondary text-[11px] uppercase font-black tracking-[0.25em] mb-5">{{ t('verified_id') }}</p>
                 <div class="flex items-center gap-6">
-                    <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-sw-highlight/30 to-sw-teal/10 flex items-center justify-center text-4xl shadow-[0_0_20px_rgba(142,182,155,0.2)] border border-sw-highlight/30 group-hover:shadow-[0_0_30px_rgba(142,182,155,0.4)] transition-all duration-500 group-hover:rotate-6">👤</div>
+                    <div class="w-20 h-20 rounded-2xl bg-sw-primary/10 flex items-center justify-center overflow-hidden shadow-sm border border-sw-primary/20 group-hover:bg-sw-primary/20 transition-all duration-500 group-hover:rotate-6">
+                        <img src="{{ url_for('static', filename='images/user_avatar.png') }}" alt="Avatar" class="w-full h-full object-cover">
+                    </div>
                     <div>
-                        <h4 class="font-black text-3xl text-sw-mint tracking-wide drop-shadow-sm mb-1" id="dash-username">{{ session.username }}</h4>
-                        <p class="text-sw-highlight text-sm font-bold tracking-wide opacity-80 uppercase">{{ t('sustainability_level') }}</p>
+                        <h4 class="font-black text-3xl text-sw-text-primary tracking-wide mb-1" id="dash-username">{{ session.username }}</h4>
+                        <p class="text-sw-primary text-sm font-bold tracking-wide uppercase">{{ t('sustainability_level') }}</p>
                     </div>
                 </div>
             </a>
@@ -34,153 +35,156 @@
         <div class="grid grid-cols-1 xl:grid-cols-2 gap-16 mb-24">
             <!-- Quick Actions -->
             <div data-aos="fade-right">
-                <h2 class="text-4xl font-black mb-10 font-serif drop-shadow-md">{{ t('priority_ops') | replace('Operations', '<span class="text-sw-highlight drop-shadow-[0_0_15px_rgba(142,182,155,0.4)]">Operations</span>') | safe }}</h2>
+                <h2 class="text-4xl font-black mb-10">{{ t('priority_ops') | replace('Operations', '<span class="text-sw-primary">Operations</span>') | safe }}</h2>
                 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    <a href="javascript:void(0)" onclick="toggleReportModal(true)" class="flex flex-col items-start p-10 bg-gradient-to-br from-sw-teal/20 to-transparent backdrop-blur-md border border-sw-highlight/10 rounded-[2.5rem] hover:-translate-y-2 hover:bg-sw-highlight hover:text-sw-background hover:shadow-[0_20px_40px_rgba(142,182,155,0.3)] hover:border-transparent transition-all duration-500 group">
-                        <div class="w-16 h-16 rounded-2xl bg-sw-background/30 flex items-center justify-center mb-6 border border-sw-highlight/10 group-hover:bg-sw-background/10 transition-colors">
-                            <svg class="w-8 h-8 stroke-sw-highlight drop-shadow-[0_0_8px_rgba(142,182,155,0.5)] group-hover:stroke-sw-background group-hover:drop-shadow-none transition-all duration-500 group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v8"/><path d="m16 6-4 4-4-4"/><rect width="20" height="8" x="2" y="14" rx="2"/></svg>
+                    <a href="javascript:void(0)" onclick="toggleReportModal(true)" class="flex flex-col items-start p-10 bg-white border border-sw-border rounded-[2.5rem] hover:-translate-y-2 hover:border-sw-primary hover:shadow-xl transition-all duration-500 group">
+                        <div class="w-16 h-16 rounded-2xl bg-sw-primary/5 flex items-center justify-center mb-6 border border-sw-primary/10 group-hover:bg-sw-primary/20 transition-colors overflow-hidden">
+                            <img src="{{ url_for('static', filename='images/report_issue.png') }}" alt="Report" class="w-10 h-10 object-contain group-hover:scale-110 transition-transform duration-500">
                         </div>
-                        <h4 class="font-bold text-2xl mb-3 tracking-wide">{{ t('report_issue') }}</h4>
-                        <p class="text-[10px] uppercase font-black tracking-[0.2em] opacity-60 group-hover:opacity-90">{{ t('geospatial_intel') }}</p>
+                        <h4 class="font-bold text-2xl mb-3 tracking-wide text-sw-text-primary">{{ t('report_issue') }}</h4>
+                        <p class="text-[10px] uppercase font-black tracking-[0.2em] text-sw-text-secondary opacity-60 group-hover:opacity-100">{{ t('geospatial_intel') }}</p>
                     </a>
 
-                    <a href="/drives" class="flex flex-col items-start p-10 bg-gradient-to-br from-sw-teal/20 to-transparent backdrop-blur-md border border-sw-highlight/10 rounded-[2.5rem] hover:-translate-y-2 hover:bg-sw-highlight hover:text-sw-background hover:shadow-[0_20px_40px_rgba(142,182,155,0.3)] hover:border-transparent transition-all duration-500 group">
-                        <div class="w-16 h-16 rounded-2xl bg-sw-background/30 flex items-center justify-center mb-6 border border-sw-highlight/10 group-hover:bg-sw-background/10 transition-colors">
-                            <svg class="w-8 h-8 stroke-sw-highlight drop-shadow-[0_0_8px_rgba(142,182,155,0.5)] group-hover:stroke-sw-background group-hover:drop-shadow-none transition-all duration-500 group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <a href="/drives" class="flex flex-col items-start p-10 bg-white border border-sw-border rounded-[2.5rem] hover:-translate-y-2 hover:border-sw-primary hover:shadow-xl transition-all duration-500 group">
+                        <div class="w-16 h-16 rounded-2xl bg-sw-primary/5 flex items-center justify-center mb-6 border border-sw-primary/10 group-hover:bg-sw-primary/20 transition-colors overflow-hidden">
+                            <img src="{{ url_for('static', filename='images/community_drives.png') }}" alt="Community" class="w-10 h-10 object-contain group-hover:scale-110 transition-transform duration-500">
                         </div>
-                        <h4 class="font-bold text-2xl mb-3 tracking-wide">{{ t('comm_drives') }}</h4>
-                        <p class="text-[10px] uppercase font-black tracking-[0.2em] opacity-60 group-hover:opacity-90">{{ t('civic_mob') }}</p>
+                        <h4 class="font-bold text-2xl mb-3 tracking-wide text-sw-text-primary">{{ t('comm_drives') }}</h4>
+                        <p class="text-[10px] uppercase font-black tracking-[0.2em] text-sw-text-secondary opacity-60 group-hover:opacity-100">{{ t('civic_mob') }}</p>
                     </a>
 
-                    <a href="/rewards" class="flex flex-col items-start p-10 bg-gradient-to-br from-sw-teal/20 to-transparent backdrop-blur-md border border-sw-highlight/10 rounded-[2.5rem] hover:-translate-y-2 hover:bg-sw-highlight hover:text-sw-background hover:shadow-[0_20px_40px_rgba(142,182,155,0.3)] hover:border-transparent transition-all duration-500 group overflow-hidden relative">
-                        <div class="absolute top-8 right-8 text-sw-highlight/30 font-black text-3xl font-serif group-hover:text-sw-background/30 transition-colors duration-500">{{ user_points if user_points else 0 }} SC</div>
-                        <div class="w-16 h-16 rounded-2xl bg-sw-background/30 flex items-center justify-center mb-6 border border-sw-highlight/10 group-hover:bg-sw-background/10 transition-colors">
-                            <svg class="w-8 h-8 stroke-sw-highlight drop-shadow-[0_0_8px_rgba(142,182,155,0.5)] group-hover:stroke-sw-background group-hover:drop-shadow-none transition-all duration-500 group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg>
+                    <a href="/rewards" class="flex flex-col items-start p-10 bg-white border border-sw-border rounded-[2.5rem] hover:-translate-y-2 hover:border-sw-primary hover:shadow-xl transition-all duration-500 group overflow-hidden relative">
+                        <div class="absolute top-8 right-8 text-sw-primary/20 font-black text-3xl group-hover:text-sw-primary/40 transition-colors duration-500">{{ user_points if user_points else 0 }} SC</div>
+                        <div class="w-16 h-16 rounded-2xl bg-sw-primary/5 flex items-center justify-center mb-6 border border-sw-primary/10 group-hover:bg-sw-primary/20 transition-colors overflow-hidden">
+                            <img src="{{ url_for('static', filename='images/rewards.png') }}" alt="Rewards" class="w-10 h-10 object-contain group-hover:scale-110 transition-transform duration-500">
                         </div>
-                        <h4 class="font-bold text-2xl mb-3 tracking-wide">{{ t('rewards') }}</h4>
-                        <p class="text-[10px] uppercase font-black tracking-[0.2em] opacity-60 group-hover:opacity-90">{{ t('redeem_coins') }}</p>
+                        <h4 class="font-bold text-2xl mb-3 tracking-wide text-sw-text-primary">{{ t('rewards') }}</h4>
+                        <p class="text-[10px] uppercase font-black tracking-[0.2em] text-sw-text-secondary opacity-60 group-hover:opacity-100">{{ t('redeem_coins') }}</p>
                     </a>
 
-                    <a href="javascript:void(0)" onclick="openDonationModal()" class="flex flex-col items-start p-10 bg-gradient-to-br from-sw-highlight/10 to-transparent backdrop-blur-md border-[1.5px] border-sw-highlight/30 rounded-[2.5rem] hover:-translate-y-2 hover:bg-sw-highlight hover:text-sw-background hover:shadow-[0_25px_50px_rgba(142,182,155,0.4)] hover:border-transparent transition-all duration-500 group ring-offset-sw-background ring-offset-[6px] hover:ring-[3px] ring-transparent hover:ring-sw-highlight/40">
-                        <div class="w-16 h-16 rounded-2xl bg-sw-background/30 flex items-center justify-center mb-6 border border-sw-highlight/20 group-hover:bg-sw-background/10 transition-colors">
-                            <svg class="w-8 h-8 stroke-sw-highlight drop-shadow-[0_0_10px_rgba(142,182,155,0.7)] group-hover:stroke-sw-background group-hover:drop-shadow-none transition-all duration-500 group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 0 0-3.06 6.57C4.13 16.14 8 19 12 21c4-2 7.87-4.86 8.06-6.43A4 4 0 0 0 17 8c-2 0-4 1.33-6 4Z"/></svg>
+                    <a href="javascript:void(0)" onclick="openDonationModal()" class="flex flex-col items-start p-10 bg-white border-2 border-sw-primary/30 rounded-[2.5rem] hover:-translate-y-2 hover:border-sw-primary hover:shadow-xl transition-all duration-500 group">
+                        <div class="w-16 h-16 rounded-2xl bg-sw-primary/5 flex items-center justify-center mb-6 border border-sw-primary/20 group-hover:bg-sw-primary/20 transition-colors overflow-hidden">
+                            <img src="{{ url_for('static', filename='images/mask_premium.png') }}" alt="Mask" class="w-10 h-10 object-contain group-hover:scale-110 transition-transform duration-500">
                         </div>
-                        <h4 class="font-bold text-2xl mb-3 tracking-wide">{{ t('buy_us_mask') }}</h4>
-                        <p class="text-[10px] uppercase font-black tracking-[0.2em] opacity-60 group-hover:opacity-90">{{ t('citizen_support_hub') }}</p>
+                        <h4 class="font-bold text-2xl mb-3 tracking-wide text-sw-text-primary">{{ t('buy_us_mask') }}</h4>
+                        <p class="text-[10px] uppercase font-black tracking-[0.2em] text-sw-text-secondary opacity-60 group-hover:opacity-100">{{ t('citizen_support_hub') }}</p>
                     </a>
                 </div>
             </div>
 
             <!-- Activity Log -->
-            <div class="glass backdrop-blur-2xl p-12 md:p-14 rounded-[3.5rem] border border-sw-highlight/15 bg-gradient-to-br from-white/[0.03] to-transparent shadow-[inset_0_0_30px_rgba(255,255,255,0.02),0_15px_40px_rgba(0,0,0,0.15)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.25)] transition-shadow duration-700" data-aos="fade-left">
-                <h2 class="text-4xl font-black mb-12 font-serif drop-shadow-md">Activity <span class="text-sw-highlight drop-shadow-[0_0_15px_rgba(142,182,155,0.4)]">Log</span></h2>
+            <div class="bg-white p-12 md:p-14 rounded-[3.5rem] border border-sw-border shadow-lg hover:shadow-xl transition-shadow duration-700" data-aos="fade-left">
+                <h2 class="text-4xl font-black mb-12 text-sw-text-primary">Activity <span class="text-sw-primary">Log</span></h2>
                 <div class="space-y-12">
-                    <div class="flex gap-8 items-start border-l-[3px] border-sw-highlight/40 pl-8 relative group cursor-default">
-                        <div class="absolute -left-[14px] top-1 w-6 h-6 bg-sw-background border-[5px] border-sw-highlight rounded-full group-hover:scale-125 group-hover:shadow-[0_0_20px_rgba(142,182,155,0.8)] transition-all duration-500"></div>
+                    <div class="flex gap-8 items-start border-l-[3px] border-sw-primary/40 pl-8 relative group cursor-default">
+                        <div class="absolute -left-[14px] top-1 w-6 h-6 bg-white border-[5px] border-sw-primary rounded-full group-hover:scale-125 transition-all duration-500"></div>
                         <div class="group-hover:translate-x-3 transition-transform duration-500">
-                            <p class="text-[11px] font-black text-sw-highlight uppercase tracking-[0.25em] mb-3 drop-shadow-sm">{{ t('today') if t('today') != 'today' else 'Today' }}, 14:20</p>
-                            <h5 class="font-bold text-xl text-sw-mint mb-3 tracking-wide">{{ t('zero_waste_verified') }}</h5>
-                            <p class="text-sw-mint/60 text-sm leading-relaxed max-w-sm">{{ t('zero_waste_desc') }}</p>
+                            <p class="text-[11px] font-black text-sw-primary uppercase tracking-[0.25em] mb-3">{{ t('today') if t('today') != 'today' else 'Today' }}, 14:20</p>
+                            <h5 class="font-bold text-xl text-sw-text-primary mb-3 tracking-wide">{{ t('zero_waste_verified') }}</h5>
+                            <p class="text-sw-text-secondary text-sm leading-relaxed max-w-sm">{{ t('zero_waste_desc') }}</p>
                         </div>
                     </div>
-                    <div class="flex gap-8 items-start border-l-[3px] border-sw-teal/30 pl-8 relative group cursor-default">
-                        <div class="absolute -left-[14px] top-1 w-6 h-6 bg-sw-background border-[5px] border-sw-teal rounded-full group-hover:scale-125 group-hover:shadow-[0_0_20px_rgba(35,83,71,0.8)] transition-all duration-500"></div>
+                    <div class="flex gap-8 items-start border-l-[3px] border-sw-border pl-8 relative group cursor-default">
+                        <div class="absolute -left-[14px] top-1 w-6 h-6 bg-white border-[5px] border-sw-border rounded-full group-hover:scale-125 transition-all duration-500"></div>
                         <div class="group-hover:translate-x-3 transition-transform duration-500">
-                            <p class="text-[11px] font-black text-sw-mint/50 uppercase tracking-[0.25em] mb-3">{{ t('yesterday') if t('yesterday') != 'yesterday' else 'Yesterday' }}</p>
-                            <h5 class="font-bold text-xl text-sw-mint mb-3 tracking-wide">{{ t('grid_synced') }}</h5>
-                            <p class="text-sw-mint/60 text-sm leading-relaxed max-w-sm">{{ t('grid_synced_desc') }}</p>
+                            <p class="text-[11px] font-black text-sw-text-secondary/50 uppercase tracking-[0.25em] mb-3">{{ t('yesterday') if t('yesterday') != 'yesterday' else 'Yesterday' }}</p>
+                            <h5 class="font-bold text-xl text-sw-text-primary mb-3 tracking-wide">{{ t('grid_synced') }}</h5>
+                            <p class="text-sw-text-secondary text-sm leading-relaxed max-w-sm">{{ t('grid_synced_desc') }}</p>
                         </div>
                     </div>
                 </div>
-                <button class="mt-16 w-full py-6 bg-sw-highlight/5 border border-sw-highlight/20 rounded-2xl text-[11px] uppercase font-black tracking-[0.25em] text-sw-highlight hover:bg-sw-highlight hover:text-sw-background hover:shadow-[0_15px_30px_rgba(142,182,155,0.3)] hover:border-transparent hover:scale-[1.02] transition-all duration-500">{{ t('view_full_archive') }}</button>
+                <button class="mt-16 w-full py-6 bg-sw-background border border-sw-border rounded-2xl text-[11px] uppercase font-black tracking-[0.25em] text-sw-primary hover:bg-sw-primary hover:text-white transition-all duration-500">{{ t('view_full_archive') }}</button>
             </div>
         </div>
 
         <!-- Impact Grid -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 mb-24">
             <!-- Impact Score -->
-            <div class="glass backdrop-blur-2xl p-12 rounded-[3rem] relative overflow-hidden group border border-sw-highlight/10 bg-gradient-to-br from-white/5 to-transparent shadow-[inset_0_0_20px_rgba(255,255,255,0.02),0_10px_30px_rgba(0,0,0,0.2)] hover:-translate-y-3 hover:shadow-[inset_0_0_30px_rgba(142,182,155,0.1),0_20px_50px_rgba(142,182,155,0.15)] hover:border-sw-highlight/30 transition-all duration-700" data-aos="fade-up">
-                <div class="absolute -right-12 -top-12 w-56 h-56 bg-sw-highlight/10 rounded-full blur-[60px] group-hover:bg-sw-highlight/20 group-hover:scale-110 transition-all duration-700 pointer-events-none"></div>
-                <h3 class="text-sw-highlight font-black uppercase tracking-[0.25em] text-xs mb-10 drop-shadow-[0_0_8px_rgba(142,182,155,0.3)]">{{ t('impact_score') }}</h3>
-                <div class="text-[5.5rem] leading-none font-black mb-8 counter drop-shadow-[0_0_15px_rgba(255,255,255,0.2)] font-serif" id="dash-points">{{ user_points if user_points else 0 }}</div>
-                <p class="text-sw-mint/70 text-sm leading-relaxed font-medium">{{ t('impact_score_desc') }}</p>
+            <div class="bg-white p-12 rounded-[3rem] relative overflow-hidden group border border-sw-border shadow-lg hover:-translate-y-3 hover:border-sw-primary/30 transition-all duration-700" data-aos="fade-up">
+                <div class="absolute -right-12 -top-12 w-56 h-56 bg-sw-primary/5 rounded-full blur-[60px] group-hover:bg-sw-primary/10 transition-all duration-700 pointer-events-none"></div>
+                <h3 class="text-sw-primary font-black uppercase tracking-[0.25em] text-xs mb-10">{{ t('impact_score') }}</h3>
+                <div class="text-[5.5rem] leading-none font-black mb-8 text-sw-text-primary counter" id="dash-points">{{ user_points if user_points else 0 }}</div>
+                <p class="text-sw-text-secondary text-sm leading-relaxed font-medium">{{ t('impact_score_desc') }}</p>
             </div>
 
             <!-- Reported Sites -->
-            <div class="glass backdrop-blur-2xl p-12 rounded-[3rem] relative overflow-hidden group border border-sw-highlight/10 bg-gradient-to-br from-white/5 to-transparent shadow-[inset_0_0_20px_rgba(255,255,255,0.02),0_10px_30px_rgba(0,0,0,0.2)] hover:-translate-y-3 hover:shadow-[inset_0_0_30px_rgba(35,83,71,0.15),0_20px_50px_rgba(35,83,71,0.2)] hover:border-sw-teal/40 transition-all duration-700" data-aos="fade-up" data-aos-delay="100">
-                <div class="absolute -left-12 -bottom-12 w-56 h-56 bg-sw-teal/10 rounded-full blur-[60px] group-hover:bg-sw-teal/20 group-hover:scale-110 transition-all duration-700 pointer-events-none"></div>
-                <h3 class="text-sw-mint font-black uppercase tracking-[0.25em] text-xs mb-10 drop-shadow-[0_0_8px_rgba(35,83,71,0.5)]">{{ t('sites_cleansed') }}</h3>
-                <div class="text-[5.5rem] leading-none font-black mb-8 counter drop-shadow-[0_0_15px_rgba(255,255,255,0.2)] font-serif" data-target="12">0</div>
-                <p class="text-sw-mint/70 text-sm leading-relaxed font-medium">{{ t('sites_cleansed_desc') }}</p>
+            <div class="bg-white p-12 rounded-[3rem] relative overflow-hidden group border border-sw-border shadow-lg hover:-translate-y-3 hover:border-sw-primary/30 transition-all duration-700" data-aos="fade-up" data-aos-delay="100">
+                <div class="absolute -left-12 -bottom-12 w-56 h-56 bg-sw-primary/5 rounded-full blur-[60px] group-hover:bg-sw-primary/10 transition-all duration-700 pointer-events-none"></div>
+                <h3 class="text-sw-text-primary/60 font-black uppercase tracking-[0.25em] text-xs mb-10">{{ t('sites_cleansed') }}</h3>
+                <div class="text-[5.5rem] leading-none font-black mb-8 text-sw-text-primary counter" data-target="12">0</div>
+                <p class="text-sw-text-secondary text-sm leading-relaxed font-medium">{{ t('sites_cleansed_desc') }}</p>
             </div>
 
             <!-- Local AQI -->
-            <div class="glass backdrop-blur-2xl p-12 rounded-[3rem] border border-sw-highlight/20 bg-gradient-to-br from-sw-highlight/5 to-transparent relative overflow-hidden group shadow-[inset_0_0_30px_rgba(142,182,155,0.05),0_15px_30px_rgba(0,0,0,0.2)] hover:-translate-y-3 hover:shadow-[inset_0_0_40px_rgba(142,182,155,0.15),0_25px_60px_rgba(142,182,155,0.25)] hover:border-sw-highlight/50 transition-all duration-700" data-aos="fade-up" data-aos-delay="200">
-                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-40 h-40 bg-sw-highlight/20 rounded-full blur-[70px] group-hover:blur-[90px] group-hover:scale-150 transition-all duration-1000 pointer-events-none"></div>
-                <h3 class="text-sw-highlight font-black uppercase tracking-[0.25em] text-xs mb-10 drop-shadow-[0_0_10px_rgba(142,182,155,0.4)]">{{ t('local_aqi_hub') }}</h3>
-                <div class="text-[5.5rem] leading-none font-black mb-8 text-sw-highlight counter drop-shadow-[0_0_25px_rgba(142,182,155,0.6)] font-serif" data-target="42">0</div>
-                <p class="text-sw-mint/80 text-sm leading-relaxed font-medium">{{ t('aqi_desc_prefix') }} <span class="text-sw-highlight font-black drop-shadow-[0_0_5px_rgba(142,182,155,0.5)] border-b-2 border-sw-highlight/30 pb-0.5">{{ t('excellent') }}</span>.</p>
+            <div class="bg-white p-12 rounded-[3rem] border border-sw-primary/20 bg-gradient-to-br from-sw-primary/5 to-transparent relative overflow-hidden group shadow-lg hover:-translate-y-3 hover:border-sw-primary/50 transition-all duration-700" data-aos="fade-up" data-aos-delay="200">
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-40 h-40 bg-sw-primary/10 rounded-full blur-[70px] group-hover:scale-150 transition-all duration-1000 pointer-events-none"></div>
+                <h3 class="text-sw-primary font-black uppercase tracking-[0.25em] text-xs mb-10">{{ t('local_aqi_hub') }}</h3>
+                <div class="text-[5.5rem] leading-none font-black mb-8 text-sw-primary counter" data-target="42">0</div>
+                <p class="text-sw-text-secondary text-sm leading-relaxed font-medium">{{ t('aqi_desc_prefix') }} <span class="text-sw-primary font-black border-b-2 border-sw-primary/30 pb-0.5">{{ t('excellent') }}</span>.</p>
             </div>
         </div>
 
         <!-- Community Pulse (Global Impact) -->
-        <div class="glass backdrop-blur-2xl p-12 rounded-[3.5rem] mb-24 border border-sw-highlight/15 flex flex-col md:flex-row items-center justify-between gap-12 bg-gradient-to-r from-sw-highlight/10 via-transparent to-sw-teal/10 shadow-[0_15px_40px_rgba(0,0,0,0.15)] hover:shadow-[0_20px_50px_rgba(142,182,155,0.15)] hover:border-sw-highlight/30 transition-all duration-700" data-aos="zoom-in">
+        <div class="bg-white p-12 rounded-[3.5rem] mb-24 border border-sw-border flex flex-col md:flex-row items-center justify-between gap-12 shadow-lg hover:shadow-xl transition-all duration-700" data-aos="zoom-in">
             <div class="flex items-center gap-8">
-                <div class="w-24 h-24 rounded-[2rem] bg-gradient-to-br from-sw-highlight/20 to-sw-teal/10 flex items-center justify-center text-4xl shadow-[inset_0_0_20px_rgba(255,255,255,0.05),0_10px_20px_rgba(0,0,0,0.2)] border border-sw-highlight/20 group-hover:rotate-12 transition-transform duration-700">😷</div>
+                <div class="w-24 h-24 rounded-[2rem] bg-sw-primary/10 flex items-center justify-center overflow-hidden shadow-sm border border-sw-primary/20 group-hover:rotate-12 transition-transform duration-700">
+                    <img src="{{ url_for('static', filename='images/mask_hero.png') }}" alt="Impact" class="w-full h-full object-cover">
+                </div>
                 <div>
-                    <h4 class="font-black text-4xl text-sw-mint tracking-wide">{{ t('comm_totalizer') }}</h4>
-                    <p class="text-sw-mint/60 text-xs uppercase tracking-[0.3em] font-bold mt-3">{{ t('live_citizen_support') }}</p>
+                    <h4 class="font-black text-4xl text-sw-text-primary tracking-wide">{{ t('comm_totalizer') }}</h4>
+                    <p class="text-sw-text-secondary text-xs uppercase tracking-[0.3em] font-bold mt-3">{{ t('live_citizen_support') }}</p>
                 </div>
             </div>
             <div class="flex gap-16 text-center">
                 <div class="group cursor-default">
-                    <div class="text-5xl lg:text-6xl font-black text-sw-highlight mb-3 font-serif drop-shadow-[0_0_15px_rgba(142,182,155,0.4)] group-hover:scale-110 group-hover:drop-shadow-[0_0_25px_rgba(142,182,155,0.6)] transition-all duration-500" id="global-masks">0</div>
-                    <p class="text-[10px] uppercase font-black tracking-[0.25em] opacity-50 group-hover:opacity-100 group-hover:text-sw-highlight transition-all">{{ t('masks_provided') }}</p>
+                    <div class="text-5xl lg:text-6xl font-black text-sw-primary mb-3 group-hover:scale-110 transition-all duration-500" id="global-masks">0</div>
+                    <p class="text-[10px] uppercase font-black tracking-[0.25em] opacity-50 group-hover:opacity-100 text-sw-text-secondary transition-all">{{ t('masks_provided') }}</p>
                 </div>
-                <div class="w-px h-20 bg-gradient-to-b from-transparent via-sw-highlight/20 to-transparent"></div>
+                <div class="w-px h-20 bg-sw-border"></div>
                 <div class="group cursor-default">
-                    <div class="text-5xl lg:text-6xl font-black text-sw-mint mb-3 font-serif drop-shadow-[0_0_15px_rgba(218,241,222,0.3)] group-hover:scale-110 group-hover:drop-shadow-[0_0_25px_rgba(218,241,222,0.5)] transition-all duration-500" id="global-funds">₹0</div>
-                    <p class="text-[10px] uppercase font-black tracking-[0.25em] opacity-50 group-hover:opacity-100 group-hover:text-sw-mint transition-all">{{ t('total_raised') }}</p>
+                    <div class="text-5xl lg:text-6xl font-black text-sw-text-primary mb-3 group-hover:scale-110 transition-all duration-500" id="global-funds">₹0</div>
+                    <p class="text-[10px] uppercase font-black tracking-[0.25em] opacity-50 group-hover:opacity-100 text-sw-text-secondary transition-all">{{ t('total_raised') }}</p>
                 </div>
             </div>
         </div>
-    </div>
     </div>
 </section>
 
 <!-- Donation Modal ("Buy Us a Mask") -->
-<div id="donation-modal" class="fixed inset-0 z-[2000] flex items-center justify-center bg-sw-background/90 backdrop-blur-md hidden opacity-0 transition-all duration-500">
-    <div class="glass p-12 md:p-16 rounded-[60px] w-full max-w-xl mx-6 relative border border-sw-highlight/20 shadow-2xl">
-        <button onclick="toggleDonationModal(false)" class="absolute top-8 right-8 text-sw-mint/40 hover:text-sw-mint text-3xl transition-colors">×</button>
+<div id="donation-modal" class="fixed inset-0 z-[2000] flex items-center justify-center bg-white/80 backdrop-blur-md hidden opacity-0 transition-all duration-500">
+    <div class="bg-white p-12 md:p-16 rounded-[60px] w-full max-w-xl mx-6 relative border border-sw-border shadow-2xl">
+        <button onclick="toggleDonationModal(false)" class="absolute top-8 right-8 text-sw-text-secondary/40 hover:text-sw-text-primary text-3xl transition-colors">×</button>
         
         <div class="text-center mb-12">
-            <div class="w-20 h-20 bg-sw-highlight/20 rounded-full flex items-center justify-center text-4xl mx-auto mb-6">😷</div>
-            <h2 class="text-4xl font-black mb-4">{{ t('buy_us_mask') | replace('Buy Us', 'Buy Us <span class="text-sw-highlight italic">') | safe }}</span></h2>
-            <p class="text-sw-mint/60 text-sm max-w-xs mx-auto leading-relaxed">{{ t('support_frontline') }}</p>
+            <div class="w-20 h-20 bg-sw-primary/10 rounded-full flex items-center justify-center overflow-hidden mx-auto mb-6">
+                <img src="{{ url_for('static', filename='images/mask_hero.png') }}" alt="Mask" class="w-full h-full object-cover">
+            </div>
+            <h2 class="text-4xl font-black mb-4 text-sw-text-primary">{{ t('buy_us_mask') | replace('Buy Us', 'Buy Us <span class="text-sw-primary italic">') | safe }}</span></h2>
+            <p class="text-sw-text-secondary text-sm max-w-xs mx-auto leading-relaxed">{{ t('support_frontline') }}</p>
         </div>
 
         <div class="space-y-8">
             <div class="grid grid-cols-3 gap-4">
-                <button onclick="selectAmount(50, this)" class="amt-btn py-4 rounded-2xl bg-sw-teal/20 border border-sw-highlight/20 text-sw-mint font-bold hover:bg-sw-highlight hover:text-sw-background transition-all">₹50</button>
-                <button onclick="selectAmount(100, this)" class="amt-btn py-4 rounded-2xl bg-sw-teal/20 border border-sw-highlight/20 text-sw-mint font-bold hover:bg-sw-highlight hover:text-sw-background transition-all">₹100</button>
-                <button onclick="selectAmount(500, this)" class="amt-btn py-4 rounded-2xl bg-sw-teal/20 border border-sw-highlight/20 text-sw-mint font-bold hover:bg-sw-highlight hover:text-sw-background transition-all">₹500</button>
+                <button onclick="selectAmount(50, this)" class="amt-btn py-4 rounded-2xl bg-sw-background border border-sw-border text-sw-text-primary font-bold hover:bg-sw-primary hover:text-white transition-all">₹50</button>
+                <button onclick="selectAmount(100, this)" class="amt-btn py-4 rounded-2xl bg-sw-background border border-sw-border text-sw-text-primary font-bold hover:bg-sw-primary hover:text-white transition-all">₹100</button>
+                <button onclick="selectAmount(500, this)" class="amt-btn py-4 rounded-2xl bg-sw-background border border-sw-border text-sw-text-primary font-bold hover:bg-sw-primary hover:text-white transition-all">₹500</button>
             </div>
             
             <div class="space-y-4">
-                <label class="text-[10px] uppercase font-black tracking-widest text-sw-highlight ml-2">{{ t('custom_amt_inr') }}</label>
-                <input type="number" id="custom-amt" placeholder="{{ t('enter_amt_placeholder') }}" class="w-full bg-sw-background/50 border border-sw-highlight/20 rounded-2xl px-8 py-5 text-sw-mint focus:border-sw-highlight outline-none text-xl font-bold">
+                <label class="text-[10px] uppercase font-black tracking-widest text-sw-primary ml-2">{{ t('custom_amt_inr') }}</label>
+                <input type="number" id="custom-amt" placeholder="{{ t('enter_amt_placeholder') }}" class="w-full bg-sw-background border border-sw-border rounded-2xl px-8 py-5 text-sw-text-primary focus:border-sw-primary outline-none text-xl font-bold">
             </div>
 
-            <div id="impact-preview" class="text-center py-4 bg-sw-highlight/5 rounded-2xl border border-dashed border-sw-highlight/20 hidden">
-                <p class="text-xs text-sw-mint/80 font-medium">{{ t('fund_approx') }} <span id="mask-count" class="text-sw-highlight font-black">0</span> {{ t('protective_masks') }}</p>
+            <div id="impact-preview" class="text-center py-4 bg-sw-primary/5 rounded-2xl border border-dashed border-sw-primary/20 hidden">
+                <p class="text-xs text-sw-text-secondary font-medium">{{ t('fund_approx') }} <span id="mask-count" class="text-sw-primary font-black">0</span> {{ t('protective_masks') }}</p>
             </div>
 
-            <button onclick="processDonation()" id="donate-submit-btn" class="w-full py-6 bg-sw-highlight text-sw-background rounded-2xl font-black uppercase tracking-widest hover:scale-[1.02] shadow-xl shadow-sw-highlight/20 transition-all mt-6">
+            <button onclick="processDonation()" id="donate-submit-btn" class="w-full py-6 bg-sw-primary text-white rounded-2xl font-black uppercase tracking-widest hover:scale-[1.02] shadow-xl shadow-sw-primary/20 transition-all mt-6">
                 {{ t('initiate_contrib') }}
             </button>
             
-            <p class="text-[9px] text-center text-sw-mint/30 uppercase tracking-[0.2em] font-medium mt-8">{{ t('secure_trans') }}</p>
+            <p class="text-[9px] text-center text-sw-text-secondary/40 uppercase tracking-[0.2em] font-medium mt-8">{{ t('secure_trans') }}</p>
         </div>
     </div>
 </div>
@@ -250,7 +254,7 @@
             modal.classList.remove('hidden');
             setTimeout(() => {
                 modal.classList.remove('opacity-0');
-                gsap.fromTo(modal.querySelector('.glass'), { scale: 0.9, y: 20 }, { scale: 1, y: 0, duration: 0.5, ease: "back.out(1.7)" });
+                gsap.fromTo(modal.querySelector('.bg-white'), { scale: 0.9, y: 20 }, { scale: 1, y: 0, duration: 0.5, ease: "back.out(1.7)" });
             }, 10);
         } else {
             modal.classList.add('opacity-0');
@@ -261,15 +265,15 @@
     function selectAmount(amt, btn) {
         selectedDonationAmount = amt;
         document.getElementById('custom-amt').value = '';
-        document.querySelectorAll('.amt-btn').forEach(b => b.classList.remove('bg-sw-highlight', 'text-sw-background'));
-        btn.classList.add('bg-sw-highlight', 'text-sw-background');
+        document.querySelectorAll('.amt-btn').forEach(b => b.classList.remove('bg-sw-primary', 'text-white'));
+        btn.classList.add('bg-sw-primary', 'text-white');
         updateImpactPreview(amt);
     }
 
     document.getElementById('custom-amt').addEventListener('input', (e) => {
         const amt = parseFloat(e.target.value) || 0;
         selectedDonationAmount = amt;
-        document.querySelectorAll('.amt-btn').forEach(b => b.classList.remove('bg-sw-highlight', 'text-sw-background'));
+        document.querySelectorAll('.amt-btn').forEach(b => b.classList.remove('bg-sw-primary', 'text-white'));
         updateImpactPreview(amt);
     });
 

@@ -71,7 +71,7 @@ function initParticles() {
         draw() {
             ctx.beginPath();
             ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(142, 182, 155, ${this.opacity})`;
+            ctx.fillStyle = `rgba(5, 150, 105, ${this.opacity * 0.5})`;
             ctx.fill();
         }
     }
@@ -126,8 +126,8 @@ function initOrbMovement() {
         const centerY = window.innerHeight / 2;
         
         // Tilt Effect for entire container
-        const tiltX = (clientY - centerY) * 0.01;
-        const tiltY = (clientX - centerX) * -0.01;
+        const tiltX = (clientY - centerY) * 0.005;
+        const tiltY = (clientX - centerX) * -0.005;
 
         gsap.to('#premium-bg-container', {
             rotationX: tiltX,
@@ -149,8 +149,8 @@ function initOrbMovement() {
         // Parallax for regular orbs
         orbs.forEach((id, i) => {
             gsap.to(id, {
-                x: (clientX - centerX) * (0.02 * (i + 1)),
-                y: (clientY - centerY) * (0.02 * (i + 1)),
+                x: (clientX - centerX) * (0.01 * (i + 1)),
+                y: (clientY - centerY) * (0.01 * (i + 1)),
                 duration: 1.5,
                 ease: "power2.out"
             });
@@ -175,10 +175,10 @@ function initBackgroundTransitions() {
 
 function updateBackgroundTheme(index) {
     const auraColors = [
-        '#8EB69B', // Hero - Mint
-        '#235347', // Features - Teal
-        '#DAF1DE', // AQI - Light Mint
-        '#0B2B26'  // Contact - Deep Green
+        '#059669', // Hero - Emerald
+        '#10B981', // Features - Light Emerald
+        '#D97706', // AQI - Amber
+        '#E2E8F0'  // Contact - Slate
     ];
     
     const color = auraColors[index % auraColors.length];
@@ -190,7 +190,8 @@ function updateBackgroundTheme(index) {
     });
 
     gsap.to('.glow-orb', {
-        opacity: (i) => i === index % 3 ? 0.4 : 0.2,
+        opacity: (i) => i === index % 3 ? 0.15 : 0.05,
         duration: 1.5
     });
 }
+

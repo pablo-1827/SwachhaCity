@@ -1,59 +1,48 @@
-## Product Requirements Document (PRD): "Buy Us a Mask" Backend Logic
+# PRD: SwachhaCity UI Modernization (Light Theme - "Clean Tech" 2026)
 
-This PRD outlines the backend implementation for a donation feature integrated into the existing "Buy Us a Mask" button. [cite_start]Following the established project constraints, this update will involve **no changes to the frontend or UI**[cite: 1, 3]. It focuses on the secure processing of donations to support the Swachha City mission.
+## 1. Objective
+Transform the current dark-heavy interface into a high-clarity, professional **Light Theme** that emphasizes "Cleanliness" and "Transparency." This update focuses on white space and crisp accents to improve readability in outdoor sunlight for Pune citizens.
 
------
+---
 
-### 1\. Feature Overview
+## 2. Visual Specification (Crystal Vitality Palette)
+All current UI elements must be remapped to the following hex codes. This palette ensures a modern, airy feel while maintaining the environmental identity.
 
-[cite_start]The "Buy Us a Mask" feature serves as a **micro-donation portal**[cite: 48]. It allows citizens and supporters to financially contribute to the safety and welfare of sanitation workers by "buying a mask" (a metaphorical or literal unit of donation). The backend will handle the transaction security, receipt generation, and fund allocation tracking.
+| Element | Current Style | New Light Theme Style |
+| :--- | :--- | :--- |
+| **Primary Background** | Monochromatic Dark Green | **#F8FAFC** (Clean Slate/Off-White) |
+| **Surface/Card Color** | Dark Green Blocks | **#FFFFFF** (Pure White) |
+| **Primary Action Green** | Light Green Text | **#059669** (Emerald Green - High Contrast) |
+| **Accent (Rewards)** | Standard UI Green | **#D97706** (Amber/Gold - For visibility) |
+| **Primary Text** | Off-White | **#0F172A** (Midnight Navy - for readability) |
+| **Secondary Text** | Faded Green | **#475569** (Slate Gray) |
 
-### 2\. Objectives
+---
 
-  * [cite_start]**Resource Support:** Provide a direct way for the community to fund protective gear for the "boots on the ground" (sanitation workers and truck drivers)[cite: 117, 118].
-  * [cite_start]**Security:** Ensure all financial transactions are encrypted and processed through trusted gateways without vulnerabilities[cite: 20].
-  * [cite_start]**Transparency:** Maintain a backend ledger of all contributions to build trust with the user base[cite: 18].
+## 3. UI Implementation Strategy
 
------
+### A. Surface & Border Logic
+* **Shadows over Gradients:** Instead of dark gradients, use soft **"Elevation Shadows"** to create depth. Use a `box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1)`.
+* **Card Definition:** Information blocks (Satellite Intel, Live Trucking) should sit on pure white cards (`#FFFFFF`) with a subtle 1px border of `#E2E8F0` to distinguish them from the off-white background.
 
-### 3\. Backend Logic & Integration
+### B. Navigation & Contrast
+* **Top Nav:** Transition the navigation bar to a semi-transparent white backdrop with a `backdrop-filter: blur(10px)`.
+* **Action Buttons:** The "Submit Waste Report" button should use a solid Emerald Green (`#059669`) with white text to ensure it is the most visible element on the page.
+* **Iconography:** Icons should be updated to use the Emerald Green palette with a 10% opacity circular background (e.g., a light green circle behind a dark green icon).
 
-[cite_start]The backend architecture will be managed by the **Lead Full-Stack Developer** and **Strategy Lead** to ensure financial data is handled correctly[cite: 114, 130].
+---
 
-#### A. Transaction Workflow (The "Payment" System)
+## 4. Constraint Checklist (Strictly Maintained)
+To ensure the **main logic and content** are not disturbed:
 
-When the user clicks the existing button, the backend executes the following:
+1.  **Text Integrity:** Absolutely no changes to the wording of "Clean City. Better Future." or "Regional Impact Operations."
+2.  **Functionality:** All "Join Action" and "Launch Live Map" buttons must retain their current redirection and API trigger logic.
+3.  **Data Visuals:** The content within the "Environmental Intelligence Hub" (satellite imagery and live data feeds) must remain as-is, only updating the container's border and labeling styles.
+4.  **Backend Integrity:** No changes to the authentication, report submission, or coin calculation scripts.
 
-  * [cite_start]**Payment Gateway Integration:** The backend initiates a secure session with a provider (e.g., Razorpay, Stripe, or UPI)[cite: 63, 66].
-  * [cite_start]**Session Management:** Creates a unique `transaction_id` linked to the user's `UUID` in the Firebase database to track the donation status (Pending, Success, or Failed)[cite: 18, 125].
-  * [cite_start]**Webhooks:** A Cloud Function listener waits for a "Success" signal from the payment provider to finalize the record[cite: 19].
+---
 
-#### B. Impact Logic (Donation to Resource Mapping)
-
-The backend translates currency into tangible impact metrics:
-
-  * **Unit Calculation:** The system calculates how many masks or gear sets the donation covers based on current supply costs.
-  * [cite_start]**Totalizer:** A global backend variable tracks total funds raised, which can be called by other modules (like the Live News feed) to show community progress[cite: 123, 129].
-
------
-
-### 4\. Technical Specifications
-
-| Component | Backend Requirement |
-| :--- | :--- |
-| **Database Schema** | [cite_start]Create a `donations` collection in **Firebase** containing: `user_id`, `amount`, `timestamp`, and `payment_status`[cite: 18, 125]. |
-| **Security Rules** | [cite_start]Implement **Server-Side Validation** to prevent manual modification of donation amounts within the database[cite: 20]. |
-| **API Endpoints** | `initiatePayment`: Returns a secure checkout URL or token. [cite_start]<br> `verifyPayment`: Validates the transaction signature from the provider[cite: 21, 63]. |
-| **Automated Receipts** | [cite_start]Use a Cloud Function to trigger an automated email or in-app confirmation upon successful transaction[cite: 19]. |
-
------
-
-### 5\. Success Metrics
-
-  * **Transaction Success Rate:** Percentage of initiated donations that are successfully completed.
-  * [cite_start]**Average Donation Value:** Helping the **Incentive Designer** understand user spending habits for future "tokenomics" updates[cite: 120, 130].
-  * **Fulfillment Accuracy:** Matching total funds raised in the backend with the actual procurement of protective masks for workers.
-
------
-
-[cite_start]Does this backend-only structure provide enough detail for your **Member 1 (Full-Stack/Backend)** to begin the API and Firebase integration? [cite: 125]
+## 5. Expected Outcomes
+* **Daylight Readability:** Significant improvement for users accessing the platform on mobile devices while outdoors in Pune.
+* **Aesthetic Shift:** Moves from a "Science Fiction" feel to a "Civic Utility" feel, which builds higher trust with local municipal bodies.
+* **Performance:** Light themes often perceive as "faster" and "cleaner" to the end-user.
