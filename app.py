@@ -2,6 +2,7 @@ from flask import Flask, render_template, jsonify, request, session, redirect, u
 import random
 import sqlite3
 import os
+from datetime import datetime, timedelta
 import requests
 import smtplib
 import uuid
@@ -840,6 +841,19 @@ def get_db_connection():
     conn.row_factory = sqlite3.Row
     return conn
 
+def is_drive_ended(drive_date, drive_time, db_status=None):
+    """Checks if more than 48 hours have passed OR if manually completed."""
+    if db_status == 'completed':
+        return True
+    try:
+        full_dt_str = f"{drive_date} {drive_time}"
+        start_dt = datetime.strptime(full_dt_str, "%Y-%m-%d %I:%M %p")
+        end_dt = start_dt + timedelta(hours=48)
+        return datetime.now() > end_dt
+    except Exception as e:
+        print(f"DEBUG: Error calculating drive expiry: {e}")
+        return False
+
 def verify_email_quality(email):
     """Verify email quality using Abstract API."""
     if not ABSTRACT_API_KEY: return True
@@ -1089,6 +1103,7 @@ def community_drives():
         drive = dict(row)
         p_count = conn.execute('SELECT COUNT(*) FROM participations WHERE drive_id = ?', (drive['id'],)).fetchone()[0]
         drive['participant_count'] = p_count
+        drive['is_ended'] = is_drive_ended(drive['date'], drive['time'], drive['status'])
         drives.append(drive)
     
     conn.close()
@@ -1112,9 +1127,98 @@ def drive_details(drive_id):
     # Fetch participant counts and check if current user joined
     p_rows = conn.execute('SELECT u.username FROM users u JOIN participations p ON u.id = p.user_id WHERE p.drive_id = ?', (drive_id,)).fetchall()
     drive['participants'] = [p['username'] for p in p_rows]
+    drive['is_ended'] = is_drive_ended(drive['date'], drive['time'], drive['status'])
     
+    # Check if current user is the organizing NGO
+    drive['is_organizer'] = False
+    if 'username' in session:
+        user = conn.execute('SELECT name FROM users WHERE username = ?', (session['username'],)).fetchone()
+        if user and user['name'] == drive['ngo_name']:
+            drive['is_organizer'] = True
+            
     conn.close()
     return render_template('drive_details.html', drive=drive, username=session.get('username'))
+
+@app.route('/drives/<drive_id>/report')
+def drive_report_page(drive_id):
+    if 'username' not in session:
+        return redirect(url_for('login'))
+        
+    conn = get_db_connection()
+    row = conn.execute('SELECT * FROM drives WHERE id = ?', (drive_id,)).fetchone()
+    
+    if not row:
+        conn.close()
+        return "Drive not found", 404
+        
+    drive = dict(row)
+    
+    # Security: Only the organizer can report
+    user = conn.execute('SELECT name FROM users WHERE username = ?', (session['username'],)).fetchone()
+    if not user or user['name'] != drive['ngo_name']:
+        conn.close()
+        return "Unauthorized", 403
+        
+    conn.close()
+    return render_template('drive_report.html', drive=drive)
+
+@app.route('/api/drives/end', methods=['POST'])
+def end_drive_manually():
+    if 'username' not in session:
+        return jsonify({"success": False, "message": "Login required"}), 401
+    
+    data = request.json
+    drive_id = data.get('drive_id')
+    status = data.get('status', 'completed') # 'completed' or 'failed'
+    reason = data.get('failure_reason', None)
+    
+    conn = get_db_connection()
+    drive = conn.execute('SELECT ngo_name FROM drives WHERE id = ?', (drive_id,)).fetchone()
+    
+    if not drive:
+        conn.close()
+        return jsonify({"success": False, "message": "Drive not found"}), 404
+        
+    # Only the organizer can end it
+    user = conn.execute('SELECT name FROM users WHERE username = ?', (session['username'],)).fetchone()
+    if not user or user['name'] != drive['ngo_name']:
+        conn.close()
+        return jsonify({"success": False, "message": "Unauthorized"}), 403
+        
+    conn.execute('UPDATE drives SET status = ?, failure_reason = ? WHERE id = ?', (status, reason, drive_id))
+    conn.commit()
+    conn.close()
+    
+    return jsonify({"success": True, "message": f"Drive marked as {status}!"})
+
+@app.route('/api/drives/upload-proof', methods=['POST'])
+def upload_drive_proof():
+    if 'username' not in session:
+        return jsonify({"success": False, "message": "Login required"}), 401
+    
+    data = request.json
+    drive_id = data.get('drive_id')
+    proof_image = data.get('proof_image')
+    
+    conn = get_db_connection()
+    drive = conn.execute('SELECT ngo_name FROM drives WHERE id = ?', (drive_id,)).fetchone()
+    
+    if not drive:
+        conn.close()
+        return jsonify({"success": False, "message": "Drive not found"}), 404
+        
+    # Check authorization
+    user = conn.execute('SELECT name FROM users WHERE username = ?', (session['username'],)).fetchone()
+    if not user or user['name'] != drive['ngo_name']:
+        conn.close()
+        return jsonify({"success": False, "message": "Unauthorized"}), 403
+        
+    conn.execute('UPDATE drives SET proof_image = ?, status = ? WHERE id = ?', 
+                 (proof_image, 'completed', drive_id))
+    conn.commit()
+    conn.close()
+    
+    return jsonify({"success": True, "message": "Proof uploaded!"})
 
 @app.route('/api/drives', methods=['GET'])
 def api_get_drives():

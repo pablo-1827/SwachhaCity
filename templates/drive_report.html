@@ -1,0 +1,230 @@
+{% extends "base.html" %}
+
+{% block title %}Mission Debrief | {{ drive.title }}{% endblock %}
+
+{% block content %}
+<section class="section-container relative min-h-screen pt-40 pb-20">
+    <div class="max-w-4xl mx-auto px-6 w-full">
+        <!-- Header -->
+        <div class="text-center mb-16" data-aos="fade-down">
+            <span class="text-[10px] font-black text-sw-highlight uppercase tracking-[0.3em] mb-4 block">Post-Mission Intel</span>
+            <h2 class="text-5xl font-black mb-4">Mission <span class="text-sw-highlight italic">Debrief</span></h2>
+            <p class="text-sw-mint/60 max-w-2xl mx-auto">Official reporting module for <span class="text-sw-highlight font-bold">{{ drive.title }}</span>. Document the impact of your regional collective.</p>
+        </div>
+
+        <div class="space-y-12">
+            <!-- Outcome Selection -->
+            <div id="outcome-selector" class="grid grid-cols-1 md:grid-cols-2 gap-8" data-aos="fade-up">
+                <!-- Success Card -->
+                <div onclick="selectOutcome('success')" id="card-success" class="glass p-12 rounded-[50px] border-sw-highlight/10 hover:border-sw-highlight/40 cursor-pointer transition-all hover:scale-[1.02] group relative overflow-hidden">
+                    <div class="absolute -top-10 -right-10 w-40 h-40 bg-sw-highlight/5 rounded-full blur-3xl group-hover:bg-sw-highlight/10 transition-all"></div>
+                    <div class="w-16 h-16 bg-sw-highlight/20 rounded-2xl flex items-center justify-center text-3xl mb-8 group-hover:scale-110 transition-transform">✅</div>
+                    <h3 class="text-2xl font-black mb-4">Goal Achieved</h3>
+                    <p class="text-sw-mint/60 leading-relaxed mb-6">Collective mobilization was successful. We have physical proof of Pune's environmental improvement.</p>
+                    <div class="flex items-center gap-2 text-sw-highlight font-black text-[10px] uppercase tracking-widest">
+                        <span>Select Outcome</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    </div>
+                </div>
+
+                <!-- Failure Card -->
+                <div onclick="selectOutcome('failure')" id="card-failure" class="glass p-12 rounded-[50px] border-red-500/10 hover:border-red-500/40 cursor-pointer transition-all hover:scale-[1.02] group relative overflow-hidden">
+                    <div class="absolute -top-10 -right-10 w-40 h-40 bg-red-500/5 rounded-full blur-3xl group-hover:bg-red-500/10 transition-all"></div>
+                    <div class="w-16 h-16 bg-red-500/10 rounded-2xl flex items-center justify-center text-3xl mb-8 group-hover:scale-110 transition-transform">⚠️</div>
+                    <h3 class="text-2xl font-black mb-4">Mission Aborted</h3>
+                    <p class="text-sw-mint/60 leading-relaxed mb-6">The drive could not be implemented as planned due to logistical, environmental, or staffing issues.</p>
+                    <div class="flex items-center gap-2 text-red-400 font-black text-[10px] uppercase tracking-widest">
+                        <span>Select Outcome</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Success Form (Hidden initially) -->
+            <div id="form-success" class="hidden opacity-0 translate-y-10 space-y-8">
+                <div class="glass p-12 md:p-16 rounded-[60px] relative overflow-hidden border-sw-highlight/20">
+                    <div class="max-w-2xl mx-auto">
+                        <div class="flex items-center gap-6 mb-12">
+                            <div class="w-12 h-12 bg-sw-highlight/20 rounded-full flex items-center justify-center text-xl">📸</div>
+                            <div>
+                                <h4 class="text-xl font-bold">Evidence Upload</h4>
+                                <p class="text-sw-mint/40 text-sm">Provide photo or video proof of the impact.</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-6">
+                            <div class="p-12 border-2 border-dashed border-sw-highlight/20 rounded-[40px] flex flex-col items-center justify-center gap-4 hover:border-sw-highlight/40 transition-all cursor-pointer group" onclick="document.getElementById('proof-input').click()">
+                                <div class="w-16 h-16 bg-sw-highlight/10 rounded-full flex items-center justify-center text-sw-highlight group-hover:scale-110 transition-transform">
+                                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                                </div>
+                                <p class="text-sw-mint/60 font-medium">Click to select files or drag evidence here</p>
+                                <p class="text-[10px] uppercase font-black tracking-widest text-sw-mint/30">Supports JPG, PNG, MP4 up to 50MB</p>
+                            </div>
+                            <input type="file" id="proof-input" class="hidden" accept="image/*,video/*" onchange="handleFile(event)">
+                            
+                            <div id="file-preview" class="hidden p-6 bg-sw-highlight/5 rounded-3xl border border-sw-highlight/20 flex items-center justify-between">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 bg-sw-highlight/20 rounded-xl flex items-center justify-center text-xl">🎞️</div>
+                                    <div>
+                                        <p id="file-name" class="font-bold text-sm"></p>
+                                        <p class="text-[10px] text-sw-mint/40 uppercase font-black tracking-widest">Ready for analysis</p>
+                                    </div>
+                                </div>
+                                <button onclick="resetFile()" class="p-3 text-red-400 hover:bg-red-400/10 rounded-xl transition-all">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <button onclick="finalizeSuccess()" id="btn-success" class="w-full py-6 bg-sw-highlight text-sw-background rounded-2xl font-black uppercase tracking-widest hover:scale-[1.02] shadow-xl shadow-sw-highlight/30 transition-all mt-12 disabled:opacity-50 disabled:cursor-not-allowed">
+                            Finalize Victory Status
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Failure Form (Hidden initially) -->
+            <div id="form-failure" class="hidden opacity-0 translate-y-10 space-y-8">
+                <div class="glass p-12 md:p-16 rounded-[60px] relative overflow-hidden border-red-500/20">
+                    <div class="max-w-2xl mx-auto">
+                        <div class="flex items-center gap-6 mb-12">
+                            <div class="w-12 h-12 bg-red-500/10 rounded-full flex items-center justify-center text-xl">🚩</div>
+                            <div>
+                                <h4 class="text-xl font-bold">Failure Documentation</h4>
+                                <p class="text-sw-mint/40 text-sm">Explain the logistical barriers encountered.</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <label class="text-[10px] uppercase font-black tracking-widest text-red-400">Official Incident Reason</label>
+                            <textarea id="failure-reason" rows="6" class="w-full bg-sw-background/50 border border-red-500/20 rounded-3xl px-8 py-6 text-sw-mint focus:border-red-500 outline-none resize-none transition-all" placeholder="e.g., Critical shortage of sanitation tools, severe weather conditions, or unforeseen municipal blockades..."></textarea>
+                        </div>
+
+                        <button onclick="finalizeFailure()" id="btn-failure" class="w-full py-6 bg-red-500 text-white rounded-2xl font-black uppercase tracking-widest hover:scale-[1.02] shadow-xl shadow-red-500/30 transition-all mt-12">
+                            Archive as Aborted Mission
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Back Button -->
+        <div class="mt-12 text-center">
+            <a href="/drives/{{ drive.id }}" class="text-sw-mint/40 hover:text-sw-highlight text-[10px] uppercase font-black tracking-widest transition-all">← Cancel & Return to Mission Command</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    let selectedOutcome = null;
+    let selectedFile = null;
+
+    function selectOutcome(type) {
+        selectedOutcome = type;
+        
+        // UI Updates
+        const successCard = document.getElementById('card-success');
+        const failureCard = document.getElementById('card-failure');
+        const successForm = document.getElementById('form-success');
+        const failureForm = document.getElementById('form-failure');
+
+        // Reset
+        gsap.to([successCard, failureCard], { opacity: 0.3, scale: 0.95, duration: 0.4 });
+        document.getElementById('outcome-selector').classList.add('pointer-events-none');
+
+        if (type === 'success') {
+            gsap.to(successCard, { opacity: 1, scale: 1.05, borderColor: '#8EB69B', duration: 0.5 });
+            successForm.classList.remove('hidden');
+            gsap.to(successForm, { opacity: 1, y: 0, duration: 0.6, delay: 0.3 });
+        } else {
+            gsap.to(failureCard, { opacity: 1, scale: 1.05, borderColor: '#f87171', duration: 0.5 });
+            failureForm.classList.remove('hidden');
+            gsap.to(failureForm, { opacity: 1, y: 0, duration: 0.6, delay: 0.3 });
+        }
+    }
+
+    function handleFile(event) {
+        const file = event.target.files[0];
+        if (file) {
+            selectedFile = file;
+            document.getElementById('file-preview').classList.remove('hidden');
+            document.getElementById('file-name').innerText = file.name;
+        }
+    }
+
+    function resetFile() {
+        selectedFile = null;
+        document.getElementById('proof-input').value = '';
+        document.getElementById('file-preview').classList.add('hidden');
+    }
+
+    async function finalizeSuccess() {
+        const btn = document.getElementById('btn-success');
+        btn.disabled = true;
+        btn.innerText = "Analyzing Evidence...";
+
+        // Simulation for premium feel
+        await new Promise(resolve => setTimeout(resolve, 1500));
+
+        // For demo, we still use the URL prompt for the actual DB value 
+        // because we don't have a real file upload server configured.
+        const proofUrl = prompt("Please provide a URL for the proof image/video (Demo Simulation):", "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=1000");
+
+        if (!proofUrl) {
+            btn.disabled = false;
+            btn.innerText = "Finalize Victory Status";
+            return;
+        }
+
+        const res = await fetch('/api/drives/upload-proof', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                drive_id: '{{ drive.id }}',
+                proof_image: proofUrl
+            })
+        });
+
+        const result = await res.json();
+        if (result.success) {
+            window.location.href = '/drives/{{ drive.id }}';
+        } else {
+            alert(result.message);
+            btn.disabled = false;
+            btn.innerText = "Finalize Victory Status";
+        }
+    }
+
+    async function finalizeFailure() {
+        const reason = document.getElementById('failure-reason').value;
+        if (!reason) {
+            alert("Official incident report requires a reason.");
+            return;
+        }
+
+        const btn = document.getElementById('btn-failure');
+        btn.disabled = true;
+        btn.innerText = "Archiving Mission...";
+
+        const res = await fetch('/api/drives/end', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                drive_id: '{{ drive.id }}',
+                status: 'failed',
+                failure_reason: reason
+            })
+        });
+
+        const result = await res.json();
+        if (result.success) {
+            window.location.href = '/drives/{{ drive.id }}';
+        } else {
+            alert(result.message);
+            btn.disabled = false;
+        }
+    }
+</script>
+{% endblock %}

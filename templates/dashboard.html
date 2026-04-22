@@ -18,7 +18,7 @@
                     Citizen <br><span class="italic drop-shadow-[0_0_20px_rgba(142,182,155,0.3)] text-sw-highlight">Hub</span>
                 </h1>
             </div>
-            <div class="glass backdrop-blur-2xl px-12 py-10 rounded-[2.5rem] border border-sw-highlight/20 shadow-[0_10px_40px_rgba(0,0,0,0.2),inset_0_0_20px_rgba(142,182,155,0.05)] group hover:scale-[1.02] hover:shadow-[0_15px_50px_rgba(142,182,155,0.15),inset_0_0_30px_rgba(142,182,155,0.1)] transition-all duration-700" data-aos="fade-left">
+            <a href="/settings" class="glass backdrop-blur-2xl px-12 py-10 rounded-[2.5rem] border border-sw-highlight/20 shadow-[0_10px_40px_rgba(0,0,0,0.2),inset_0_0_20px_rgba(142,182,155,0.05)] group hover:scale-[1.02] hover:shadow-[0_15px_50px_rgba(142,182,155,0.15),inset_0_0_30px_rgba(142,182,155,0.1)] transition-all duration-700 block" data-aos="fade-left">
                 <p class="text-sw-mint/60 text-[11px] uppercase font-black tracking-[0.25em] mb-5">{{ t('verified_id') }}</p>
                 <div class="flex items-center gap-6">
                     <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-sw-highlight/30 to-sw-teal/10 flex items-center justify-center text-4xl shadow-[0_0_20px_rgba(142,182,155,0.2)] border border-sw-highlight/30 group-hover:shadow-[0_0_30px_rgba(142,182,155,0.4)] transition-all duration-500 group-hover:rotate-6">👤</div>
@@ -27,60 +27,11 @@
                         <p class="text-sw-highlight text-sm font-bold tracking-wide opacity-80 uppercase">{{ t('sustainability_level') }}</p>
                     </div>
                 </div>
-            </div>
-        </div>
-
-        <!-- Impact Grid -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 mb-24">
-            <!-- Impact Score -->
-            <div class="glass backdrop-blur-2xl p-12 rounded-[3rem] relative overflow-hidden group border border-sw-highlight/10 bg-gradient-to-br from-white/5 to-transparent shadow-[inset_0_0_20px_rgba(255,255,255,0.02),0_10px_30px_rgba(0,0,0,0.2)] hover:-translate-y-3 hover:shadow-[inset_0_0_30px_rgba(142,182,155,0.1),0_20px_50px_rgba(142,182,155,0.15)] hover:border-sw-highlight/30 transition-all duration-700" data-aos="fade-up">
-                <div class="absolute -right-12 -top-12 w-56 h-56 bg-sw-highlight/10 rounded-full blur-[60px] group-hover:bg-sw-highlight/20 group-hover:scale-110 transition-all duration-700 pointer-events-none"></div>
-                <h3 class="text-sw-highlight font-black uppercase tracking-[0.25em] text-xs mb-10 drop-shadow-[0_0_8px_rgba(142,182,155,0.3)]">{{ t('impact_score') }}</h3>
-                <div class="text-[5.5rem] leading-none font-black mb-8 counter drop-shadow-[0_0_15px_rgba(255,255,255,0.2)] font-serif" id="dash-points">{{ user_points if user_points else 0 }}</div>
-                <p class="text-sw-mint/70 text-sm leading-relaxed font-medium">{{ t('impact_score_desc') }}</p>
-            </div>
-
-            <!-- Reported Sites -->
-            <div class="glass backdrop-blur-2xl p-12 rounded-[3rem] relative overflow-hidden group border border-sw-highlight/10 bg-gradient-to-br from-white/5 to-transparent shadow-[inset_0_0_20px_rgba(255,255,255,0.02),0_10px_30px_rgba(0,0,0,0.2)] hover:-translate-y-3 hover:shadow-[inset_0_0_30px_rgba(35,83,71,0.15),0_20px_50px_rgba(35,83,71,0.2)] hover:border-sw-teal/40 transition-all duration-700" data-aos="fade-up" data-aos-delay="100">
-                <div class="absolute -left-12 -bottom-12 w-56 h-56 bg-sw-teal/10 rounded-full blur-[60px] group-hover:bg-sw-teal/20 group-hover:scale-110 transition-all duration-700 pointer-events-none"></div>
-                <h3 class="text-sw-mint font-black uppercase tracking-[0.25em] text-xs mb-10 drop-shadow-[0_0_8px_rgba(35,83,71,0.5)]">{{ t('sites_cleansed') }}</h3>
-                <div class="text-[5.5rem] leading-none font-black mb-8 counter drop-shadow-[0_0_15px_rgba(255,255,255,0.2)] font-serif" data-target="12">0</div>
-                <p class="text-sw-mint/70 text-sm leading-relaxed font-medium">{{ t('sites_cleansed_desc') }}</p>
-            </div>
-
-            <!-- Local AQI -->
-            <div class="glass backdrop-blur-2xl p-12 rounded-[3rem] border border-sw-highlight/20 bg-gradient-to-br from-sw-highlight/5 to-transparent relative overflow-hidden group shadow-[inset_0_0_30px_rgba(142,182,155,0.05),0_15px_30px_rgba(0,0,0,0.2)] hover:-translate-y-3 hover:shadow-[inset_0_0_40px_rgba(142,182,155,0.15),0_25px_60px_rgba(142,182,155,0.25)] hover:border-sw-highlight/50 transition-all duration-700" data-aos="fade-up" data-aos-delay="200">
-                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-40 h-40 bg-sw-highlight/20 rounded-full blur-[70px] group-hover:blur-[90px] group-hover:scale-150 transition-all duration-1000 pointer-events-none"></div>
-                <h3 class="text-sw-highlight font-black uppercase tracking-[0.25em] text-xs mb-10 drop-shadow-[0_0_10px_rgba(142,182,155,0.4)]">{{ t('local_aqi_hub') }}</h3>
-                <div class="text-[5.5rem] leading-none font-black mb-8 text-sw-highlight counter drop-shadow-[0_0_25px_rgba(142,182,155,0.6)] font-serif" data-target="42">0</div>
-                <p class="text-sw-mint/80 text-sm leading-relaxed font-medium">{{ t('aqi_desc_prefix') }} <span class="text-sw-highlight font-black drop-shadow-[0_0_5px_rgba(142,182,155,0.5)] border-b-2 border-sw-highlight/30 pb-0.5">{{ t('excellent') }}</span>.</p>
-            </div>
-        </div>
-
-        <!-- Community Pulse (Global Impact) -->
-        <div class="glass backdrop-blur-2xl p-12 rounded-[3.5rem] mb-24 border border-sw-highlight/15 flex flex-col md:flex-row items-center justify-between gap-12 bg-gradient-to-r from-sw-highlight/10 via-transparent to-sw-teal/10 shadow-[0_15px_40px_rgba(0,0,0,0.15)] hover:shadow-[0_20px_50px_rgba(142,182,155,0.15)] hover:border-sw-highlight/30 transition-all duration-700" data-aos="zoom-in">
-            <div class="flex items-center gap-8">
-                <div class="w-24 h-24 rounded-[2rem] bg-gradient-to-br from-sw-highlight/20 to-sw-teal/10 flex items-center justify-center text-4xl shadow-[inset_0_0_20px_rgba(255,255,255,0.05),0_10px_20px_rgba(0,0,0,0.2)] border border-sw-highlight/20 group-hover:rotate-12 transition-transform duration-700">😷</div>
-                <div>
-                    <h4 class="font-black text-4xl text-sw-mint tracking-wide">{{ t('comm_totalizer') }}</h4>
-                    <p class="text-sw-mint/60 text-xs uppercase tracking-[0.3em] font-bold mt-3">{{ t('live_citizen_support') }}</p>
-                </div>
-            </div>
-            <div class="flex gap-16 text-center">
-                <div class="group cursor-default">
-                    <div class="text-5xl lg:text-6xl font-black text-sw-highlight mb-3 font-serif drop-shadow-[0_0_15px_rgba(142,182,155,0.4)] group-hover:scale-110 group-hover:drop-shadow-[0_0_25px_rgba(142,182,155,0.6)] transition-all duration-500" id="global-masks">0</div>
-                    <p class="text-[10px] uppercase font-black tracking-[0.25em] opacity-50 group-hover:opacity-100 group-hover:text-sw-highlight transition-all">{{ t('masks_provided') }}</p>
-                </div>
-                <div class="w-px h-20 bg-gradient-to-b from-transparent via-sw-highlight/20 to-transparent"></div>
-                <div class="group cursor-default">
-                    <div class="text-5xl lg:text-6xl font-black text-sw-mint mb-3 font-serif drop-shadow-[0_0_15px_rgba(218,241,222,0.3)] group-hover:scale-110 group-hover:drop-shadow-[0_0_25px_rgba(218,241,222,0.5)] transition-all duration-500" id="global-funds">₹0</div>
-                    <p class="text-[10px] uppercase font-black tracking-[0.25em] opacity-50 group-hover:opacity-100 group-hover:text-sw-mint transition-all">{{ t('total_raised') }}</p>
-                </div>
-            </div>
+            </a>
         </div>
 
         <!-- Quick Actions & Timeline -->
-        <div class="grid grid-cols-1 xl:grid-cols-2 gap-16">
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-16 mb-24">
             <!-- Quick Actions -->
             <div data-aos="fade-right">
                 <h2 class="text-4xl font-black mb-10 font-serif drop-shadow-md">{{ t('priority_ops') | replace('Operations', '<span class="text-sw-highlight drop-shadow-[0_0_15px_rgba(142,182,155,0.4)]">Operations</span>') | safe }}</h2>
@@ -143,6 +94,55 @@
                     </div>
                 </div>
                 <button class="mt-16 w-full py-6 bg-sw-highlight/5 border border-sw-highlight/20 rounded-2xl text-[11px] uppercase font-black tracking-[0.25em] text-sw-highlight hover:bg-sw-highlight hover:text-sw-background hover:shadow-[0_15px_30px_rgba(142,182,155,0.3)] hover:border-transparent hover:scale-[1.02] transition-all duration-500">{{ t('view_full_archive') }}</button>
+            </div>
+        </div>
+
+        <!-- Impact Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 mb-24">
+            <!-- Impact Score -->
+            <div class="glass backdrop-blur-2xl p-12 rounded-[3rem] relative overflow-hidden group border border-sw-highlight/10 bg-gradient-to-br from-white/5 to-transparent shadow-[inset_0_0_20px_rgba(255,255,255,0.02),0_10px_30px_rgba(0,0,0,0.2)] hover:-translate-y-3 hover:shadow-[inset_0_0_30px_rgba(142,182,155,0.1),0_20px_50px_rgba(142,182,155,0.15)] hover:border-sw-highlight/30 transition-all duration-700" data-aos="fade-up">
+                <div class="absolute -right-12 -top-12 w-56 h-56 bg-sw-highlight/10 rounded-full blur-[60px] group-hover:bg-sw-highlight/20 group-hover:scale-110 transition-all duration-700 pointer-events-none"></div>
+                <h3 class="text-sw-highlight font-black uppercase tracking-[0.25em] text-xs mb-10 drop-shadow-[0_0_8px_rgba(142,182,155,0.3)]">{{ t('impact_score') }}</h3>
+                <div class="text-[5.5rem] leading-none font-black mb-8 counter drop-shadow-[0_0_15px_rgba(255,255,255,0.2)] font-serif" id="dash-points">{{ user_points if user_points else 0 }}</div>
+                <p class="text-sw-mint/70 text-sm leading-relaxed font-medium">{{ t('impact_score_desc') }}</p>
+            </div>
+
+            <!-- Reported Sites -->
+            <div class="glass backdrop-blur-2xl p-12 rounded-[3rem] relative overflow-hidden group border border-sw-highlight/10 bg-gradient-to-br from-white/5 to-transparent shadow-[inset_0_0_20px_rgba(255,255,255,0.02),0_10px_30px_rgba(0,0,0,0.2)] hover:-translate-y-3 hover:shadow-[inset_0_0_30px_rgba(35,83,71,0.15),0_20px_50px_rgba(35,83,71,0.2)] hover:border-sw-teal/40 transition-all duration-700" data-aos="fade-up" data-aos-delay="100">
+                <div class="absolute -left-12 -bottom-12 w-56 h-56 bg-sw-teal/10 rounded-full blur-[60px] group-hover:bg-sw-teal/20 group-hover:scale-110 transition-all duration-700 pointer-events-none"></div>
+                <h3 class="text-sw-mint font-black uppercase tracking-[0.25em] text-xs mb-10 drop-shadow-[0_0_8px_rgba(35,83,71,0.5)]">{{ t('sites_cleansed') }}</h3>
+                <div class="text-[5.5rem] leading-none font-black mb-8 counter drop-shadow-[0_0_15px_rgba(255,255,255,0.2)] font-serif" data-target="12">0</div>
+                <p class="text-sw-mint/70 text-sm leading-relaxed font-medium">{{ t('sites_cleansed_desc') }}</p>
+            </div>
+
+            <!-- Local AQI -->
+            <div class="glass backdrop-blur-2xl p-12 rounded-[3rem] border border-sw-highlight/20 bg-gradient-to-br from-sw-highlight/5 to-transparent relative overflow-hidden group shadow-[inset_0_0_30px_rgba(142,182,155,0.05),0_15px_30px_rgba(0,0,0,0.2)] hover:-translate-y-3 hover:shadow-[inset_0_0_40px_rgba(142,182,155,0.15),0_25px_60px_rgba(142,182,155,0.25)] hover:border-sw-highlight/50 transition-all duration-700" data-aos="fade-up" data-aos-delay="200">
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-40 h-40 bg-sw-highlight/20 rounded-full blur-[70px] group-hover:blur-[90px] group-hover:scale-150 transition-all duration-1000 pointer-events-none"></div>
+                <h3 class="text-sw-highlight font-black uppercase tracking-[0.25em] text-xs mb-10 drop-shadow-[0_0_10px_rgba(142,182,155,0.4)]">{{ t('local_aqi_hub') }}</h3>
+                <div class="text-[5.5rem] leading-none font-black mb-8 text-sw-highlight counter drop-shadow-[0_0_25px_rgba(142,182,155,0.6)] font-serif" data-target="42">0</div>
+                <p class="text-sw-mint/80 text-sm leading-relaxed font-medium">{{ t('aqi_desc_prefix') }} <span class="text-sw-highlight font-black drop-shadow-[0_0_5px_rgba(142,182,155,0.5)] border-b-2 border-sw-highlight/30 pb-0.5">{{ t('excellent') }}</span>.</p>
+            </div>
+        </div>
+
+        <!-- Community Pulse (Global Impact) -->
+        <div class="glass backdrop-blur-2xl p-12 rounded-[3.5rem] mb-24 border border-sw-highlight/15 flex flex-col md:flex-row items-center justify-between gap-12 bg-gradient-to-r from-sw-highlight/10 via-transparent to-sw-teal/10 shadow-[0_15px_40px_rgba(0,0,0,0.15)] hover:shadow-[0_20px_50px_rgba(142,182,155,0.15)] hover:border-sw-highlight/30 transition-all duration-700" data-aos="zoom-in">
+            <div class="flex items-center gap-8">
+                <div class="w-24 h-24 rounded-[2rem] bg-gradient-to-br from-sw-highlight/20 to-sw-teal/10 flex items-center justify-center text-4xl shadow-[inset_0_0_20px_rgba(255,255,255,0.05),0_10px_20px_rgba(0,0,0,0.2)] border border-sw-highlight/20 group-hover:rotate-12 transition-transform duration-700">😷</div>
+                <div>
+                    <h4 class="font-black text-4xl text-sw-mint tracking-wide">{{ t('comm_totalizer') }}</h4>
+                    <p class="text-sw-mint/60 text-xs uppercase tracking-[0.3em] font-bold mt-3">{{ t('live_citizen_support') }}</p>
+                </div>
+            </div>
+            <div class="flex gap-16 text-center">
+                <div class="group cursor-default">
+                    <div class="text-5xl lg:text-6xl font-black text-sw-highlight mb-3 font-serif drop-shadow-[0_0_15px_rgba(142,182,155,0.4)] group-hover:scale-110 group-hover:drop-shadow-[0_0_25px_rgba(142,182,155,0.6)] transition-all duration-500" id="global-masks">0</div>
+                    <p class="text-[10px] uppercase font-black tracking-[0.25em] opacity-50 group-hover:opacity-100 group-hover:text-sw-highlight transition-all">{{ t('masks_provided') }}</p>
+                </div>
+                <div class="w-px h-20 bg-gradient-to-b from-transparent via-sw-highlight/20 to-transparent"></div>
+                <div class="group cursor-default">
+                    <div class="text-5xl lg:text-6xl font-black text-sw-mint mb-3 font-serif drop-shadow-[0_0_15px_rgba(218,241,222,0.3)] group-hover:scale-110 group-hover:drop-shadow-[0_0_25px_rgba(218,241,222,0.5)] transition-all duration-500" id="global-funds">₹0</div>
+                    <p class="text-[10px] uppercase font-black tracking-[0.25em] opacity-50 group-hover:opacity-100 group-hover:text-sw-mint transition-all">{{ t('total_raised') }}</p>
+                </div>
             </div>
         </div>
     </div>

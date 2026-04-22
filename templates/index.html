@@ -44,24 +44,30 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             <!-- Feature 1: Satellite AQI -->
-            <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
-                <div class="p-6 bg-sw-teal/20 rounded-full text-5xl">🛰️</div>
+            <div class="feature-card group" data-aos="fade-up" data-aos-delay="200">
+                <div class="w-28 h-28 p-6 bg-sw-teal/20 rounded-full flex items-center justify-center mb-6 transition-all duration-500 group-hover:scale-110 group-hover:bg-sw-teal/30 group-hover:shadow-[0_0_30px_rgba(142,182,155,0.2)]">
+                    <img src="{{ url_for('static', filename='images/satellite.png') }}" class="w-20 h-20 object-contain transition-transform duration-500 group-hover:rotate-6" alt="Satellite Intel">
+                </div>
                 <h3 class="text-2xl font-bold interactive-headline">{{ t('sat_intel') }}</h3>
                 <p class="text-sw-mint/70 text-sm leading-relaxed interactive-text">
                     {{ t('sat_intel_desc') }}
                 </p>
             </div>
             <!-- Feature 2: Track Complaints -->
-            <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
-                <div class="p-6 bg-sw-teal/20 rounded-full text-5xl">📊</div>
+            <div class="feature-card group" data-aos="fade-up" data-aos-delay="300">
+                <div class="w-28 h-28 p-6 bg-sw-teal/20 rounded-full flex items-center justify-center mb-6 transition-all duration-500 group-hover:scale-110 group-hover:bg-sw-teal/30 group-hover:shadow-[0_0_30px_rgba(35,83,71,0.2)]">
+                    <img src="{{ url_for('static', filename='images/graph.png') }}" class="w-20 h-20 object-contain transition-transform duration-500 group-hover:-rotate-6" alt="Live Tracking">
+                </div>
                 <h3 class="text-2xl font-bold interactive-headline">{{ t('live_tracking') }}</h3>
                 <p class="text-sw-mint/70 text-sm leading-relaxed interactive-text">
                     {{ t('live_tracking_desc') }}
                 </p>
             </div>
             <!-- Feature 3: AQI Monitoring -->
-            <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
-                <div class="p-6 bg-sw-teal/20 rounded-full text-5xl">🍃</div>
+            <div class="feature-card group" data-aos="fade-up" data-aos-delay="400">
+                <div class="w-28 h-28 p-6 bg-sw-teal/20 rounded-full flex items-center justify-center mb-6 transition-all duration-500 group-hover:scale-110 group-hover:bg-sw-teal/30 group-hover:shadow-[0_0_30px_rgba(218,241,222,0.1)]">
+                    <img src="{{ url_for('static', filename='images/leaves.png') }}" class="w-20 h-20 object-contain transition-transform duration-500 group-hover:scale-110" alt="AQI Monitor">
+                </div>
                 <h3 class="text-2xl font-bold interactive-headline">{{ t('aqi_monitor') }}</h3>
                 <p class="text-sw-mint/70 text-sm leading-relaxed interactive-text">
                     {{ t('aqi_monitor_desc') }}
@@ -69,7 +75,9 @@
             </div>
             <!-- Feature 4: Community Impact -->
             <a href="/drives" class="feature-card group hover:bg-sw-highlight hover:text-sw-background transition-all duration-500" data-aos="fade-up" data-aos-delay="500">
-                <div class="p-6 bg-sw-teal/20 rounded-full text-5xl group-hover:bg-sw-background/10 transition-colors">🤝</div>
+                <div class="w-28 h-28 p-6 bg-sw-teal/20 rounded-full flex items-center justify-center group-hover:bg-sw-background/10 transition-all duration-500 mb-6 group-hover:scale-110 group-hover:shadow-[0_0_30px_rgba(0,0,0,0.2)]">
+                    <img src="{{ url_for('static', filename='images/colaborate.png') }}" class="w-20 h-20 object-contain group-hover:invert transition-all duration-500 group-hover:rotate-12" alt="Impact Drive">
+                </div>
                 <h3 class="text-2xl font-bold interactive-headline">{{ t('impact_drive') }}</h3>
                 <p class="text-sw-mint/70 text-sm leading-relaxed interactive-text group-hover:text-sw-background/80">
                     {{ t('impact_drive_desc') }}

@@ -311,6 +311,23 @@
         border: 1px solid rgba(239, 68, 68, 0.4);
         color: #fca5a5;
     }
+    /* View Only Mode */
+    .settings-input.is-view-only {
+        background: transparent;
+        border-color: transparent;
+        box-shadow: none;
+        padding-left: 0;
+        cursor: default;
+        font-weight: 600;
+        color: #DAF1DE;
+    }
+    .settings-input.is-view-only:focus {
+        border-color: transparent;
+        box-shadow: none;
+    }
+    .hidden {
+        display: none !important;
+    }
 </style>
 {% endblock %}
 
@@ -383,8 +400,6 @@
                             </div>
                             <input type="file" id="avatar-input" accept="image/*" class="hidden" onchange="previewAvatar(event)">
                         </div>
-                        <div>
-                            <h4 class="font-bold text-sw-mint text-lg">{{ session.username }}</h4>
                             <p class="text-sw-highlight text-xs uppercase tracking-widest font-bold mb-3">{{ session.get('role', 'citizen') | capitalize }} • Pune Sector</p>
                             <button class="settings-btn-outline" onclick="document.getElementById('avatar-input').click()" style="padding: 0.5rem 1.25rem; font-size: 0.65rem;">Upload Photo</button>
                         </div>
@@ -395,29 +410,38 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div>
                                 <label class="settings-label">Display Name</label>
-                                <input type="text" id="settings-name" class="settings-input" placeholder="{{ session.username }}" value="{{ user_data.name if user_data else session.username }}">
+                                <input type="text" id="settings-name" class="settings-input is-view-only" placeholder="{{ session.username }}" value="{{ user_data.name if user_data else session.username }}" readonly>
                             </div>
                             <div>
                                 <label class="settings-label">Username</label>
-                                <input type="text" class="settings-input" value="{{ session.username }}" disabled style="opacity: 0.5; cursor: not-allowed;">
+                                <input type="text" class="settings-input is-view-only" value="{{ session.username }}" disabled style="opacity: 0.7; cursor: not-allowed;">
                             </div>
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div>
                                 <label class="settings-label">Email Address</label>
-                                <input type="email" id="settings-email" class="settings-input" placeholder="your@email.com" value="{{ user_data.email if user_data and user_data.email else '' }}">
+                                <input type="email" id="settings-email" class="settings-input is-view-only" placeholder="your@email.com" value="{{ user_data.email if user_data and user_data.email else '' }}" readonly>
                             </div>
                             <div>
                                 <label class="settings-label">Phone Number</label>
-                                <input type="tel" id="settings-phone" class="settings-input" placeholder="+91 98765 43210" value="{{ user_data.phone if user_data and user_data.phone else '' }}">
+                                <input type="tel" id="settings-phone" class="settings-input is-view-only" placeholder="+91 98765 43210" value="{{ user_data.phone if user_data and user_data.phone else '' }}" readonly>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="flex gap-4 justify-end">
-                    <button class="settings-btn-outline" onclick="window.location.reload()">Discard Changes</button>
-                    <button class="settings-btn-primary" onclick="saveProfile()">Save Profile</button>
+                    <div id="profile-view-actions" class="flex gap-4">
+                        <a href="/logout" class="settings-btn-outline hover:!bg-red-500/10 hover:!text-red-400 hover:!border-red-500/20" style="padding: 0.75rem 1.5rem; display: flex; align-items: center; gap: 0.75rem;">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+                            {{ t('signout') }}
+                        </a>
+                        <button class="settings-btn-primary" onclick="toggleProfileEdit(true)">Edit Profile</button>
+                    </div>
+                    <div id="profile-edit-actions" class="hidden flex gap-4">
+                        <button class="settings-btn-outline" onclick="toggleProfileEdit(false)">Discard Changes</button>
+                        <button class="settings-btn-primary" onclick="saveProfile()">Save Profile</button>
+                    </div>
                 </div>
             </div>
             {% endif %}
@@ -461,24 +485,6 @@
                     <button class="settings-btn-primary" onclick="changePassword()">Update Password</button>
                 </div>
 
-                <!-- Session Section -->
-                <div class="settings-card">
-                    <h3 class="text-xl font-black mb-1 text-sw-mint">Session Management</h3>
-                    <p class="text-sw-mint/50 text-xs uppercase tracking-widest font-bold mb-6">Manage your login sessions</p>
-
-                    <div class="settings-row">
-                        <div class="flex items-center gap-4">
-                            <div class="w-10 h-10 rounded-xl bg-green-500/10 flex items-center justify-center">
-                                <div class="w-2.5 h-2.5 rounded-full bg-green-400 animate-pulse"></div>
-                            </div>
-                            <div>
-                                <p class="text-sw-mint font-semibold text-sm">Current Session</p>
-                                <p class="text-sw-mint/40 text-[10px] uppercase tracking-widest font-bold">Active Now</p>
-                            </div>
-                        </div>
-                        <a href="/logout" class="settings-btn-danger" style="padding: 0.625rem 1.5rem;">Sign Out</a>
-                    </div>
-                </div>
             </div>
             {% endif %}
 
@@ -751,6 +757,36 @@
         }
     });
 
+    // Profile Edit Toggling
+    function toggleProfileEdit(editable) {
+        const fields = ['settings-name', 'settings-email', 'settings-phone'];
+        const viewActions = document.getElementById('profile-view-actions');
+        const editActions = document.getElementById('profile-edit-actions');
+        
+        fields.forEach(id => {
+            const el = document.getElementById(id);
+            if (editable) {
+                el.removeAttribute('readonly');
+                el.classList.remove('is-view-only');
+            } else {
+                el.setAttribute('readonly', true);
+                el.classList.add('is-view-only');
+            }
+        });
+
+        if (editable) {
+            viewActions.classList.add('hidden');
+            editActions.classList.remove('hidden');
+        } else {
+            viewActions.classList.remove('hidden');
+            editActions.classList.add('hidden');
+            // If canceling, we could reload or just revert local values if we stored them
+            if (!event || event.target.textContent === 'Discard Changes') {
+                window.location.reload();
+            }
+        }
+    }
+
     // Save Profile
     async function saveProfile() {
         const data = {
@@ -768,11 +804,13 @@
             const result = await res.json();
             if (result.success) {
                 showToast('Profile updated successfully', 'success');
+                toggleProfileEdit(false);
             } else {
                 showToast(result.message || 'Failed to update profile', 'error');
             }
         } catch (e) {
             showToast('Connection error. Changes saved locally.', 'success');
+            toggleProfileEdit(false);
         }
     }
 
