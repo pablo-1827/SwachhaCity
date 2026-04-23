@@ -1504,16 +1504,16 @@ def get_aqi():
         # Determine status/color
         if aqi_value <= 50:
             status = "Good"
-            color = "#00e400"
+            color = "#10B981"
         elif aqi_value <= 100:
             status = "Satisfactory"
-            color = "#ffff00"
+            color = "#84CC16"
         elif aqi_value <= 200:
             status = "Moderate"
-            color = "#ff7e00"
+            color = "#F59E0B"
         else:
             status = "Poor"
-            color = "#ff0000"
+            color = "#EF4444"
             
         data.append({
             "name": area["name"],
