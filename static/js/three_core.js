@@ -6,7 +6,7 @@ import * as THREE from 'three';
  */
 
 // Initialize Exported Variables at Global Scope
-let scene, camera, renderer;
+let scene, camera, renderer, fog, pointLight;
 let particles = [];
 let mouse = { x: 0, y: 0 };
 let targetRotation = { x: 0, y: 0 };
@@ -28,7 +28,8 @@ function init3DEngine() {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
     // Fog: Volumetric Ethereal Swirl
-    scene.fog = new THREE.FogExp2(0xA7D7C5, 0.01);
+    fog = new THREE.FogExp2(0xA7D7C5, 0.01);
+    scene.fog = fog;
 
     // Deep Gradient Background Simulation
     scene.background = new THREE.Color(0xF4F8F6);
@@ -37,9 +38,15 @@ function init3DEngine() {
     const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
     scene.add(ambientLight);
     
-    const pointLight = new THREE.PointLight(0x34D399, 1);
+    pointLight = new THREE.PointLight(0x34D399, 1);
     pointLight.position.set(5, 5, 5);
     scene.add(pointLight);
+
+    // Initialize Theme
+    const savedTheme = localStorage.getItem('sw-theme');
+    if (savedTheme === 'dark') {
+        update3DTheme(true);
+    }
 
     // Floating Waste/Eco Elements Engine
     createFloatingElements();
@@ -118,7 +125,36 @@ function animate() {
     renderer.render(scene, camera);
 }
 
+// Dynamic Theme Switching for 3D Engine
+function update3DTheme(isDark) {
+    if (!scene) return;
+    
+    const colors = isDark ? {
+        background: 0x0F172A,
+        fog: 0x020617,
+        light: 0x34D399,
+        particles: 0x34D399
+    } : {
+        background: 0xF4F8F6,
+        fog: 0xA7D7C5,
+        light: 0x34D399,
+        particles: 0x1B7F5E
+    };
+
+    scene.background.setHex(colors.background);
+    if (scene.fog) scene.fog.color.setHex(colors.fog);
+    if (pointLight) pointLight.color.setHex(colors.light);
+    
+    particles.forEach(p => {
+        p.material.color.setHex(colors.particles);
+        p.material.opacity = isDark ? 0.2 : 0.3;
+    });
+}
+
 // Execute Initialization
 init3DEngine();
 
-export { scene, camera };
+// Expose to window for global access from settings
+window.update3DTheme = update3DTheme;
+
+export { scene, camera, update3DTheme };

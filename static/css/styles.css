@@ -19,6 +19,79 @@
     --shadow-elevation: 0 4px 20px -2px rgba(15, 46, 46, 0.05), 0 2px 10px -2px rgba(15, 46, 46, 0.05);
 }
 
+.dark-theme {
+    --sw-background: #0F172A;
+    --sw-surface: #1E293B;
+    --sw-primary: #34D399;
+    --sw-primary-dark: #020617;
+    --sw-accent: #10B981;
+    --sw-light-green: #1E293B;
+    --sw-text-primary: #F8FAFC;
+    --sw-text-secondary: #94A3B8;
+    --sw-border: #334155;
+    --sw-slate: #64748B;
+    --glass-bg: rgba(15, 23, 42, 0.8);
+    --glass-border: rgba(51, 65, 85, 0.5);
+}
+
+/* Apply transition to all themed properties */
+body, nav, div, section, h1, h2, h3, h4, p, a, button, input, select, textarea {
+    transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, backdrop-filter 0.4s ease;
+}
+
+.dark-theme #settings-panel,
+.dark-theme #mobile-menu {
+    background-color: rgba(30, 41, 59, 0.95);
+    border-color: var(--sw-border);
+}
+
+.dark-theme #profile-dropdown {
+    background-color: rgba(30, 41, 59, 0.9);
+    border-color: var(--sw-border);
+}
+
+.dark-theme .nav-link {
+    color: var(--sw-text-secondary);
+}
+
+.dark-theme .bg-white {
+    background-color: var(--sw-surface) !important;
+}
+
+.dark-theme .bg-sw-background\/50 {
+    background-color: rgba(15, 23, 42, 0.5) !important;
+}
+
+.dark-theme .text-sw-mint {
+    color: var(--sw-text-primary) !important;
+}
+
+.dark-theme .theme-text {
+    color: var(--sw-text-primary) !important;
+}
+
+.dark-theme .theme-subtext {
+    color: var(--sw-text-secondary) !important;
+}
+
+.dark-theme select, 
+.dark-theme input {
+    background-color: #1E293B;
+    color: white;
+}
+
+/* Custom Scrollbar for Settings */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: var(--sw-border);
+    border-radius: 10px;
+}
+
 html {
     cursor: default;
 }
