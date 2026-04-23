@@ -4,19 +4,26 @@
 
 {% block content %}
 <section class="section-container relative min-h-screen pt-40 pb-20">
-    <div class="max-w-4xl mx-auto px-6 w-full">
-        <!-- Header -->
-        <div class="text-center mb-16" data-aos="fade-down">
-            <span class="text-[10px] font-black text-sw-highlight uppercase tracking-[0.3em] mb-4 block">Post-Mission Intel</span>
-            <h2 class="text-5xl font-black mb-4">Mission <span class="text-sw-highlight italic">Debrief</span></h2>
-            <p class="text-sw-mint/60 max-w-2xl mx-auto">Official reporting module for <span class="text-sw-highlight font-bold">{{ drive.title }}</span>. Document the impact of your regional collective.</p>
-        </div>
+        <div class="max-w-4xl mx-auto px-6 w-full">
+            <!-- Persistent Workflow Header -->
+            <div class="flex justify-between items-center mb-12 bg-white/50 backdrop-blur-xl p-6 rounded-[32px] border border-sw-highlight/10 shadow-lg shadow-sw-highlight/5" data-aos="fade-down">
+                <button onclick="handleDebriefBack()" class="w-10 h-10 rounded-full bg-white border border-sw-border flex items-center justify-center text-sw-highlight hover:bg-sw-highlight hover:text-sw-background transition-all" title="Back">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                </button>
+                <div class="text-center">
+                    <p class="text-[10px] font-black uppercase tracking-[0.3em] text-sw-highlight opacity-50 mb-1">Mission Debrief</p>
+                    <h3 class="text-lg font-black text-sw-mint">{{ drive.title }}</h3>
+                </div>
+                <button onclick="handleDebriefCancel()" class="text-sw-slate hover:text-red-500 text-[10px] font-black uppercase tracking-widest transition-colors">
+                    Cancel Debrief
+                </button>
+            </div>
 
         <div class="space-y-12">
             <!-- Outcome Selection -->
             <div id="outcome-selector" class="grid grid-cols-1 md:grid-cols-2 gap-8" data-aos="fade-up">
                 <!-- Success Card -->
-                <div onclick="selectOutcome('success')" id="card-success" class="glass p-12 rounded-[50px] border-sw-highlight/10 hover:border-sw-highlight/40 cursor-pointer transition-all hover:scale-[1.02] group relative overflow-hidden">
+                <div onclick="selectOutcome('success')" id="card-success" class="bg-white p-12 rounded-[50px] border-sw-highlight/10 cursor-pointer transition-all group relative overflow-hidden" data-aos="zoom-in">
                     <div class="absolute -top-10 -right-10 w-40 h-40 bg-sw-highlight/5 rounded-full blur-3xl group-hover:bg-sw-highlight/10 transition-all"></div>
                     <div class="w-16 h-16 bg-sw-highlight/20 rounded-2xl flex items-center justify-center text-3xl mb-8 group-hover:scale-110 transition-transform">✅</div>
                     <h3 class="text-2xl font-black mb-4">Goal Achieved</h3>
@@ -28,7 +35,7 @@
                 </div>
 
                 <!-- Failure Card -->
-                <div onclick="selectOutcome('failure')" id="card-failure" class="glass p-12 rounded-[50px] border-red-500/10 hover:border-red-500/40 cursor-pointer transition-all hover:scale-[1.02] group relative overflow-hidden">
+                <div onclick="selectOutcome('failure')" id="card-failure" class="bg-white p-12 rounded-[50px] border-red-500/10 cursor-pointer transition-all group relative overflow-hidden" data-aos="zoom-in" data-aos-delay="100">
                     <div class="absolute -top-10 -right-10 w-40 h-40 bg-red-500/5 rounded-full blur-3xl group-hover:bg-red-500/10 transition-all"></div>
                     <div class="w-16 h-16 bg-red-500/10 rounded-2xl flex items-center justify-center text-3xl mb-8 group-hover:scale-110 transition-transform">⚠️</div>
                     <h3 class="text-2xl font-black mb-4">Mission Aborted</h3>
@@ -76,7 +83,7 @@
                             </div>
                         </div>
 
-                        <button onclick="finalizeSuccess()" id="btn-success" class="w-full py-6 bg-sw-highlight text-sw-background rounded-2xl font-black uppercase tracking-widest hover:scale-[1.02] shadow-xl shadow-sw-highlight/30 transition-all mt-12 disabled:opacity-50 disabled:cursor-not-allowed">
+                        <button onclick="finalizeSuccess()" id="btn-success" class="w-full py-6 bg-sw-highlight text-sw-background rounded-2xl font-black uppercase tracking-widest shadow-xl shadow-sw-highlight/30 transition-all mt-12 disabled:opacity-50 disabled:cursor-not-allowed">
                             Finalize Victory Status
                         </button>
                     </div>
@@ -100,17 +107,12 @@
                             <textarea id="failure-reason" rows="6" class="w-full bg-sw-background/50 border border-red-500/20 rounded-3xl px-8 py-6 text-sw-mint focus:border-red-500 outline-none resize-none transition-all" placeholder="e.g., Critical shortage of sanitation tools, severe weather conditions, or unforeseen municipal blockades..."></textarea>
                         </div>
 
-                        <button onclick="finalizeFailure()" id="btn-failure" class="w-full py-6 bg-red-500 text-white rounded-2xl font-black uppercase tracking-widest hover:scale-[1.02] shadow-xl shadow-red-500/30 transition-all mt-12">
+                        <button onclick="finalizeFailure()" id="btn-failure" class="w-full py-6 bg-red-500 text-white rounded-2xl font-black uppercase tracking-widest shadow-xl shadow-red-500/30 transition-all mt-12">
                             Archive as Aborted Mission
                         </button>
                     </div>
                 </div>
             </div>
-        </div>
-
-        <!-- Back Button -->
-        <div class="mt-12 text-center">
-            <a href="/drives/{{ drive.id }}" class="text-sw-mint/40 hover:text-sw-highlight text-[10px] uppercase font-black tracking-widest transition-all">← Cancel & Return to Mission Command</a>
         </div>
     </div>
 </section>
@@ -131,17 +133,63 @@
         const failureForm = document.getElementById('form-failure');
 
         // Reset
-        gsap.to([successCard, failureCard], { opacity: 0.3, scale: 0.95, duration: 0.4 });
+        successCard.style.opacity = '0.3';
+        failureCard.style.opacity = '0.3';
         document.getElementById('outcome-selector').classList.add('pointer-events-none');
 
         if (type === 'success') {
-            gsap.to(successCard, { opacity: 1, scale: 1.05, borderColor: '#8EB69B', duration: 0.5 });
+            successCard.style.opacity = '1';
+            successCard.style.borderColor = '#8EB69B';
             successForm.classList.remove('hidden');
-            gsap.to(successForm, { opacity: 1, y: 0, duration: 0.6, delay: 0.3 });
+            setTimeout(() => successForm.classList.remove('opacity-0'), 10);
         } else {
-            gsap.to(failureCard, { opacity: 1, scale: 1.05, borderColor: '#f87171', duration: 0.5 });
+            failureCard.style.opacity = '1';
+            failureCard.style.borderColor = '#f87171';
             failureForm.classList.remove('hidden');
-            gsap.to(failureForm, { opacity: 1, y: 0, duration: 0.6, delay: 0.3 });
+            setTimeout(() => failureForm.classList.remove('opacity-0'), 10);
+        }
+    }
+
+    function resetForms() {
+        selectedOutcome = null;
+        selectedFile = null;
+        
+        const successCard = document.getElementById('card-success');
+        const failureCard = document.getElementById('card-failure');
+        const successForm = document.getElementById('form-success');
+        const failureForm = document.getElementById('form-failure');
+        const outcomeSelector = document.getElementById('outcome-selector');
+
+        successCard.style.opacity = '1';
+        failureCard.style.opacity = '1';
+        successCard.style.borderColor = 'rgba(142, 182, 155, 0.1)';
+        failureCard.style.borderColor = 'rgba(248, 113, 113, 0.1)';
+        outcomeSelector.classList.remove('pointer-events-none');
+        
+        successForm.classList.add('opacity-0');
+        failureForm.classList.add('opacity-0');
+        setTimeout(() => {
+            successForm.classList.add('hidden');
+            failureForm.classList.add('hidden');
+        }, 300);
+    }
+
+    function handleDebriefBack() {
+        if (selectedOutcome) {
+            resetForms();
+        } else {
+            window.location.href = '/drives/{{ drive.id }}';
+        }
+    }
+
+    function handleDebriefCancel() {
+        const reason = document.getElementById('failure-reason').value;
+        if (selectedFile || reason.trim().length > 0) {
+            if (confirm("Discard Mission Debrief? All reported impact intelligence will be lost.")) {
+                window.location.href = '/drives/{{ drive.id }}';
+            }
+        } else {
+            window.location.href = '/drives/{{ drive.id }}';
         }
     }
 

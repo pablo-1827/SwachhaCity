@@ -19,9 +19,13 @@
                         'sw-deep': '#0F2E2E',
                         'sw-mid': '#A7D7C5',
                         'sw-teal': '#1B7F5E',
-                        'sw-highlight': '#34D399',
+                        'sw-primary': '#1B7F5E',
+                        'sw-highlight': '#00D084',
                         'sw-mint': '#1A1A1A',
                         'sw-accent': '#34D399',
+                        'sw-border': '#E2E8F0',
+                        'sw-text-primary': '#0F172A',
+                        'sw-text-secondary': '#64748B',
                     },
                     fontFamily: {
                         'sans': ['Poppins', 'sans-serif'],
@@ -32,66 +36,90 @@
     </script>
     
     <!-- Dependency Scripts -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/Draggable.min.js"></script>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     
-    <!-- Three.js Import Map -->
-    <script type="importmap">
-    {
-        "imports": {
-            "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
-        }
-    }
-    </script>
-
     <!-- Custom Elite Styles -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
     
     {% block head %}{% endblock %}
 </head>
 <body class="bg-sw-background text-sw-mint font-sans overflow-x-hidden selection:bg-sw-highlight selection:text-white">
-    <!-- Global Animated Background -->
-    <div id="premium-bg-container" class="fixed inset-0 z-[-1] pointer-events-none">
-        <canvas id="bg-canvas"></canvas>
-        <canvas id="threeViewport" class="fixed inset-0 z-[-1] pointer-events-none opacity-20"></canvas>
-        <div class="noise-overlay"></div>
-        <div class="glow-orb" id="orb-1"></div>
-        <div class="glow-orb" id="orb-2"></div>
-        <div class="glow-orb" id="orb-3"></div>
-        <div class="glow-orb" id="orb-mouse"></div>
-    </div>
+    <!-- Static Background -->
+    <div id="premium-bg-container" class="fixed inset-0 z-[-1] pointer-events-none bg-sw-background"></div>
 
     <!-- Premium Navbar (Glassmorphism & Pill Shape) -->
-    <nav class="fixed top-6 left-1/2 -translate-x-1/2 w-[90%] max-w-6xl z-[1000] backdrop-blur-2xl bg-white/70 border border-sw-mid shadow-[0_10px_30px_rgba(0,0,0,0.05)] rounded-full py-5 px-10 flex justify-between items-center transition-all duration-700 hover:border-sw-highlight/40 hover:bg-white/90 hover:shadow-[0_15px_40px_rgba(0,0,0,0.1)]">
-        <a href="/" class="text-3xl font-serif font-black tracking-tight text-sw-teal hover:text-sw-highlight transition-all duration-500">
-            SwachhaCity
-        </a>
-        <ul class="hidden md:flex gap-12 items-center">
-            <li><a href="/" class="nav-link text-sm font-bold tracking-wide text-sw-mint/80 hover:text-sw-teal transition-all">{{ t('home') }}</a></li>
-            <li><a href="/solutions" class="nav-link text-sm font-bold tracking-wide text-sw-mint/80 hover:text-sw-teal transition-all">{{ t('solutions') }}</a></li>
-            <li><a href="/map" class="nav-link text-sm font-bold tracking-wide text-sw-mint/80 hover:text-sw-teal transition-all">{{ t('map') }}</a></li>
-        </ul>
-        <div class="flex gap-6 items-center">
-            <!-- Navbar Actions -->
-            <a href="/settings" class="w-12 h-12 rounded-full bg-white/50 border border-sw-mid shadow-sm flex items-center justify-center hover:bg-sw-highlight/10 hover:border-sw-highlight/50 hover:rotate-90 hover:scale-110 transition-all duration-500" title="Settings">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+    <nav class="fixed top-4 md:top-6 left-1/2 -translate-x-1/2 w-[95%] md:w-[90%] max-w-6xl z-[1000] backdrop-blur-2xl bg-white/70 border border-sw-mid shadow-[0_10px_30px_rgba(0,0,0,0.05)] rounded-full py-3 px-6 md:py-5 md:px-10 flex justify-between items-center">
+        <div class="flex items-center gap-4">
+            <!-- Mobile Hamburger (Neo-Mint #00D084) - Left Aligned -->
+            <button onclick="toggleMobileMenu(true)" class="md:hidden flex items-center justify-center w-10 h-10 rounded-full bg-white border border-sw-mid shadow-sm z-[2000]">
+                <svg class="w-5 h-5 text-sw-highlight" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"></path>
+                </svg>
+            </button>
+            <a href="/" class="text-xl md:text-3xl font-serif font-black tracking-tight text-sw-teal">
+                SwachhaCity
             </a>
+        </div>
+        
+        <ul class="hidden md:flex gap-12 items-center">
+            <li><a href="/" class="nav-link text-sm font-bold tracking-wide text-sw-mint/80 hover:text-sw-teal">{{ t('home') }}</a></li>
+            <li><a href="/solutions" class="nav-link text-sm font-bold tracking-wide text-sw-mint/80 hover:text-sw-teal">{{ t('solutions') }}</a></li>
+            <li><a href="/map" class="nav-link text-sm font-bold tracking-wide text-sw-mint/80 hover:text-sw-teal">{{ t('map') }}</a></li>
+        </ul>
+        <div class="flex gap-2 md:gap-6 items-center">
+            <!-- Navbar Actions -->
             {% if session.username %}
-                <a href="/dashboard" class="flex items-center gap-3 px-8 py-3.5 bg-sw-teal text-white rounded-full text-xs font-black uppercase tracking-[0.2em] hover:scale-105 hover:shadow-lg transition-all duration-500">
-                    <span class="w-2 h-2 bg-white rounded-full animate-pulse shadow-[0_0_8px_white]"></span>
+                <a href="/dashboard" class="px-4 md:px-10 py-2.5 md:py-3.5 bg-sw-teal rounded-full text-[10px] md:text-xs font-black uppercase tracking-[0.2em] text-white flex items-center gap-2 md:gap-3">
+                    <span class="hidden md:inline-block w-2 h-2 bg-white rounded-full"></span>
                     {{ t('citizen_hub') }}
                 </a>
             {% else %}
-                <a href="/login" class="px-10 py-3.5 bg-white border border-sw-mid rounded-full text-xs font-black uppercase tracking-[0.2em] text-sw-teal shadow-sm hover:bg-sw-teal hover:text-white hover:scale-105 transition-all duration-500">
+                <a href="/login" class="px-6 md:px-10 py-2.5 md:py-3.5 bg-white border border-sw-mid rounded-full text-[10px] md:text-xs font-black uppercase tracking-[0.2em] text-sw-teal shadow-sm">
                     {{ t('login') }}
                 </a>
             {% endif %}
         </div>
     </nav>
+
+    <!-- Left-Slide Mobile Drawer Navigation -->
+    <div id="menu-backdrop" class="fixed inset-0 bg-sw-primary-dark/40 backdrop-blur-md z-[3500] hidden opacity-0 transition-opacity duration-500" onclick="toggleMobileMenu(false)"></div>
+    
+    <div id="mobile-menu" class="fixed top-0 left-0 bottom-0 w-[280px] z-[4000] bg-white shadow-2xl flex flex-col justify-between -translate-x-full transition-transform duration-500 ease-in-out border-r border-sw-border">
+        <div class="p-8">
+            <div class="flex justify-between items-center mb-12">
+                <a href="/" class="text-2xl font-serif font-black tracking-tight text-sw-teal">
+                    SwachhaCity<span class="text-sw-highlight">.</span>
+                </a>
+                <button onclick="toggleMobileMenu(false)" class="text-sw-mint/20 hover:text-sw-mint text-3xl transition-colors">×</button>
+            </div>
+            
+            <ul class="flex flex-col gap-2 w-full">
+                <li>
+                    <a href="/" class="flex items-center px-4 py-3.5 text-lg font-black text-sw-teal hover:bg-sw-background rounded-xl transition-all">{{ t('home') }}</a>
+                </li>
+                <li>
+                    <a href="/map" class="flex items-center px-4 py-3.5 text-lg font-black text-sw-teal hover:bg-sw-background rounded-xl transition-all">{{ t('map') }}</a>
+                </li>
+                <li>
+                    <a href="/solutions" class="flex items-center px-4 py-3.5 text-lg font-black text-sw-teal hover:bg-sw-background rounded-xl transition-all">{{ t('solutions') }}</a>
+                </li>
+                <li>
+                    <a href="/dashboard" class="flex items-center px-4 py-3.5 text-lg font-black text-sw-teal hover:bg-sw-background rounded-xl transition-all">{{ t('citizen_hub') }}</a>
+                </li>
+                <li>
+                    <a href="/drives" class="flex items-center px-4 py-3.5 text-lg font-black text-sw-teal hover:bg-sw-background rounded-xl transition-all">{{ t('drives') }}</a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="p-8 border-t border-sw-border">
+            <a href="/settings" class="flex items-center gap-3 px-4 py-3.5 text-sm font-black uppercase tracking-widest text-sw-mint/60 hover:text-sw-teal hover:bg-sw-background rounded-xl transition-all">
+                <span class="text-xl">⚙️</span> {{ t('settings') }}
+            </a>
+        </div>
+    </div>
 
     <!-- Main Content Area (Floating Layers) -->
     <main class="relative z-10 w-full">
@@ -100,14 +128,11 @@
 
     <!-- Global Footer -->
     <footer class="relative z-10 w-full overflow-hidden mt-12">
-        <!-- Optional Top Highlight/Gradient -->
-        <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-sw-teal/20 to-transparent"></div>
-        
-        <div class="bg-white border-t border-sw-mid rounded-t-[50px] md:rounded-t-[80px] pt-20 pb-12 relative">
+        <div class="bg-white rounded-t-[50px] md:rounded-t-[80px] pt-20 pb-12 relative">
             <div class="max-w-7xl mx-auto px-8 md:px-12 grid grid-cols-1 md:grid-cols-4 gap-16 md:gap-12 mb-16 relative z-10">
                 <!-- Branding & About Col -->
                 <div class="space-y-6 md:col-span-1">
-                    <a href="/" class="block text-3xl font-serif font-black tracking-tight text-sw-teal hover:text-sw-highlight transition-colors duration-300">
+                    <a href="/" class="block text-3xl font-serif font-black tracking-tight text-sw-teal">
                         SwachhaCity<span class="text-sw-highlight text-4xl leading-[0]">.</span>
                     </a>
                     <p class="text-sw-mint/60 text-sm leading-relaxed">
@@ -116,67 +141,74 @@
                 </div>
                 <!-- Goals Col -->
                 <div class="space-y-6 md:col-span-1">
-                    <h4 class="text-xs font-black uppercase tracking-widest text-sw-teal mb-4">{{ t('directives') }}</h4>
-                    <ul class="space-y-4 text-sw-mint/80 text-sm font-medium">
-                        <li><a href="/map" class="hover:text-sw-teal hover:translate-x-1 transition-transform inline-block">AQI Improvement</a></li>
-                        <li><a href="/" class="hover:text-sw-teal hover:translate-x-1 transition-transform inline-block">Zero-Waste Operations</a></li>
-                        <li><a href="/drives" class="hover:text-sw-teal hover:translate-x-1 transition-transform inline-block">Community Action</a></li>
+                    <h4 class="text-sm md:text-xs font-black uppercase tracking-widest text-sw-teal mb-4">{{ t('directives') }}</h4>
+                    <ul class="flex flex-col gap-3 md:gap-4 text-sw-mint/80 text-sm font-medium">
+                        <li><a href="/map" class="hover:text-sw-teal inline-block min-h-[44px] flex items-center">AQI Improvement</a></li>
+                        <li><a href="/" class="hover:text-sw-teal inline-block min-h-[44px] flex items-center">Zero-Waste Operations</a></li>
+                        <li><a href="/drives" class="hover:text-sw-teal inline-block min-h-[44px] flex items-center">Community Action</a></li>
                         {% if not session.username %}
-                        <li><a href="/login" class="text-sw-teal hover:text-sw-highlight hover:translate-x-1 transition-transform inline-block font-bold">Agent Sign In</a></li>
+                        <li><a href="/login" class="text-sw-teal hover:text-sw-highlight inline-block font-bold min-h-[44px] flex items-center">Agent Sign In</a></li>
                         {% endif %}
                     </ul>
                 </div>
                 <!-- Legal Col -->
                 <div class="space-y-6 md:col-span-1">
-                    <h4 class="text-xs font-black uppercase tracking-widest text-sw-teal mb-4">{{ t('integrity') }}</h4>
-                    <ul class="space-y-4 text-sw-mint/80 text-sm font-medium">
-                        <li><a href="/terms" class="hover:text-sw-teal hover:translate-x-1 transition-transform inline-block">Privacy Protocol</a></li>
-                        <li><a href="/terms" class="hover:text-sw-teal hover:translate-x-1 transition-transform inline-block">Terms of Service</a></li>
-                        <li><a href="/terms" class="hover:text-sw-teal hover:translate-x-1 transition-transform inline-block">Data Transparency</a></li>
+                    <h4 class="text-sm md:text-xs font-black uppercase tracking-widest text-sw-teal mb-4">{{ t('integrity') }}</h4>
+                    <ul class="flex flex-col gap-3 md:gap-4 text-sw-mint/80 text-sm font-medium">
+                        <li><a href="/terms" class="hover:text-sw-teal inline-block min-h-[44px] flex items-center">Privacy Protocol</a></li>
+                        <li><a href="/terms" class="hover:text-sw-teal inline-block min-h-[44px] flex items-center">Terms of Service</a></li>
+                        <li><a href="/terms" class="hover:text-sw-teal inline-block min-h-[44px] flex items-center">Data Transparency</a></li>
                     </ul>
                 </div>
                 <!-- Social Col -->
                 <div class="space-y-6 md:col-span-1">
-                    <h4 class="text-xs font-black uppercase tracking-widest text-sw-teal mb-4">{{ t('communications') }}</h4>
-                    <div class="flex gap-4">
-                        <a href="https://www.instagram.com/swachhacity.india?igsh=MWJ1MGNlaTIyc2Q2eg==" target="_blank" class="w-12 h-12 rounded-2xl bg-white border border-sw-mid flex items-center justify-center hover:bg-sw-teal/10 hover:border-sw-teal transition-all duration-300 group hover:-translate-y-1">
-                           <svg class="w-5 h-5 fill-sw-teal group-hover:fill-sw-highlight transition-colors" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.332 3.608 1.308.975.975 1.247 2.242 1.308 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.332 2.633-1.308 3.608-.975.975-2.242 1.247-3.608 1.308-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.332-3.608-1.308-.975-.975-1.247-2.242-1.308-3.608-.058-1.266-.07-1.646-.07-4.85s.012-3.584.07-4.85c.062-1.366.332-2.633 1.308-3.608.975-.975 2.242-1.247 3.608-1.308 1.266-.058 1.646-.07 4.85-.07zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948s.014 3.667.072 4.947c.2 4.337 2.617 6.78 6.979 6.98 1.281.058 1.689.072 4.948.072s3.667-.014 4.947-.072c4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948s-.014-3.667-.072-4.947c-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    <h4 class="text-sm md:text-xs font-black uppercase tracking-widest text-sw-teal mb-4">{{ t('communications') }}</h4>
+                    <div class="flex flex-wrap gap-4 justify-start">
+                        <a href="https://www.instagram.com/swachhacity.india?igsh=MWJ1MGNlaTIyc2Q2eg==" target="_blank" class="w-16 h-16 rounded-[24px] bg-white border border-sw-mid flex items-center justify-center hover:bg-sw-teal/10 hover:border-sw-teal transition-all">
+                           <svg class="w-8 h-8 fill-sw-teal" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.332 3.608 1.308.975.975 1.247 2.242 1.308 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.332 2.633-1.308 3.608-.975.975-2.242 1.247-3.608 1.308-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.332-3.608-1.308-.975-.975-1.247-2.242-1.308-3.608-.058-1.266-.07-1.646-.07-4.85s.012-3.584.07-4.85c.062-1.366.332-2.633 1.308-3.608.975-.975 2.242-1.247 3.608-1.308 1.266-.058 1.646-.07 4.85-.07zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948s.014 3.667.072 4.947c.2 4.337 2.617 6.78 6.979 6.98 1.281.058 1.689.072 4.948.072s3.667-.014 4.947-.072c4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948s-.014-3.667-.072-4.947c-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
                         </a>
-                        <a href="https://x.com" target="_blank" class="w-12 h-12 rounded-2xl bg-white border border-sw-mid flex items-center justify-center hover:bg-sw-teal/10 hover:border-sw-teal transition-all duration-300 group hover:-translate-y-1">
-                           <svg class="w-4 h-4 fill-sw-teal group-hover:fill-sw-highlight transition-colors" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932 6.064-6.932zm-1.292 19.494h2.039L6.486 3.24H4.298l13.311 17.407z"/></svg>
+                        <a href="https://x.com" target="_blank" class="w-16 h-16 rounded-[24px] bg-white border border-sw-mid flex items-center justify-center hover:bg-sw-teal/10 hover:border-sw-teal transition-all">
+                           <svg class="w-7 h-7 fill-sw-teal" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932 6.064-6.932zm-1.292 19.494h2.039L6.486 3.24H4.298l13.311 17.407z"/></svg>
                         </a>
-                        <a href="https://linkedin.com" target="_blank" class="w-12 h-12 rounded-2xl bg-white border border-sw-mid flex items-center justify-center hover:bg-sw-teal/10 hover:border-sw-teal transition-all duration-300 group hover:-translate-y-1">
-                           <svg class="w-5 h-5 fill-sw-teal group-hover:fill-sw-highlight transition-colors" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.761 0 5-2.239 5-5v-14c0-2.761-2.239-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        <a href="https://linkedin.com" target="_blank" class="w-16 h-16 rounded-[24px] bg-white border border-sw-mid flex items-center justify-center hover:bg-sw-teal/10 hover:border-sw-teal transition-all">
+                           <svg class="w-8 h-8 fill-sw-teal" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.761 0 5-2.239 5-5v-14c0-2.761-2.239-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
                         </a>
                     </div>
                 </div>
             </div>
             
             <!-- Bottom Legal Bar -->
-            <div class="relative z-10 max-w-7xl mx-auto px-8 md:px-12 pt-8 border-t border-sw-mid flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="relative z-10 max-w-7xl mx-auto px-8 md:px-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-6">
                 <p class="text-sw-mint/40 text-[10px] font-bold tracking-widest uppercase">
                     &copy; 2026 SWACHHACITY. DRIVING PUNE'S URBAN RENEWAL.
                 </p>
                 <div class="flex items-center gap-2 text-sw-mint/40 text-[10px] font-bold tracking-widest uppercase">
-                    <span class="w-2 h-2 rounded-full bg-sw-teal animate-pulse shadow-[0_0_8px_rgba(5,150,105,0.4)]"></span>
+                    <span class="w-2 h-2 rounded-full bg-sw-teal"></span>
                     {{ t('systems_operational') }}
                 </div>
             </div>
             
-            <!-- Atmospheric background element -->
-            <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[80%] h-32 bg-sw-teal/5 blur-[100px] pointer-events-none"></div>
         </div>
     </footer>
 
     <!-- Global Reporting Modal (5-Field Intelligence Capture) -->
-    <div id="report-modal" class="fixed inset-0 z-[2000] flex items-center justify-center bg-sw-background/90 backdrop-blur-sm hidden opacity-0">
-        <div class="glass p-12 md:p-16 rounded-[60px] w-full max-w-2xl mx-6 relative">
-            <button onclick="toggleReportModal(false)" class="absolute top-8 right-8 text-sw-mint/40 hover:text-sw-mint text-3xl">×</button>
-            
-            <div class="text-center mb-10">
-                <h2 class="text-4xl font-black mb-4 text-sw-highlight">{{ t('civic_intel') | replace('Intel', '<span class="text-sw-mint italic">Intel</span>') | safe }}</h2>
-                <p class="text-sw-mint/60 text-sm">{{ t('intel_desc') }}</p>
+    <div id="report-modal" class="fixed inset-0 z-[2000] flex items-center justify-center bg-sw-background/90 backdrop-blur-md hidden opacity-0 transition-opacity duration-500">
+        <div class="bg-white rounded-[40px] md:rounded-[60px] w-full max-w-2xl mx-6 relative overflow-hidden shadow-2xl border border-sw-border" data-aos="zoom-in">
+            <!-- Modal Header / Universal Navigation -->
+            <div class="flex justify-between items-center px-10 py-8 border-b border-sw-border bg-sw-background/30 backdrop-blur-xl">
+                <button onclick="handleBack()" class="w-10 h-10 rounded-full bg-white border border-sw-border flex items-center justify-center text-sw-mint hover:bg-sw-highlight hover:text-sw-background transition-all" title="Back">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                </button>
+                <div class="text-center">
+                    <p class="text-[10px] font-black uppercase tracking-[0.3em] text-sw-highlight opacity-50 mb-1">{{ t('civic_intel') }}</p>
+                    <h3 class="text-xl font-black text-sw-mint">{{ t('submit_intel') if t('submit_intel') != 'submit_intel' else 'Intelligence Capture' }}</h3>
+                </div>
+                <button onclick="handleCancel()" class="text-sw-slate hover:text-red-500 text-[10px] font-black uppercase tracking-widest transition-colors">
+                    {{ t('cancel') if t('cancel') != 'cancel' else 'Cancel' }}
+                </button>
             </div>
+            
+            <div class="p-10 md:p-14">
 
             <form id="global-report-form" class="space-y-6">
                 <!-- 1. Category & 2. Area -->
@@ -297,29 +329,62 @@
                     <input type="file" id="rep-media" class="w-full text-xs text-sw-mint/50 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-[10px] file:font-black file:uppercase file:bg-sw-highlight/10 file:text-sw-highlight hover:file:bg-sw-highlight hover:file:text-sw-background transition-all">
                 </div>
 
-                <button type="submit" class="w-full py-5 bg-sw-highlight text-sw-background rounded-2xl font-black uppercase tracking-widest hover:scale-[1.02] shadow-xl shadow-sw-highlight/20 transition-all mt-6">
+                <button type="submit" class="w-full py-5 bg-sw-highlight text-sw-background rounded-2xl font-black uppercase tracking-widest hover:scale-[1.02] shadow-xl shadow-sw-highlight/20 transition-all mt-6" id="transmit-btn">
                     {{ t('transmit_intel') }}
                 </button>
             </form>
+            </div>
         </div>
     </div>
 
-    <!-- AOS Library Initialization -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    
-    <!-- 3D Motion JS Implementation -->
-    <script type="module" src="{{ url_for('static', filename='js/three_core.js') }}"></script>
-    <script type="module" src="{{ url_for('static', filename='js/three_journey.js') }}"></script>
     
     <script>
         function toggleReportModal(show) {
             const modal = document.getElementById('report-modal');
             if (show) {
                 modal.classList.remove('hidden');
-                gsap.to(modal, { opacity: 1, duration: 0.4, ease: "power2.out" });
-                gsap.fromTo(modal.querySelector('.glass'), { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.7)" });
+                setTimeout(() => modal.classList.remove('opacity-0'), 10);
             } else {
-                gsap.to(modal, { opacity: 0, duration: 0.3, onComplete: () => modal.classList.add('hidden') });
+                modal.classList.add('opacity-0');
+                setTimeout(() => modal.classList.add('hidden'), 500);
+            }
+        }
+
+        function handleBack() {
+            // Since this is a single-modal capture, Back will act as Cancel with confirmation check
+            handleCancel();
+        }
+
+        function handleCancel() {
+            const desc = document.getElementById('rep-desc').value;
+            if (desc.trim().length > 0) {
+                // Enterprise-grade confirmation modal (using standard confirm for simplicity as per "No structural rework")
+                if (confirm("Discard Intelligence Draft? All unsaved environmental data will be lost.")) {
+                    toggleReportModal(false);
+                    document.getElementById('global-report-form').reset();
+                }
+            } else {
+                toggleReportModal(false);
+            }
+        }
+
+        function toggleMobileMenu(show) {
+            const menu = document.getElementById('mobile-menu');
+            const backdrop = document.getElementById('menu-backdrop');
+            if (show) {
+                backdrop.classList.remove('hidden');
+                setTimeout(() => {
+                    backdrop.classList.remove('opacity-0');
+                    menu.classList.remove('-translate-x-full');
+                }, 10);
+                document.body.style.overflow = 'hidden';
+            } else {
+                menu.classList.add('-translate-x-full');
+                backdrop.classList.add('opacity-0');
+                setTimeout(() => {
+                    backdrop.classList.add('hidden');
+                    document.body.style.overflow = 'auto';
+                }, 500);
             }
         }
 
@@ -364,6 +429,15 @@
         }
     </script>
     
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true,
+            easing: 'ease-out-quad',
+            offset: 100
+        });
+    </script>
     <script src="{{ url_for('static', filename='js/animations.js') }}"></script>
     {% block scripts %}{% endblock %}
 </body>

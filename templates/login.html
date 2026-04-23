@@ -14,11 +14,6 @@
     .login-inner {
         width: 100%;
         max-width: 450px;
-        animation: formAppear 1s ease-out;
-    }
-    @keyframes formAppear {
-        from { opacity: 0; transform: translateY(30px); }
-        to { opacity: 1; transform: translateY(0); }
     }
     .input-group {
         position: relative;
@@ -63,14 +58,9 @@
     }
     .tab-content {
         display: none;
-        animation: fadeSlide 0.4s ease-out forwards;
     }
     .tab-content.active {
         display: block;
-    }
-    @keyframes fadeSlide {
-        from { opacity: 0; transform: translateX(10px); }
-        to { opacity: 1; transform: translateX(0); }
     }
 
     .btn-disabled {
@@ -83,9 +73,9 @@
 
 {% block content %}
 <div class="login-wrapper" id="login-dismiss-overlay">
-    <div class="login-inner bg-white p-10 rounded-[40px] border border-sw-border shadow-2xl">
+    <div class="login-inner bg-white p-10 rounded-[40px] border border-sw-border shadow-2xl" data-aos="zoom-in">
         <div class="text-center mb-8">
-            <h2 class="text-4xl font-black mb-2 text-sw-text-primary">{{ t('welcome_back') }}</h2>
+            <h2 class="text-2xl md:text-4xl font-black mb-2 text-sw-text-primary">{{ t('welcome_back') }}</h2>
             <p class="text-sw-primary font-bold uppercase tracking-widest text-xs">{{ t('eco_desc') }}</p>
         </div>
 

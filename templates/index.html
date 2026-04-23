@@ -6,28 +6,22 @@
 
 <!-- Hero Section -->
 <section id="hero" class="section-container">
-    <div class="relative z-10 text-center max-w-4xl px-6">
-        <h1 class="text-7xl md:text-9xl font-black tracking-tighter leading-none mb-8 reveal-up interactive-headline" id="hero-title">
+    <div class="relative z-10 text-center max-w-4xl px-6" data-aos="fade-up">
+        <h1 class="text-4xl sm:text-7xl md:text-9xl font-black tracking-tighter leading-none mb-8" id="hero-title">
             {{ t('hero_title') }}<br>
             <span class="text-sw-teal italic">{{ t('hero_subtitle') }}</span>
         </h1>
-        <p class="text-xl md:text-2xl text-sw-mint/60 font-medium mb-12 max-w-2xl mx-auto reveal-up interactive-text" id="hero-subtext">
+        <p class="text-xl md:text-2xl text-sw-mint/60 font-medium mb-12 max-w-2xl mx-auto" id="hero-subtext">
             {{ t('hero_subtext') }}
         </p>
-        <div class="flex flex-col md:flex-row gap-6 justify-center items-center reveal-up" id="hero-btns">
+        <div class="flex flex-col md:flex-row gap-6 justify-center items-center" id="hero-btns">
             {% if not session.username %}
             <a href="/signup" class="btn-premium btn-primary">
                 {{ t('get_started') }}
             </a>
-            <a href="/login" class="btn-premium btn-outline">
-                {{ t('login') }}
-            </a>
             {% else %}
             <a href="/map" class="btn-premium btn-primary">
                 {{ t('explore_map') }}
-            </a>
-            <a href="/dashboard" class="btn-premium btn-outline">
-                {{ t('dashboard') }}
             </a>
             {% endif %}
         </div>
@@ -35,18 +29,18 @@
 </section>
 
 <!-- Features Section -->
-<section id="features" class="section-container bg-white/50 border-y border-sw-mid">
+<section id="features" class="section-container">
     <div class="max-w-7xl mx-auto w-full px-6">
-        <div class="text-center mb-24">
-            <h2 class="text-5xl md:text-6xl font-black mb-4 interactive-headline" data-aos="fade-up">{{ t('env_core') }}</h2>
-            <p class="text-sw-teal uppercase tracking-[0.3em] font-bold text-sm interactive-text" data-aos="fade-up" data-aos-delay="100">{{ t('four_pillars') }}</p>
+        <div class="text-center mb-24" data-aos="fade-up">
+            <h2 class="text-3xl sm:text-5xl md:text-6xl font-black mb-4">{{ t('env_core') }}</h2>
+            <p class="text-sw-teal uppercase tracking-[0.3em] font-bold text-sm">{{ t('four_pillars') }}</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             <!-- Feature 1: Satellite AQI -->
-            <div class="feature-card group" data-aos="fade-up" data-aos-delay="200">
+            <div class="feature-card group" data-aos="fade-up">
                 <div class="w-28 h-28 icon-circle mb-6">
-                    <img src="{{ url_for('static', filename='images/satellite.png') }}" class="w-16 h-16 object-contain transition-transform duration-500 group-hover:rotate-6" alt="Satellite Intel">
+                    <img src="{{ url_for('static', filename='images/satellite.png') }}" class="w-16 h-16 object-contain" alt="Satellite Intel">
                 </div>
                 <h3 class="text-2xl font-bold interactive-headline">{{ t('sat_intel') }}</h3>
                 <p class="text-sw-mint/60 text-sm leading-relaxed interactive-text">
@@ -54,9 +48,9 @@
                 </p>
             </div>
             <!-- Feature 2: Track Complaints -->
-            <div class="feature-card group" data-aos="fade-up" data-aos-delay="300">
+            <div class="feature-card group" data-aos="fade-up">
                 <div class="w-28 h-28 icon-circle mb-6">
-                    <img src="{{ url_for('static', filename='images/graph.png') }}" class="w-16 h-16 object-contain transition-transform duration-500 group-hover:-rotate-6" alt="Live Tracking">
+                    <img src="{{ url_for('static', filename='images/graph.png') }}" class="w-16 h-16 object-contain" alt="Live Tracking">
                 </div>
                 <h3 class="text-2xl font-bold interactive-headline">{{ t('live_tracking') }}</h3>
                 <p class="text-sw-mint/60 text-sm leading-relaxed interactive-text">
@@ -64,9 +58,9 @@
                 </p>
             </div>
             <!-- Feature 3: AQI Monitoring -->
-            <div class="feature-card group" data-aos="fade-up" data-aos-delay="400">
+            <div class="feature-card group" data-aos="fade-up">
                 <div class="w-28 h-28 icon-circle mb-6">
-                    <img src="{{ url_for('static', filename='images/leaves.png') }}" class="w-16 h-16 object-contain transition-transform duration-500 group-hover:scale-110" alt="AQI Monitor">
+                    <img src="{{ url_for('static', filename='images/leaves.png') }}" class="w-16 h-16 object-contain" alt="AQI Monitor">
                 </div>
                 <h3 class="text-2xl font-bold interactive-headline">{{ t('aqi_monitor') }}</h3>
                 <p class="text-sw-mint/60 text-sm leading-relaxed interactive-text">
@@ -74,9 +68,9 @@
                 </p>
             </div>
             <!-- Feature 4: Community Impact -->
-            <a href="/drives" class="feature-card group hover:bg-sw-teal hover:text-white transition-all duration-500" data-aos="fade-up" data-aos-delay="500">
-                <div class="w-28 h-28 icon-circle mb-6 group-hover:bg-white/20">
-                    <img src="{{ url_for('static', filename='images/colaborate.png') }}" class="w-16 h-16 object-contain transition-all duration-500 group-hover:rotate-12 group-hover:brightness-0 group-hover:invert" alt="Impact Drive">
+            <a href="/drives" class="feature-card group" data-aos="fade-up">
+                <div class="w-28 h-28 icon-circle mb-6">
+                    <img src="{{ url_for('static', filename='images/colaborate.png') }}" class="w-16 h-16 object-contain" alt="Impact Drive">
                 </div>
                 <h3 class="text-2xl font-bold interactive-headline">{{ t('impact_drive') }}</h3>
                 <p class="text-sw-mint/60 text-sm leading-relaxed interactive-text group-hover:text-white/80">
@@ -90,9 +84,9 @@
 
 <!-- Live Intel Preview Section -->
 <section id="intel-preview" class="section-container">
-    <div class="max-w-7xl mx-auto w-full px-6 flex flex-col md:flex-row items-center gap-16">
-        <div class="w-full md:w-1/2" data-aos="fade-right">
-            <h2 class="text-6xl font-black mb-8 leading-tight">{{ t('env_intel_hub') | replace('Intelligence Hub', '<br><span class="text-sw-teal">Intelligence Hub</span>') | safe }}</h2>
+    <div class="max-w-7xl mx-auto w-full px-6 flex flex-col md:flex-row items-center gap-16" data-aos="fade-right">
+        <div class="w-full md:w-1/2">
+            <h2 class="text-3xl md:text-6xl font-black mb-8 leading-tight">{{ t('env_intel_hub') | replace('Intelligence Hub', '<br><span class="text-sw-teal">Intelligence Hub</span>') | safe }}</h2>
             <p class="text-lg text-sw-mint/60 mb-10 leading-relaxed">
                 {{ t('intel_hub_desc') }}
             </p>
@@ -100,10 +94,10 @@
                 {{ t('launch_map') }}
             </a>
         </div>
-        <div class="w-full md:w-1/2" data-aos="zoom-in">
+        <div class="w-full md:w-1/2">
             <div class="bg-white p-4 rounded-[40px] border border-sw-mid shadow-lg overflow-hidden group cursor-pointer" onclick="window.location.href='/map'">
-                <div class="relative h-[400px] rounded-[30px] overflow-hidden">
-                    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Satellite View">
+                <div class="relative h-64 md:h-[400px] rounded-[30px] overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover" alt="Satellite View">
                     <div class="absolute inset-0 bg-sw-teal/10 flex items-center justify-center">
                         <span class="px-8 py-4 bg-white/90 backdrop-blur-md rounded-full border border-sw-teal/20 text-sw-teal font-black uppercase tracking-widest text-sm shadow-xl">{{ t('preview_data') }}</span>
                     </div>
@@ -114,23 +108,23 @@
 </section>
 
 <!-- Regional Impact Operations -->
-<section id="community-mobilization" class="section-container bg-sw-teal/[0.03] border-y border-sw-mid overflow-hidden">
+<section id="community-mobilization" class="section-container overflow-hidden">
     <div class="max-w-7xl mx-auto w-full px-6">
-        <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
-            <div data-aos="fade-right">
-                <h2 class="text-5xl md:text-6xl font-black mb-4 leading-tight">{{ t('regional_ops') | replace('Impact Operations', '<br><span class="text-sw-teal">Impact Operations</span>') | safe }}</h2>
+        <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8" data-aos="fade-up">
+            <div>
+                <h2 class="text-3xl sm:text-5xl md:text-6xl font-black mb-4 leading-tight">{{ t('regional_ops') | replace('Impact Operations', '<br><span class="text-sw-teal">Impact Operations</span>') | safe }}</h2>
                 <p class="text-sw-mint/40 text-sm uppercase font-black tracking-[0.3em]">{{ t('citizen_intervention') }}</p>
             </div>
-            <a href="/drives" class="btn-premium btn-outline px-8 py-3 text-xs" data-aos="fade-left">
+            <a href="/drives" class="btn-premium btn-outline px-8 py-3 text-xs">
                 {{ t('view_all_ops') }}
             </a>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
             <!-- Mock Drive 1 -->
-            <div class="bg-white group rounded-[40px] border border-sw-mid overflow-hidden hover:translate-y-[-10px] transition-all duration-500 shadow-sm hover:shadow-xl" data-aos="fade-up">
-                <div class="relative h-48 overflow-hidden">
-                    <img src="/static/images/mula_mutha_riverfront.jpg" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <div class="bg-white group rounded-[40px] border border-sw-mid overflow-hidden shadow-sm hover:shadow-xl" data-aos="zoom-in">
+                <div class="relative h-40 md:h-48 overflow-hidden">
+                    <img src="/static/images/mula_mutha_riverfront.jpg" class="w-full h-full object-cover">
                     <div class="absolute inset-0 bg-sw-teal/10"></div>
                 </div>
                 <div class="p-8">
@@ -141,9 +135,9 @@
                 </div>
             </div>
             <!-- Mock Drive 2 -->
-            <div class="bg-white group rounded-[40px] border border-sw-mid overflow-hidden hover:translate-y-[-10px] transition-all duration-500 shadow-sm hover:shadow-xl" data-aos="fade-up" data-aos-delay="100">
-                <div class="relative h-48 overflow-hidden">
-                    <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <div class="bg-white group rounded-[40px] border border-sw-mid overflow-hidden shadow-sm hover:shadow-xl" data-aos="zoom-in">
+                <div class="relative h-40 md:h-48 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover">
                     <div class="absolute inset-0 bg-sw-teal/10"></div>
                 </div>
                 <div class="p-8">
@@ -154,9 +148,9 @@
                 </div>
             </div>
             <!-- Mock Drive 3 -->
-            <div class="bg-white group rounded-[40px] border border-sw-mid overflow-hidden hover:translate-y-[-10px] transition-all duration-500 shadow-sm hover:shadow-xl" data-aos="fade-up" data-aos-delay="200">
-                <div class="relative h-48 overflow-hidden">
-                    <img src="/static/images/zero_waste_awareness.jpg" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <div class="bg-white group rounded-[40px] border border-sw-mid overflow-hidden shadow-sm hover:shadow-xl">
+                <div class="relative h-40 md:h-48 overflow-hidden">
+                    <img src="/static/images/zero_waste_awareness.jpg" class="w-full h-full object-cover">
                     <div class="absolute inset-0 bg-sw-teal/10"></div>
                 </div>
                 <div class="p-8">
@@ -172,9 +166,9 @@
 
 <!-- Contact/CTA Section -->
 <section id="contact" class="section-container">
-    <div class="bg-white border border-sw-mid shadow-2xl max-w-5xl w-full p-20 rounded-[50px] text-center space-y-10" data-aos="flip-up">
-        <h2 class="text-6xl font-black interactive-headline">{{ t('ready_action') }}</h2>
-        <p class="text-2xl text-sw-mint/60 interactive-text">{{ t('submit_report_cta') }}</p>
+    <div class="bg-white border border-sw-mid shadow-2xl max-w-5xl w-full p-20 rounded-[50px] text-center space-y-10">
+        <h2 class="text-3xl md:text-6xl font-black">{{ t('ready_action') }}</h2>
+        <p class="text-2xl text-sw-mint/60">{{ t('submit_report_cta') }}</p>
         <button class="btn-premium btn-primary px-16 py-6 text-base" onclick="openReportModal()">
             {{ t('submit_report_btn') }}
         </button>
@@ -238,7 +232,6 @@
         }
         const modal = document.getElementById('report-modal');
         modal.classList.remove('opacity-0', 'pointer-events-none');
-        gsap.from('#report-modal > div', { scale: 0.8, opacity: 0, duration: 0.6, ease: "power4.out" });
     }
 
     function closeReportModal() {

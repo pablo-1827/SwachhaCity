@@ -6,14 +6,14 @@
 <section class="section-container relative !min-h-screen pt-40 pb-20">
     <div class="max-w-7xl mx-auto px-6 w-full">
         <!-- Header Section -->
-        <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
-            <div data-aos="fade-right">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8" data-aos="fade-down">
+            <div >
                 <p class="text-sw-highlight font-black uppercase tracking-[0.3em] text-xs mb-4">{{ t('civic_mob') }} • Pune</p>
-                <h1 class="text-6xl md:text-7xl font-black leading-tight">Community <br><span class="text-sw-highlight italic">Drives</span></h1>
+                <h1 class="text-4xl md:text-7xl font-black leading-tight">Community <br><span class="text-sw-highlight italic">Drives</span></h1>
             </div>
             <div class="flex gap-4" data-aos="fade-left">
                 {% if session.username %}
-                <a href="/drives/create" class="px-8 py-4 bg-sw-highlight text-sw-background rounded-2xl font-black uppercase tracking-widest hover:scale-105 transition-all shadow-xl shadow-sw-highlight/20">
+                <a href="/drives/create" class="px-8 py-4 bg-sw-highlight text-sw-background rounded-2xl font-black uppercase tracking-widest transition-all shadow-xl shadow-sw-highlight/20">
                     {{ t('org_new_drive') }}
                 </a>
                 {% endif %}
@@ -31,9 +31,9 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="drives-grid">
             <!-- Drives will be injected here via JS or rendered via Jinja -->
             {% for drive in drives %}
-            <div class="glass group rounded-[40px] overflow-hidden hover:translate-y-[-10px] transition-all duration-500" data-aos="fade-up" data-aos-delay="{{ loop.index0 * 100 }}">
+            <div class="glass group rounded-[40px] overflow-hidden transition-all duration-500" data-aos="fade-up">
                 <div class="relative h-64 overflow-hidden">
-                    <img src="{{ drive.image }}" alt="{{ drive.title }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <img src="{{ drive.image }}" alt="{{ drive.title }}" class="w-full h-full object-cover transition-transform duration-700">
                     <div class="absolute inset-0 bg-gradient-to-t from-sw-background to-transparent opacity-60"></div>
                     <div class="absolute top-6 left-6 flex flex-col gap-2">
                         <div class="px-4 py-2 bg-sw-highlight/90 backdrop-blur-md rounded-full text-sw-background text-[10px] font-black uppercase tracking-widest w-fit">
@@ -62,7 +62,7 @@
                     <div class="flex justify-between items-start mb-4">
                         <span class="text-[10px] font-black text-sw-highlight uppercase tracking-widest">{{ drive.ngo_name }}</span>
                         <div class="flex items-center gap-1.5">
-                            <span class="w-2 h-2 {% if drive.status == 'failed' %}bg-red-400{% elif drive.is_ended %}bg-green-400{% else %}bg-sw-highlight{% endif %} rounded-full animate-pulse"></span>
+                            <span class="w-2 h-2 {% if drive.status == 'failed' %}bg-red-400{% elif drive.is_ended %}bg-green-400{% else %}bg-sw-highlight{% endif %} rounded-full"></span>
                             <span class="text-[10px] text-sw-mint/60 font-bold">{{ drive.participant_count }}/{{ drive.max_participants }} {{ t('joined_label') }}</span>
                         </div>
                     </div>
@@ -86,16 +86,4 @@
 {% endblock %}
 
 {% block scripts %}
-<script>
-    // If we want to fetch dynamically, we can use this. For now, Jinja is fine.
-    // But let's add some GSAP hover glow effects
-    document.querySelectorAll('.glass').forEach(card => {
-        card.addEventListener('mouseenter', () => {
-            gsap.to(card, { borderColor: 'rgba(142, 182, 155, 0.5)', boxShadow: '0 0 40px rgba(142, 182, 155, 0.15)', duration: 0.3 });
-        });
-        card.addEventListener('mouseleave', () => {
-            gsap.to(card, { borderColor: 'rgba(142, 182, 155, 0.15)', boxShadow: '0 0 0px rgba(142, 182, 155, 0)', duration: 0.3 });
-        });
-    });
-</script>
 {% endblock %}

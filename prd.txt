@@ -1,48 +1,44 @@
-# PRD: SwachhaCity UI Modernization (Light Theme - "Clean Tech" 2026)
-
-## 1. Objective
-Transform the current dark-heavy interface into a high-clarity, professional **Light Theme** that emphasizes "Cleanliness" and "Transparency." This update focuses on white space and crisp accents to improve readability in outdoor sunlight for Pune citizens.
+This **Integrated Product Requirements Document (PRD)** provides a standardized solution for your mobile layout. [cite_start]It focuses on implementing a **Side-Drawer Navigation** and a **Single-Pane Settings System** to prevent the UI elements from overlapping or "piling up," which leads to the clashing and instability currently observed[cite: 922, 925, 949].
 
 ---
 
-## 2. Visual Specification (Crystal Vitality Palette)
-All current UI elements must be remapped to the following hex codes. This palette ensures a modern, airy feel while maintaining the environmental identity.
+## PRD: SwachhaCity UI Layout & Navigation Repair
 
-| Element | Current Style | New Light Theme Style |
+### 1. Objective
+[cite_start]To stabilize the mobile interface by transitioning from layered UI panels to a clean **Single-Pane Navigation Stack**[cite: 924, 950]. [cite_start]This ensures that when a sub-menu (like Profile) is selected, it fully replaces the main view rather than rendering on top of it, eliminating the visual clashing and "crashes"[cite: 925, 951].
+
+---
+
+### 2. Visual & Structural Specifications
+[cite_start]These requirements must be implemented by **Member 2 (Frontend/UX)** to resolve the layout instability[cite: 927, 952].
+
+| Element | Requirement | Technical Specification |
 | :--- | :--- | :--- |
-| **Primary Background** | Monochromatic Dark Green | **#F8FAFC** (Clean Slate/Off-White) |
-| **Surface/Card Color** | Dark Green Blocks | **#FFFFFF** (Pure White) |
-| **Primary Action Green** | Light Green Text | **#059669** (Emerald Green - High Contrast) |
-| **Accent (Rewards)** | Standard UI Green | **#D97706** (Amber/Gold - For visibility) |
-| **Primary Text** | Off-White | **#0F172A** (Midnight Navy - for readability) |
-| **Secondary Text** | Faded Green | **#475569** (Slate Gray) |
+| **Side-Drawer Navigation** | Left-Edge Slide-In | [cite_start]Must use a **"Slide-in"** transition from the left with a backdrop blur overlay on main content[cite: 937, 955]. |
+| **Menu Alignment** | Global Left-Align | [cite_start]All links (**Home, Live Map, Citizen Hub**) must be strictly **left-aligned** for mobile readability[cite: 938, 956]. |
+| **Settings Workflow** | Single-Pane View | [cite_start]Implement **Conditional Rendering**: hide the main list entirely when a sub-menu is active (`display: none`)[cite: 930, 961]. |
+| **Back Path** | Header Navigation | [cite_start]Add a **Back Arrow (←)** in the header of all sub-pages to allow a clear return path without getting "trapped"[cite: 934, 964]. |
 
 ---
 
-## 3. UI Implementation Strategy
+### 3. UI Implementation Strategy
 
-### A. Surface & Border Logic
-* **Shadows over Gradients:** Instead of dark gradients, use soft **"Elevation Shadows"** to create depth. Use a `box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1)`.
-* **Card Definition:** Information blocks (Satellite Intel, Live Trucking) should sit on pure white cards (`#FFFFFF`) with a subtle 1px border of `#E2E8F0` to distinguish them from the off-white background.
-
-### B. Navigation & Contrast
-* **Top Nav:** Transition the navigation bar to a semi-transparent white backdrop with a `backdrop-filter: blur(10px)`.
-* **Action Buttons:** The "Submit Waste Report" button should use a solid Emerald Green (`#059669`) with white text to ensure it is the most visible element on the page.
-* **Iconography:** Icons should be updated to use the Emerald Green palette with a 10% opacity circular background (e.g., a light green circle behind a dark green icon).
+* [cite_start]**View Swapping**: Clicking a menu item must trigger a state change that replaces the current content with the new page rather than piling it on top[cite: 939, 965].
+* [cite_start]**Vertical Stacking**: Ensure all data fields and cards use `flex-direction: column` to prevent text from extending beyond the mobile screen edges[cite: 858, 859].
+* [cite_start]**Z-Index Priority**: The side-drawer and the new "Back Arrow" navigation must have the highest `z-index` to ensure they remain accessible over all other layers[cite: 940, 966].
+* [cite_start]**Touch Targets**: Every navigation link and back button must maintain a minimum area of **44x44px** for mobile accessibility[cite: 941, 967].
 
 ---
 
-## 4. Constraint Checklist (Strictly Maintained)
-To ensure the **main logic and content** are not disturbed:
-
-1.  **Text Integrity:** Absolutely no changes to the wording of "Clean City. Better Future." or "Regional Impact Operations."
-2.  **Functionality:** All "Join Action" and "Launch Live Map" buttons must retain their current redirection and API trigger logic.
-3.  **Data Visuals:** The content within the "Environmental Intelligence Hub" (satellite imagery and live data feeds) must remain as-is, only updating the container's border and labeling styles.
-4.  **Backend Integrity:** No changes to the authentication, report submission, or coin calculation scripts.
+### 4. Constraint Checklist (Strictly Maintained)
+[cite_start]To ensure the main logic and content remain undisturbed[cite: 942, 968]:
+1.  [cite_start]**Logic Preservation**: Backend triggers for "Live Map" feeds and "Sign Out" authentication remain active and unchanged[cite: 942, 969].
+2.  [cite_start]**Content Integrity**: No changes to existing labels like **"Citizen Hub"** or user-specific profile data[cite: 943].
+3.  [cite_start]**Visual Identity**: Continue using the **"Crystal Vitality"** light theme (white background, navy text, emerald accents)[cite: 944, 970].
 
 ---
 
-## 5. Expected Outcomes
-* **Daylight Readability:** Significant improvement for users accessing the platform on mobile devices while outdoors in Pune.
-* **Aesthetic Shift:** Moves from a "Science Fiction" feel to a "Civic Utility" feel, which builds higher trust with local municipal bodies.
-* **Performance:** Light themes often perceive as "faster" and "cleaner" to the end-user.
+### 5. Expected Outcomes
+* [cite_start]**Zero Overflow**: All text and menus stay within the visible screen area without horizontal scrolling[cite: 945, 971].
+* [cite_start]**Stable Transitions**: A professional navigation flow where panels replace each other cleanly without "piling up"[cite: 946, 972].
+* [cite_start]**Enterprise-Grade Feel**: The app will function as a stable, high-quality mobile application rather than a broken web-view[cite: 947, 973].

@@ -11,11 +11,20 @@
 
 {% block content %}
 <section class="section-container relative !min-h-screen pt-40 pb-20">
-    <div class="max-w-4xl mx-auto px-6 w-full">
-        <div class="text-center mb-16" data-aos="fade-down">
-            <h2 class="text-5xl font-black mb-4">{{ t('organize_action') | replace('Action', '<span class="text-sw-highlight italic">Action</span>') | safe }}</h2>
-            <p class="text-sw-mint/60">{{ t('drive_params_desc') }}</p>
-        </div>
+        <div class="max-w-4xl mx-auto px-6 w-full">
+            <!-- Persistent Workflow Header -->
+            <div class="flex justify-between items-center mb-12 bg-white/50 backdrop-blur-xl p-6 rounded-[32px] border border-sw-highlight/10 shadow-lg shadow-sw-highlight/5" data-aos="fade-down">
+                <a href="/drives" class="w-10 h-10 rounded-full bg-white border border-sw-border flex items-center justify-center text-sw-mint hover:bg-sw-highlight hover:text-sw-background transition-all" title="Return to Hub">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                </a>
+                <div class="text-center">
+                    <p class="text-[10px] font-black uppercase tracking-[0.3em] text-sw-highlight opacity-50 mb-1">Mission Control</p>
+                    <h3 class="text-lg font-black text-sw-mint">{{ t('organize_action') | replace('Action', '<span class="text-sw-highlight italic">Action</span>') | safe }}</h3>
+                </div>
+                <button onclick="handleCreateCancel()" class="text-sw-slate hover:text-red-500 text-[10px] font-black uppercase tracking-widest transition-colors">
+                    Cancel Mission
+                </button>
+            </div>
 
         <div class="glass p-12 md:p-16 rounded-[60px] relative overflow-hidden" data-aos="fade-up">
             <form id="create-drive-form" class="space-y-8">
@@ -65,7 +74,7 @@
                     <input type="text" id="drive-loc-name" required placeholder="{{ t('manual_loc') }}" class="w-full bg-sw-background/50 border border-sw-highlight/20 rounded-2xl px-6 py-4 text-sw-mint focus:border-sw-highlight outline-none transition-all">
                 </div>
 
-                <button type="submit" class="w-full py-6 bg-sw-highlight text-sw-background rounded-2xl font-black uppercase tracking-widest hover:scale-[1.02] active:scale-[0.98] shadow-xl shadow-sw-highlight/20 transition-all mt-6">
+                <button type="submit" class="w-full py-6 bg-sw-highlight text-sw-background rounded-2xl font-black uppercase tracking-widest shadow-xl shadow-sw-highlight/20 transition-all mt-6">
                     {{ t('launch_mob') }}
                 </button>
             </form>
@@ -80,7 +89,7 @@
     // Initialize Map Picker
     const map = L.map('map-picker').setView([18.5204, 73.8567], 12); // Default to Pune
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        className: 'map-tiles' // We can style tiles with CSS filters if needed
+        className: 'map-tiles'
     }).addTo(map);
 
     let marker = L.marker([18.5204, 73.8567], {draggable: true}).addTo(map);
@@ -117,23 +126,32 @@
         
         const result = await res.json();
         if (result.success) {
-            gsap.to('#create-drive-form', { opacity: 0, y: -20, duration: 0.5, onComplete: () => {
-                alert("{{ t('op_launched_success') }}");
-                window.location.href = '/drives';
-            }});
+            alert("{{ t('op_launched_success') }}");
+            window.location.href = '/drives';
         } else {
             alert(result.message);
         }
     });
 
-    // Input focus animations
+    // Input focus actions (removed GSAP)
     document.querySelectorAll('input, textarea').forEach(input => {
         input.addEventListener('focus', () => {
-            gsap.to(input, { borderColor: '#8EB69B', backgroundColor: 'rgba(22, 56, 50, 0.4)', duration: 0.3 });
+            input.style.borderColor = '#8EB69B';
         });
         input.addEventListener('blur', () => {
-            gsap.to(input, { borderColor: 'rgba(142, 182, 155, 0.2)', backgroundColor: 'rgba(5, 31, 32, 0.5)', duration: 0.3 });
+            input.style.borderColor = 'rgba(142, 182, 155, 0.2)';
         });
     });
+
+    function handleCreateCancel() {
+        const desc = document.getElementById('drive-desc').value;
+        if (desc.trim().length > 0) {
+            if (confirm("Discard Mission Plan? All draft parameters will be lost.")) {
+                window.location.href = '/drives';
+            }
+        } else {
+            window.location.href = '/drives';
+        }
+    }
 </script>
 {% endblock %}

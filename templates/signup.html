@@ -61,14 +61,6 @@
     }
     .tc-validation-msg.show {
         display: block;
-        animation: tcShake 0.5s ease;
-    }
-    @keyframes tcShake {
-        0%, 100% { transform: translateX(0); }
-        20% { transform: translateX(-6px); }
-        40% { transform: translateX(6px); }
-        60% { transform: translateX(-4px); }
-        80% { transform: translateX(4px); }
     }
 </style>
 {% endblock %}
@@ -85,12 +77,12 @@
     </div>
 
     <div class="w-full max-w-xl mx-auto px-6 z-10">
-        <div class="bg-white p-12 md:p-16 rounded-[60px] relative overflow-hidden border border-sw-border shadow-2xl" id="signup-card">
+        <div class="bg-white p-12 md:p-16 rounded-[60px] relative overflow-hidden border border-sw-border shadow-2xl" id="signup-card" data-aos="zoom-in">
             
             <!-- Step 1: Identification -->
             <div id="step-1" class="signup-step space-y-8">
                 <div class="text-center">
-                    <h2 class="text-4xl font-black mb-4 text-sw-text-primary">{{ t('elite_id') | replace('Identification', '<span class="text-sw-primary">Identification</span>') | safe }}</h2>
+                    <h2 class="text-2xl md:text-4xl font-black mb-4 text-sw-text-primary">{{ t('elite_id') | replace('Identification', '<span class="text-sw-primary">Identification</span>') | safe }}</h2>
                     <p class="text-sw-text-secondary text-sm">{{ t('sync_grid_desc') }}</p>
                 </div>
                 
@@ -286,14 +278,9 @@
     function transitionStep(from, to) {
         const fromEl = document.getElementById(`step-${from}`);
         const toEl = document.getElementById(`step-${to}`);
-        
-        gsap.to(fromEl, {
-            opacity: 0, x: -50, duration: 0.5, onComplete: () => {
-                fromEl.classList.add('hidden');
-                toEl.classList.remove('hidden');
-                gsap.fromTo(toEl, {opacity: 0, x: 50}, {opacity: 1, x: 0, duration: 0.5});
-            }
-        });
+        fromEl.classList.add('hidden');
+        toEl.classList.remove('hidden');
+    }
 
         // Update dots
         document.getElementById(`step-dot-${to}`).classList.remove('bg-sw-border');

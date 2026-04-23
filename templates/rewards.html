@@ -6,12 +6,12 @@
 <section class="section-container relative !min-h-screen pt-40 pb-20">
     <div class="max-w-7xl mx-auto px-6">
         <!-- Rewards Header -->
-        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-8">
-            <div data-aos="fade-right">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-8" data-aos="fade-down">
+            <div >
                 <p class="text-sw-highlight font-black uppercase tracking-[0.3em] text-xs mb-4">{{ t('redemption_portal') }}</p>
-                <h1 class="text-6xl md:text-7xl font-black leading-tight">Swachh <br><span class="text-sw-highlight italic">-Coins</span></h1>
+                <h1 class="text-4xl md:text-7xl font-black leading-tight">Swachh <br><span class="text-sw-highlight italic">-Coins</span></h1>
             </div>
-            <div class="glass px-10 py-8 rounded-[40px] border-l-4 border-sw-highlight flex flex-col items-center" data-aos="fade-left">
+            <div class="glass px-10 py-8 rounded-[40px] border-l-4 border-sw-highlight flex flex-col items-center" >
                 <p class="text-sw-mint/50 text-[10px] uppercase font-black tracking-widest mb-2">{{ t('available_balance') }}</p>
                 <div class="flex items-baseline gap-2">
                     <span class="text-6xl font-black text-sw-mint" id="coin-balance">0</span>
@@ -21,14 +21,14 @@
         </div>
 
         <!-- Main Rewards Grid -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12" data-aos="fade-up">
             <!-- Market Column -->
             <div class="lg:col-span-2 space-y-12">
-                <h2 class="text-3xl font-black mb-8" data-aos="fade-up">Eco <span class="text-sw-highlight">{{ t('eco_market') | replace('Eco Market', 'Market') }}</span></h2>
+                <h2 class="text-3xl font-black mb-8" >Eco <span class="text-sw-highlight">{{ t('eco_market') | replace('Eco Market', 'Market') }}</span></h2>
                 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <!-- Reward Item 1 -->
-                    <div class="glass p-8 rounded-[40px] group hover:scale-[1.02] transition-all" data-aos="fade-up">
+                    <div class="glass p-8 rounded-[40px] group" data-aos="zoom-in">
                         <div class="h-48 rounded-3xl bg-sw-highlight/10 mb-6 overflow-hidden relative">
                             <div class="absolute inset-0 bg-gradient-to-t from-sw-deep to-transparent opacity-60"></div>
                             <span class="absolute top-4 right-4 bg-sw-highlight text-sw-background px-4 py-1 rounded-full text-[10px] font-black uppercase">{{ t('popular') }}</span>
@@ -46,7 +46,7 @@
                     </div>
 
                     <!-- Reward Item 2 -->
-                    <div class="glass p-8 rounded-[40px] group hover:scale-[1.02] transition-all" data-aos="fade-up" data-aos-delay="100">
+                    <div class="glass p-8 rounded-[40px] group" data-aos="zoom-in">
                         <div class="h-48 rounded-3xl bg-sw-teal/20 mb-6 overflow-hidden relative">
                             <div class="absolute inset-0 bg-gradient-to-t from-sw-deep to-transparent opacity-60"></div>
                             <div class="w-full h-full flex items-center justify-center text-6xl">🎫</div>
@@ -63,7 +63,7 @@
                     </div>
 
                     <!-- Reward Item 3 -->
-                    <div class="glass p-8 rounded-[40px] group hover:scale-[1.02] transition-all" data-aos="fade-up" data-aos-delay="200">
+                    <div class="glass p-8 rounded-[40px] group" data-aos="zoom-in">
                         <div class="h-48 rounded-3xl bg-sw-mid/30 mb-6 overflow-hidden relative">
                             <div class="absolute inset-0 bg-gradient-to-t from-sw-deep to-transparent opacity-60"></div>
                             <div class="w-full h-full flex items-center justify-center text-6xl">🌲</div>
@@ -87,8 +87,8 @@
                 <div class="glass p-10 rounded-[50px] min-h-[600px] flex flex-col">
                     <div id="transaction-list" class="space-y-8 flex-1">
                         <!-- Loading State -->
-                        <div class="flex flex-col items-center justify-center h-full opacity-40 py-20 translate-y-10">
-                            <div class="w-8 h-8 border-2 border-sw-highlight border-t-transparent rounded-full animate-spin mb-4"></div>
+                        <div class="flex flex-col items-center justify-center h-full opacity-40 py-20">
+                            <div class="w-8 h-8 border-2 border-sw-highlight border-t-transparent rounded-full mb-4"></div>
                             <p class="text-xs uppercase font-black tracking-widest">{{ t('syncing_ledger') }}</p>
                         </div>
                     </div>
