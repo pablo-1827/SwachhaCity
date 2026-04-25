@@ -1,0 +1,244 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Control | SwachhaCity Network{% endblock %}
+
+{% block content %}
+<section class="section-container relative !min-h-screen pt-40 pb-20 overflow-hidden">
+    <!-- Background Decor -->
+    <div class="absolute top-0 right-0 w-[800px] h-[800px] bg-sw-highlight/5 rounded-full blur-[150px] pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-sw-teal/5 rounded-full blur-[120px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <!-- Admin Header -->
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-8" data-aos="fade-down">
+            <div>
+                <p class="text-sw-highlight font-black uppercase tracking-[0.4em] text-xs mb-4">Command Center</p>
+                <h1 class="text-4xl md:text-7xl font-black leading-tight text-sw-teal">Admin <br><span class="italic text-sw-highlight">Control</span></h1>
+            </div>
+            <div class="flex gap-4">
+                <div class="glass px-8 py-6 rounded-[30px] border-l-4 border-sw-highlight">
+                    <p class="text-[10px] font-black uppercase tracking-widest opacity-40 mb-1">Grid Status</p>
+                    <p class="text-xl font-black text-sw-teal">Operational</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Tabs -->
+        <div class="flex gap-4 mb-12 bg-white/50 backdrop-blur-md p-3 rounded-[35px] border border-sw-border max-w-2xl" data-aos="fade-up">
+            <button onclick="switchAdminTab('under_review')" id="tab-under_review" class="flex-1 py-4 bg-sw-highlight text-sw-background rounded-[25px] text-xs font-black uppercase tracking-widest transition-all">Under Review</button>
+            <button onclick="switchAdminTab('accepted')" id="tab-accepted" class="flex-1 py-4 text-sw-teal hover:bg-sw-highlight/10 rounded-[25px] text-xs font-black uppercase tracking-widest transition-all">Active Ops</button>
+            <button onclick="switchAdminTab('solved')" id="tab-solved" class="flex-1 py-4 text-sw-teal hover:bg-sw-highlight/10 rounded-[25px] text-xs font-black uppercase tracking-widest transition-all">Resolved</button>
+        </div>
+
+        <!-- Reports Grid -->
+        <div id="reports-container" class="grid grid-cols-1 lg:grid-cols-2 gap-8" data-aos="fade-up">
+            <!-- Loading State -->
+            <div class="col-span-full py-40 flex flex-col items-center justify-center opacity-40">
+                <div class="w-12 h-12 border-4 border-sw-highlight border-t-transparent rounded-full animate-spin mb-6"></div>
+                <p class="text-sm font-black uppercase tracking-[0.3em]">Synchronizing Intelligence...</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Detailed View Modal (Internal) -->
+<div id="report-detail-modal" class="fixed inset-0 z-[7000] bg-sw-background/90 backdrop-blur-xl hidden flex items-center justify-center p-6 transition-all duration-500 opacity-0">
+    <div class="bg-white rounded-[50px] w-full max-w-4xl max-h-[90vh] overflow-hidden border border-sw-border shadow-2xl flex flex-col">
+        <div class="p-10 border-b border-sw-border flex justify-between items-start">
+            <div>
+                <span id="detail-tag" class="px-4 py-1 bg-sw-highlight/10 text-sw-highlight rounded-full text-[10px] font-black uppercase tracking-widest mb-4 inline-block">Waste Intelligence</span>
+                <h3 id="detail-id" class="text-3xl font-black text-sw-teal">#SW-0000</h3>
+            </div>
+            <button onclick="closeDetailModal()" class="w-12 h-12 rounded-full bg-sw-background border border-sw-border flex items-center justify-center text-sw-teal hover:bg-red-50 hover:text-red-500 transition-all">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+        <div class="flex-1 overflow-y-auto p-10 custom-scrollbar space-y-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div class="space-y-6">
+                    <div>
+                        <p class="text-[10px] font-black uppercase tracking-widest opacity-40 mb-2">Reporter Identity</p>
+                        <p id="detail-reporter" class="text-xl font-bold text-sw-teal">Citizen Alpha</p>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-black uppercase tracking-widest opacity-40 mb-2">Location Coordinates</p>
+                        <p id="detail-location" class="text-xl font-bold text-sw-teal">Kothrud, Pune</p>
+                        <p id="detail-address" class="text-sm text-sw-mint/60 mt-1">Sector 4, Near Gandhi Putla</p>
+                    </div>
+                </div>
+                <div>
+                    <p class="text-[10px] font-black uppercase tracking-widest opacity-40 mb-2">Intelligence Briefing</p>
+                    <p id="detail-desc" class="text-lg leading-relaxed text-sw-teal font-medium">Large waste accumulation near the public park entrance...</p>
+                </div>
+            </div>
+            <div id="detail-media" class="h-64 rounded-[30px] bg-sw-background border border-sw-border flex items-center justify-center overflow-hidden">
+                <p class="text-sw-mint/30 font-black uppercase tracking-widest text-xs">No Visual Intelligence Provided</p>
+            </div>
+        </div>
+        <div class="p-10 border-t border-sw-border bg-sw-background/30 flex gap-4" id="detail-actions">
+            <!-- Dynamic Actions -->
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    let allReports = [];
+    let currentTab = 'under_review';
+
+    document.addEventListener('DOMContentLoaded', () => {
+        fetchAdminReports();
+    });
+
+    async function fetchAdminReports() {
+        try {
+            const response = await fetch('/api/admin/reports');
+            const data = await response.json();
+            if (response.ok) {
+                allReports = data;
+                renderReports();
+            } else {
+                console.error("Failed to fetch reports:", data.message);
+            }
+        } catch (error) {
+            console.error("Admin sync failed:", error);
+        }
+    }
+
+    function switchAdminTab(tab) {
+        currentTab = tab;
+        // Update UI
+        ['under_review', 'accepted', 'solved'].forEach(t => {
+            const btn = document.getElementById(`tab-${t}`);
+            if (t === tab) {
+                btn.className = "flex-1 py-4 bg-sw-highlight text-sw-background rounded-[25px] text-xs font-black uppercase tracking-widest transition-all shadow-lg";
+            } else {
+                btn.className = "flex-1 py-4 text-sw-teal hover:bg-sw-highlight/10 rounded-[25px] text-xs font-black uppercase tracking-widest transition-all";
+            }
+        });
+        renderReports();
+    }
+
+    function renderReports() {
+        const container = document.getElementById('reports-container');
+        const filtered = allReports.filter(r => r.status === currentTab || (currentTab === 'solved' && r.status === 'rejected'));
+        
+        if (filtered.length === 0) {
+            container.innerHTML = `
+                <div class="col-span-full py-40 flex flex-col items-center justify-center opacity-30">
+                    <p class="text-6xl mb-6">📡</p>
+                    <p class="text-sm font-black uppercase tracking-[0.3em]">No environmental signals in this sector.</p>
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = filtered.map(r => `
+            <div class="glass p-10 rounded-[45px] group hover:border-sw-highlight transition-all duration-500 flex flex-col justify-between" data-aos="zoom-in">
+                <div>
+                    <div class="flex justify-between items-start mb-8">
+                        <div>
+                            <span class="px-4 py-1 bg-sw-teal/10 text-sw-teal rounded-full text-[9px] font-black uppercase tracking-widest mb-3 inline-block">${r.category.replace('_', ' ')}</span>
+                            <h4 class="text-2xl font-black text-sw-teal">#SW-${r.id}</h4>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-[9px] font-black opacity-30 uppercase tracking-widest mb-1">Reporter</p>
+                            <p class="text-xs font-bold text-sw-teal">@${r.reporter}</p>
+                        </div>
+                    </div>
+                    <p class="text-sw-mint/70 text-sm leading-relaxed mb-8 line-clamp-2">${r.description}</p>
+                </div>
+                <div class="flex justify-between items-center pt-8 border-t border-sw-border/50">
+                    <div class="flex items-center gap-3">
+                        <div class="w-2 h-2 rounded-full ${getStatusColor(r.status)} animate-pulse"></div>
+                        <span class="text-[10px] font-black uppercase tracking-widest opacity-60">${r.status.replace('_', ' ')}</span>
+                    </div>
+                    <button onclick="viewReportDetail(${r.id})" class="text-xs font-black text-sw-highlight uppercase tracking-widest flex items-center gap-2 group-hover:gap-4 transition-all">
+                        Inspect
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function getStatusColor(status) {
+        switch(status) {
+            case 'under_review': return 'bg-yellow-500';
+            case 'accepted': return 'bg-sw-highlight';
+            case 'solved': return 'bg-sw-mint';
+            case 'rejected': return 'bg-red-500';
+            default: return 'bg-gray-400';
+        }
+    }
+
+    function viewReportDetail(id) {
+        const r = allReports.find(x => x.id === id);
+        if (!r) return;
+
+        document.getElementById('detail-id').innerText = `#SW-${r.id}`;
+        document.getElementById('detail-tag').innerText = r.category.replace('_', ' ');
+        document.getElementById('detail-reporter').innerText = `@${r.reporter}`;
+        document.getElementById('detail-location').innerText = r.area;
+        document.getElementById('detail-address').innerText = r.address;
+        document.getElementById('detail-desc').innerText = r.description;
+
+        const actionContainer = document.getElementById('detail-actions');
+        actionContainer.innerHTML = '';
+
+        if (r.status === 'under_review') {
+            actionContainer.innerHTML = `
+                <button onclick="handleAction(${r.id}, 'reject')" class="flex-1 py-5 bg-sw-background border border-sw-border text-red-500 rounded-2xl font-black uppercase tracking-widest hover:bg-red-50 transition-all">Reject Intel</button>
+                <button onclick="handleAction(${r.id}, 'accept')" class="flex-2 py-5 bg-sw-highlight text-sw-background rounded-2xl font-black uppercase tracking-widest hover:scale-[1.02] transition-all">Authorize Operation</button>
+            `;
+        } else if (r.status === 'accepted') {
+            actionContainer.innerHTML = `
+                <button onclick="handleAction(${r.id}, 'solve')" class="w-full py-5 bg-sw-mint text-white rounded-2xl font-black uppercase tracking-widest hover:scale-[1.02] shadow-xl shadow-sw-mint/20 transition-all">Mark as Resolved & Award Points</button>
+            `;
+        } else {
+            actionContainer.innerHTML = `<p class="text-center w-full text-xs font-black uppercase tracking-[0.2em] opacity-40">Intelligence Node Finalized</p>`;
+        }
+
+        const modal = document.getElementById('report-detail-modal');
+        modal.classList.remove('hidden');
+        setTimeout(() => modal.classList.remove('opacity-0'), 10);
+    }
+
+    function closeDetailModal() {
+        const modal = document.getElementById('report-detail-modal');
+        modal.classList.add('opacity-0');
+        setTimeout(() => modal.classList.add('hidden'), 500);
+    }
+
+    async function handleAction(id, action) {
+        const btn = event.target;
+        const originalText = btn.innerText;
+        btn.innerText = "Transmitting...";
+        btn.disabled = true;
+
+        try {
+            const response = await fetch(`/api/admin/report/${id}/action`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: action })
+            });
+            const d = await response.json();
+            if (d.success) {
+                closeDetailModal();
+                fetchAdminReports(); // Reload
+                if (d.points_awarded > 0) {
+                    alert(`Mission Accomplished. ${d.points_awarded} Swachh-Coins awarded to the citizen.`);
+                }
+            } else {
+                alert("Action Failed: " + d.message);
+            }
+        } catch (e) {
+            console.error("Action transmission error:", e);
+        } finally {
+            btn.innerText = originalText;
+            btn.disabled = false;
+        }
+    }
+</script>
+{% endblock %}

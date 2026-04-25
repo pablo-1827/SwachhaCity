@@ -1401,12 +1401,17 @@ def get_user_rewards():
     transactions = [dict(row) for row in conn.execute(
         'SELECT * FROM transactions WHERE user_id = ? ORDER BY timestamp DESC', (user['id'],)
     ).fetchall()]
+
+    reports = [dict(row) for row in conn.execute(
+        'SELECT * FROM reports WHERE user_id = ? ORDER BY timestamp DESC', (user['id'],)
+    ).fetchall()]
     
     conn.close()
     return jsonify({
         "success": True, 
         "points": user['points'],
-        "transactions": transactions
+        "transactions": transactions,
+        "reports": reports
     })
 
 @app.route('/api/reports', methods=['POST'])
@@ -1422,21 +1427,91 @@ def submit_report():
     cursor.execute('''
         INSERT INTO reports (user_id, category, area, address, description, status)
         VALUES (?, ?, ?, ?, ?, ?)
-    ''', (user['id'], data.get('category'), data.get('area'), data.get('address'), data.get('description'), 'pending'))
+    ''', (user['id'], data.get('category'), data.get('area'), data.get('address'), data.get('description'), 'under_review'))
     
     report_id = cursor.lastrowid
-    
-    # Auto-verify for demonstration (In real app, this would be AI/Admin verified)
-    # Give +50 Swachh-Coins as per PRD
-    amount = 50
-    conn.execute('UPDATE users SET points = points + ? WHERE id = ?', (amount, user['id']))
-    conn.execute('INSERT INTO transactions (user_id, amount, type, action) VALUES (?, ?, ?, ?)',
-                 (user['id'], amount, 'earn', 'report_verified'))
-    
     conn.commit()
     conn.close()
     
-    return jsonify({"success": True, "message": "Report submitted and verified!", "report_id": report_id})
+    return jsonify({
+        "success": True, 
+        "message": "Intelligence Transmitted. Verification ID: #SW-" + str(report_id), 
+        "report_id": report_id
+    })
+
+# Secret Master Key Access
+# Only known to authorized operatives
+@app.route('/sector-04-override-access')
+@app.route('/secret-master-key') # Emergency bypass
+def admin_panel():
+    # If the user tries to access directly without role, return 404 to hide existence
+    if 'username' not in session or session.get('role') != 'admin':
+        # Masking: return 404 to appear non-existent
+        return render_template('index.html'), 404
+    return render_template('admin.html')
+
+@app.route('/api/admin/reports', methods=['GET'])
+def api_admin_reports():
+    if 'username' not in session or session.get('role') != 'admin':
+        return jsonify({"success": False, "message": "Unauthorized"}), 403
+    
+    conn = get_db_connection()
+    # Join with users to get username
+    query = '''
+        SELECT r.*, u.username as reporter 
+        FROM reports r 
+        JOIN users u ON r.user_id = u.id 
+        ORDER BY r.timestamp DESC
+    '''
+    reports = [dict(row) for row in conn.execute(query).fetchall()]
+    conn.close()
+    
+    return jsonify(reports)
+
+@app.route('/api/admin/report/<int:report_id>/action', methods=['POST'])
+def api_admin_report_action(report_id):
+    if 'username' not in session or session.get('role') != 'admin':
+        return jsonify({"success": False, "message": "Unauthorized"}), 403
+    
+    data = request.json
+    action = data.get('action') # 'accept', 'reject', 'solve'
+    
+    conn = get_db_connection()
+    report = conn.execute('SELECT * FROM reports WHERE id = ?', (report_id,)).fetchone()
+    
+    if not report:
+        conn.close()
+        return jsonify({"success": False, "message": "Report not found"}), 404
+    
+    new_status = report['status']
+    points_awarded = 0
+    
+    if action == 'accept':
+        new_status = 'accepted'
+    elif action == 'reject':
+        new_status = 'rejected'
+    elif action == 'solve':
+        if report['status'] == 'accepted':
+            new_status = 'solved'
+            # Award points upon solving
+            points_awarded = 50
+            conn.execute('UPDATE users SET points = points + ? WHERE id = ?', (points_awarded, report['user_id']))
+            conn.execute('INSERT INTO transactions (user_id, amount, type, action) VALUES (?, ?, ?, ?)',
+                         (report['user_id'], points_awarded, 'earn', 'report_verified'))
+        else:
+            conn.close()
+            return jsonify({"success": False, "message": "Only accepted reports can be marked as solved"}), 400
+            
+    conn.execute('UPDATE reports SET status = ? WHERE id = ?', (new_status, report_id))
+    conn.commit()
+    conn.close()
+    
+    return jsonify({
+        "success": True, 
+        "message": f"Report {action}ed successfully!", 
+        "new_status": new_status,
+        "points_awarded": points_awarded
+    })
 
 @app.route('/api/redeem', methods=['POST'])
 def redeem_reward():
