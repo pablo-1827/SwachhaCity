@@ -1,44 +1,49 @@
-This **Integrated Product Requirements Document (PRD)** provides a standardized solution for your mobile layout. [cite_start]It focuses on implementing a **Side-Drawer Navigation** and a **Single-Pane Settings System** to prevent the UI elements from overlapping or "piling up," which leads to the clashing and instability currently observed[cite: 922, 925, 949].
 
----
-
-## PRD: SwachhaCity UI Layout & Navigation Repair
+## PRD: SwachhaCity User Feedback Feature
 
 ### 1. Objective
-[cite_start]To stabilize the mobile interface by transitioning from layered UI panels to a clean **Single-Pane Navigation Stack**[cite: 924, 950]. [cite_start]This ensures that when a sub-menu (like Profile) is selected, it fully replaces the main view rather than rendering on top of it, eliminating the visual clashing and "crashes"[cite: 925, 951].
+To provide a direct communication channel within the **Settings** menu where users can submit qualitative feedback. This helps the development team identify UI bugs (like the previous clashing issues) and gather feature requests to improve the Pune urban ecosystem.
 
 ---
 
-### 2. Visual & Structural Specifications
-[cite_start]These requirements must be implemented by **Member 2 (Frontend/UX)** to resolve the layout instability[cite: 927, 952].
+### 2. Visual & Functional Specifications
+This feature must be implemented by **Member 2 (Frontend/UX)** as a new sub-page within the Single-Pane Settings stack.
 
-| Element | Requirement | Technical Specification |
+| Element | Requirement | Specification |
 | :--- | :--- | :--- |
-| **Side-Drawer Navigation** | Left-Edge Slide-In | [cite_start]Must use a **"Slide-in"** transition from the left with a backdrop blur overlay on main content[cite: 937, 955]. |
-| **Menu Alignment** | Global Left-Align | [cite_start]All links (**Home, Live Map, Citizen Hub**) must be strictly **left-aligned** for mobile readability[cite: 938, 956]. |
-| **Settings Workflow** | Single-Pane View | [cite_start]Implement **Conditional Rendering**: hide the main list entirely when a sub-menu is active (`display: none`)[cite: 930, 961]. |
-| **Back Path** | Header Navigation | [cite_start]Add a **Back Arrow (←)** in the header of all sub-pages to allow a clear return path without getting "trapped"[cite: 934, 964]. |
+| **Menu Entry** | New List Item | Labelled **"Feedback & Support"** with a comment icon (💬), placed below "Privacy". |
+| **Input Type** | Category Dropdown | Options: Bug Report, Feature Suggestion, General Praise, Other. |
+| **Feedback Area** | Multi-line Text Box | Minimum 200-character limit; placeholder: "How can we make Pune cleaner?" |
+| **Submit Button** | Primary Action | Labeled **"Submit Feedback"** using the Neo-Mint (#00D084) color. |
 
 ---
 
 ### 3. UI Implementation Strategy
 
-* [cite_start]**View Swapping**: Clicking a menu item must trigger a state change that replaces the current content with the new page rather than piling it on top[cite: 939, 965].
-* [cite_start]**Vertical Stacking**: Ensure all data fields and cards use `flex-direction: column` to prevent text from extending beyond the mobile screen edges[cite: 858, 859].
-* [cite_start]**Z-Index Priority**: The side-drawer and the new "Back Arrow" navigation must have the highest `z-index` to ensure they remain accessible over all other layers[cite: 940, 966].
-* [cite_start]**Touch Targets**: Every navigation link and back button must maintain a minimum area of **44x44px** for mobile accessibility[cite: 941, 967].
+#### A. Integration with Single-Pane Logic
+* **View Replacement**: Clicking "Feedback & Support" must fully replace the main Settings list. It should not overlap or layer on top of existing panels.
+* **Back Navigation**: A **Back Arrow (←)** must be present in the header to return the user to the main Settings menu.
+
+#### B. Responsive Mobile Layout
+* **Input Scaling**: The text area must use `width: 100%` with a `max-width` constraint to ensure it stays within the mobile viewport boundaries.
+* **Keyboard Handling**: Ensure the "Submit" button remains accessible or scrolls into view when the mobile on-screen keyboard is active.
+
+#### C. Submission State
+* **Success Message**: Upon successful submission, replace the form with a simple "Thank you! Your feedback helps us build a cleaner city" message and a button to return to Settings.
 
 ---
 
-### 4. Constraint Checklist (Strictly Maintained)
-[cite_start]To ensure the main logic and content remain undisturbed[cite: 942, 968]:
-1.  [cite_start]**Logic Preservation**: Backend triggers for "Live Map" feeds and "Sign Out" authentication remain active and unchanged[cite: 942, 969].
-2.  [cite_start]**Content Integrity**: No changes to existing labels like **"Citizen Hub"** or user-specific profile data[cite: 943].
-3.  [cite_start]**Visual Identity**: Continue using the **"Crystal Vitality"** light theme (white background, navy text, emerald accents)[cite: 944, 970].
+### 4. Technical Constraints (Strictly Maintained)
+To ensure the main logic and branding remain undisturbed:
+1.  **Logic Preservation**: The submission must trigger a light-weight POST request to the feedback collection endpoint without reloading the entire app.
+2.  **Content Integrity**: Keep the tone professional yet community-focused, aligning with the SwachhaCity mission.
+3.  **Visual Identity**: Maintain the **"Crystal Vitality"** light theme. Use standard form styling (rounded corners, subtle borders) consistent with the "Profile" and "Account" pages.
 
 ---
 
 ### 5. Expected Outcomes
-* [cite_start]**Zero Overflow**: All text and menus stay within the visible screen area without horizontal scrolling[cite: 945, 971].
-* [cite_start]**Stable Transitions**: A professional navigation flow where panels replace each other cleanly without "piling up"[cite: 946, 972].
-* [cite_start]**Enterprise-Grade Feel**: The app will function as a stable, high-quality mobile application rather than a broken web-view[cite: 947, 973].
+* **User Engagement**: Citizens feel heard and involved in the app's evolution.
+* **Bug Tracking**: Rapid identification of layout or performance issues on specific mobile devices.
+* **Professional Standards**: Aligns SwachhaCity with modern app standards by providing a dedicated support/feedback loop.
+
+**Would you like the specific API schema for how this feedback should be sent to the backend?**

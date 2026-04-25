@@ -321,7 +321,16 @@ TRANSLATIONS = {
         'pune_east': 'Pune East',
         'pune_south': 'Pune South',
         'pcmc': 'PCMC (Pimpri-Chinchwad)',
-        'organize': 'Organize'
+        'organize': 'Organize',
+        'feedback_support': 'Feedback & Support',
+        'bug_report': 'Bug Report',
+        'feature_suggestion': 'Feature Suggestion',
+        'general_praise': 'General Praise',
+        'other_feedback': 'Other',
+        'feedback_placeholder': 'How can we make Pune cleaner?',
+        'submit_feedback': 'Submit Feedback',
+        'thank_you_feedback': 'Thank you! Your feedback helps us build a cleaner city.',
+        'back_to_settings': 'Back to Settings'
     },
     'hi': {
         'home': 'होम',
@@ -524,7 +533,16 @@ TRANSLATIONS = {
         'pune_east': 'पुणे पूर्व',
         'pune_south': 'पुणे दक्षिण',
         'pcmc': 'पिंपरी-चिंचवड़ (PCMC)',
-        'organize': 'संगठित करें'
+        'organize': 'संगठित करें',
+        'feedback_support': 'प्रतिक्रिया और सहायता',
+        'bug_report': 'बग रिपोर्ट',
+        'feature_suggestion': 'सुविधा सुझाव',
+        'general_praise': 'सामान्य प्रशंसा',
+        'other_feedback': 'अन्य',
+        'feedback_placeholder': 'हम पुणे को और अधिक स्वच्छ कैसे बना सकते हैं?',
+        'submit_feedback': 'प्रतिक्रिया भेजें',
+        'thank_you_feedback': 'धन्यवाद! आपकी प्रतिक्रिया हमें एक स्वच्छ शहर बनाने में मदद करती है।',
+        'back_to_settings': 'सेटिंग्स पर वापस जाएं'
     },
     'mr': {
         'home': 'होम',
@@ -818,7 +836,16 @@ TRANSLATIONS = {
         'pune_east': 'पुणे पूर्व',
         'pune_south': 'पुणे दक्षिण',
         'pcmc': 'पिंपरी-चिंचवड (PCMC)',
-        'organize': 'आयोजित करा'
+        'organize': 'आयोजित करा',
+        'feedback_support': 'अभिप्राय आणि समर्थन',
+        'bug_report': 'बग रिपोर्ट',
+        'feature_suggestion': 'सुविधा सूचना',
+        'general_praise': 'सामान्य प्रशंसा',
+        'other_feedback': 'इतर',
+        'feedback_placeholder': 'आम्ही पुण्याला अधिक स्वच्छ कसे बनवू शकतो?',
+        'submit_feedback': 'अभिप्राय सबमिट करा',
+        'thank_you_feedback': 'धन्यवाद! तुमचा अभिप्राय आम्हाला स्वच्छ शहर निर्माण करण्यात मदत करतो.',
+        'back_to_settings': 'सेटिंग्जवर परत जा'
     }
 }
 
@@ -966,7 +993,15 @@ def settings():
         user = conn.execute('SELECT * FROM users WHERE username = ?', (session['username'],)).fetchone()
         conn.close()
     
-    return render_template('settings.html', user_data=user)
+    # Default panel: profile if logged in, otherwise preferences
+    default_panel = 'profile' if 'username' in session else 'preferences'
+    active_panel = request.args.get('panel', default_panel)
+    
+    return render_template('settings.html', user_data=user, active_panel=active_panel)
+
+@app.route('/feedback')
+def feedback_redirect():
+    return redirect('/settings?panel=feedback')
 
 @app.route('/terms')
 def terms():
@@ -984,7 +1019,8 @@ def api_settings_profile():
     
     conn = get_db_connection()
     try:
-        conn.execute('UPDATE users SET name = ? WHERE username = ?', (name, session['username']))
+        conn.execute('UPDATE users SET name = ?, email = ?, phone = ? WHERE username = ?', 
+                     (name, email, phone, session['username']))
         conn.commit()
         return jsonify({"success": True, "message": "Profile updated"})
     except Exception as e:
@@ -1014,6 +1050,31 @@ def api_settings_password():
     conn.close()
     
     return jsonify({"success": True, "message": "Password changed successfully"})
+
+@app.route('/api/feedback', methods=['POST'])
+def submit_feedback():
+    if 'username' not in session:
+        user_id = None
+    else:
+        conn = get_db_connection()
+        user = conn.execute('SELECT id FROM users WHERE username = ?', (session['username'],)).fetchone()
+        user_id = user['id'] if user else None
+        conn.close()
+        
+    data = request.json
+    category = data.get('category')
+    content = data.get('content')
+    
+    if not category or not content:
+        return jsonify({"success": False, "message": "Missing category or content"}), 400
+        
+    conn = get_db_connection()
+    conn.execute('INSERT INTO feedback (user_id, category, content) VALUES (?, ?, ?)',
+                 (user_id, category, content))
+    conn.commit()
+    conn.close()
+    
+    return jsonify({"success": True, "message": "Feedback submitted successfully!"})
 
 @app.route('/api/signup/step1', methods=['POST'])
 def signup_step1():
@@ -1080,8 +1141,8 @@ def signup_finalize():
         
     hashed_pw = generate_password_hash(password)
     
-    conn.execute('INSERT INTO users (username, password, name, role) VALUES (?, ?, ?, ?)',
-                 (username, hashed_pw, pending['name'], pending['role']))
+    conn.execute('INSERT INTO users (username, password, name, role, email, phone) VALUES (?, ?, ?, ?, ?, ?)',
+                 (username, hashed_pw, pending['name'], pending['role'], pending['email'], pending['mobile']))
     
     # Clean up pending registration
     conn.execute('DELETE FROM pending_registrations WHERE username = ?', (username,))
@@ -1170,10 +1231,10 @@ def end_drive_manually():
     data = request.json
     drive_id = data.get('drive_id')
     status = data.get('status', 'completed') # 'completed' or 'failed'
-    reason = data.get('failure_reason', None)
+    reason = data.get('failure_reason', "No specific reason provided")
     
     conn = get_db_connection()
-    drive = conn.execute('SELECT ngo_name FROM drives WHERE id = ?', (drive_id,)).fetchone()
+    drive = conn.execute('SELECT title, ngo_name FROM drives WHERE id = ?', (drive_id,)).fetchone()
     
     if not drive:
         conn.close()
@@ -1185,11 +1246,32 @@ def end_drive_manually():
         conn.close()
         return jsonify({"success": False, "message": "Unauthorized"}), 403
         
-    conn.execute('UPDATE drives SET status = ?, failure_reason = ? WHERE id = ?', (status, reason, drive_id))
-    conn.commit()
-    conn.close()
-    
-    return jsonify({"success": True, "message": f"Drive marked as {status}!"})
+    if status == 'failed':
+        # Get all participants to notify them
+        participants = conn.execute('''
+            SELECT u.email, u.name 
+            FROM users u 
+            JOIN participations p ON u.id = p.user_id 
+            WHERE p.drive_id = ?
+        ''', (drive_id,)).fetchall()
+        
+        # Log/Mock notification sending
+        print(f"NOTIFYING PARTICIPANTS OF DRIVE FAILURE: {drive['title']}")
+        for p in participants:
+            print(f"To: {p['email']} | Message: Hello {p['name']}, unfortunately the drive '{drive['title']}' has been cancelled. Reason: {reason}")
+        
+        # Delete the drive and associated participation records
+        conn.execute('DELETE FROM participations WHERE drive_id = ?', (drive_id,))
+        conn.execute('DELETE FROM drives WHERE id = ?', (drive_id,))
+        conn.commit()
+        conn.close()
+        return jsonify({"success": True, "message": "Drive failed and deleted. Participants have been notified."})
+    else:
+        # Standard completion flow
+        conn.execute('UPDATE drives SET status = ? WHERE id = ?', (status, drive_id))
+        conn.commit()
+        conn.close()
+        return jsonify({"success": True, "message": f"Drive marked as {status}!"})
 
 @app.route('/api/drives/upload-proof', methods=['POST'])
 def upload_drive_proof():
@@ -1237,13 +1319,17 @@ def api_create_drive():
     # Get NGO real name
     ngo = conn.execute('SELECT name FROM users WHERE username = ?', (session['username'],)).fetchone()
     
+    image_url = data.get('image')
+    if not image_url or image_url.strip() == "":
+        image_url = "/static/images/default_drive_banner.png"
+
     cursor = conn.cursor()
     cursor.execute('''
         INSERT INTO drives (title, description, location, lat, lng, date, time, ngo_name, image, max_participants)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     ''', (data.get('title'), data.get('description'), data.get('location'), 
           data.get('lat'), data.get('lng'), data.get('date'), data.get('time'), 
-          ngo['name'], data.get('image'), int(data.get('max_participants', 50))))
+          ngo['name'], image_url, int(data.get('max_participants', 50))))
     
     drive_id = cursor.lastrowid
     conn.commit()
@@ -1530,4 +1616,7 @@ def get_aqi():
     return jsonify(data)
 
 if __name__ == '__main__':
+    # Auto-initialize database to ensure all tables (including donations) exist
+    from init_db import init_db
+    init_db()
     app.run(debug=True, port=5000)

@@ -20,18 +20,18 @@
 }
 
 .dark-theme {
-    --sw-background: #0F172A;
-    --sw-surface: #1E293B;
-    --sw-primary: #34D399;
-    --sw-primary-dark: #020617;
-    --sw-accent: #10B981;
+    --sw-background: #020617;
+    --sw-surface: rgba(30, 41, 59, 0.7);
+    --sw-primary: #00D084;
+    --sw-primary-dark: #000000;
+    --sw-accent: #34D399;
     --sw-light-green: #1E293B;
     --sw-text-primary: #F8FAFC;
     --sw-text-secondary: #94A3B8;
-    --sw-border: #334155;
+    --sw-border: rgba(51, 65, 85, 0.5);
     --sw-slate: #64748B;
-    --glass-bg: rgba(15, 23, 42, 0.8);
-    --glass-border: rgba(51, 65, 85, 0.5);
+    --glass-bg: rgba(15, 23, 42, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.1);
 }
 
 /* Apply transition to all themed properties */
@@ -54,12 +54,8 @@ body, nav, div, section, h1, h2, h3, h4, p, a, button, input, select, textarea {
     color: var(--sw-text-secondary);
 }
 
-.dark-theme .bg-white {
-    background-color: var(--sw-surface) !important;
-}
-
 .dark-theme .bg-sw-background\/50 {
-    background-color: rgba(15, 23, 42, 0.5) !important;
+    background-color: rgba(2, 6, 23, 0.5) !important;
 }
 
 .dark-theme .text-sw-mint {
@@ -97,13 +93,16 @@ html {
 }
 
 body {
-    background-color: var(--sw-background);
-    color: var(--sw-text-primary);
-    font-family: 'Poppins', sans-serif;
+html, body {
     margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    color: var(--sw-text-primary);
+    background-color: var(--sw-background);
+    -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
     width: 100%;
-    -webkit-font-smoothing: antialiased;
+    position: relative;
 }
 
 h1, h2, h3, h4 {
@@ -133,16 +132,16 @@ h1, h2, h3, h4 {
     position: relative;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start; /* Changed from center to prevent content pushing into navbar */
     align-items: center;
-    padding: clamp(4rem, 10vh, 8rem) 1.5rem;
+    padding: 10rem 1.5rem 6rem; /* Consistent large top padding */
     overflow: hidden;
     box-sizing: border-box;
 }
 
 @media (max-width: 768px) {
     .section-container {
-        padding: 5rem 1.25rem;
+        padding: 8rem 1.25rem 4rem;
         min-height: auto;
     }
 }

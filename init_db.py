@@ -12,6 +12,8 @@ def init_db():
         username TEXT UNIQUE NOT NULL,
         password TEXT NOT NULL,
         name TEXT NOT NULL,
+        email TEXT,
+        phone TEXT,
         role TEXT NOT NULL DEFAULT 'citizen',
         points INTEGER DEFAULT 0
     )
@@ -101,17 +103,29 @@ def init_db():
     )
     ''')
 
+    # Create Feedback Table
+    cursor.execute('''
+    CREATE TABLE IF NOT EXISTS feedback (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id INTEGER,
+        category TEXT NOT NULL,
+        content TEXT NOT NULL,
+        timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (user_id) REFERENCES users (id)
+    )
+    ''')
+
     # Seed Initial Data
     # 1. Users
     users = [
-        ('citizen_01', generate_password_hash('password123'), 'Aman Shinde', 'citizen'),
-        ('pune_ngo', generate_password_hash('pune'), 'Pune Green Enforcers', 'NGO'),
-        ('eco_guard', generate_password_hash('eco'), 'EcoGuardians Pune', 'NGO')
+        ('citizen_01', generate_password_hash('password123'), 'Aman Shinde', 'citizen', 'aman@example.com', '+91 9876543210'),
+        ('pune_ngo', generate_password_hash('pune'), 'Pune Green Enforcers', 'NGO', 'pune_ngo@example.com', '+91 9876543211'),
+        ('eco_guard', generate_password_hash('eco'), 'EcoGuardians Pune', 'NGO', 'eco_guard@example.com', '+91 9876543212')
     ]
     
     for user in users:
         try:
-            cursor.execute('INSERT INTO users (username, password, name, role) VALUES (?, ?, ?, ?)', user)
+            cursor.execute('INSERT INTO users (username, password, name, role, email, phone) VALUES (?, ?, ?, ?, ?, ?)', user)
         except sqlite3.IntegrityError:
             pass # Already exists
 
