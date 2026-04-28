@@ -73,7 +73,10 @@
 
 {% block content %}
 <div class="login-wrapper" id="login-dismiss-overlay">
-    <div class="login-inner bg-white p-10 rounded-[40px] border border-sw-border shadow-2xl" data-aos="zoom-in">
+    <div class="login-inner bg-white p-10 rounded-[40px] border border-sw-border shadow-2xl relative" data-aos="zoom-in">
+        <button onclick="openSettings()" class="absolute top-8 right-8 p-2 text-sw-text-secondary hover:text-sw-primary hover:rotate-90 transition-all duration-500" title="Public Settings">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+        </button>
         <div class="text-center mb-8">
             <h2 class="text-2xl md:text-4xl font-black mb-2 text-sw-text-primary">{{ t('welcome_back') }}</h2>
             <p class="text-sw-primary font-bold uppercase tracking-widest text-xs">{{ t('eco_desc') }}</p>

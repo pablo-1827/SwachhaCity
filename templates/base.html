@@ -121,6 +121,9 @@
                     </div>
                 </div>
             {% else %}
+                <button onclick="openSettings()" class="w-10 h-10 md:w-12 md:h-12 rounded-full border-2 border-sw-mid bg-white flex items-center justify-center hover:border-sw-highlight transition-all group" title="Public Settings">
+                    <svg class="w-5 h-5 text-sw-teal group-hover:rotate-90 transition-transform duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                </button>
                 <a href="/login" class="px-6 md:px-10 py-2.5 md:py-3.5 bg-white border border-sw-mid rounded-full text-[10px] md:text-xs font-black uppercase tracking-[0.2em] text-sw-teal shadow-sm hover:bg-sw-background transition-all">
                     {{ t('login') }}
                 </a>
@@ -440,13 +443,14 @@
                 </div>
                 <div class="bg-sw-background/50 p-6 rounded-3xl border border-sw-border/50">
                     <select onchange="updateLanguage(this.value)" class="w-full bg-white border border-sw-border/50 rounded-2xl px-6 py-4 text-sw-mint font-bold focus:border-sw-highlight outline-none appearance-none cursor-pointer">
-                        <option value="en">English (Global)</option>
-                        <option value="hi">हिन्दी (India)</option>
-                        <option value="mr">मराठी (Maharashtra)</option>
+                        <option value="en" {% if lang == 'en' %}selected{% endif %}>English (Global)</option>
+                        <option value="hi" {% if lang == 'hi' %}selected{% endif %}>हिन्दी (India)</option>
+                        <option value="mr" {% if lang == 'mr' %}selected{% endif %}>मराठी (Maharashtra)</option>
                     </select>
                 </div>
             </section>
 
+            {% if session.username %}
             <!-- Preferences Section -->
             <section class="space-y-4">
                 <div class="flex items-center gap-3">
@@ -464,6 +468,7 @@
                     </label>
                 </div>
             </section>
+            {% endif %}
 
             <!-- Account Section -->
             <section class="space-y-4">
@@ -472,6 +477,7 @@
                     <h4 class="text-xs font-black uppercase tracking-widest text-sw-teal">Account</h4>
                 </div>
                 <div class="flex flex-col gap-3">
+                    {% if session.username %}
                     <a href="/settings" class="bg-sw-background/50 p-6 rounded-3xl border border-sw-border/50 flex justify-between items-center hover:bg-sw-highlight/5 transition-all">
                         <div>
                             <p class="font-bold text-sw-mint theme-text">Edit Profile</p>
@@ -479,6 +485,7 @@
                         </div>
                         <span class="text-sw-teal">→</span>
                     </a>
+                    {% endif %}
                     <a href="/feedback" class="bg-sw-background/50 p-6 rounded-3xl border border-sw-border/50 flex justify-between items-center hover:bg-sw-highlight/5 transition-all">
                         <div>
                             <p class="font-bold text-sw-mint theme-text">Feedback & Support</p>
@@ -486,6 +493,7 @@
                         </div>
                         <span class="text-sw-teal">💬</span>
                     </a>
+                    {% if session.username %}
                     <a href="/logout" class="bg-red-50 p-6 rounded-3xl border border-red-100 flex justify-between items-center hover:bg-red-100 transition-all group">
                         <div>
                             <p class="font-bold text-red-600">Logout</p>
@@ -493,6 +501,7 @@
                         </div>
                         <span class="text-red-500 group-hover:translate-x-1 transition-transform">🚪</span>
                     </a>
+                    {% endif %}
                 </div>
             </section>
         </div>
