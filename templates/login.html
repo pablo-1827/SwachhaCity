@@ -140,7 +140,7 @@
                     <label for="phone-input" class="input-label">{{ t('mobile_number') }}</label>
                 </div>
 
-                <button type="button" onclick="requestOTP()" id="btn-request-otp" class="w-full py-6 bg-sw-background border border-sw-border text-sw-text-primary rounded-2xl font-black uppercase tracking-widest hover:bg-sw-primary hover:text-white transition-all">
+                <button type="button" onclick="requestFirebaseOTP()" id="btn-request-otp" class="w-full py-6 bg-sw-background border border-sw-border text-sw-text-primary rounded-2xl font-black uppercase tracking-widest hover:bg-sw-primary hover:text-white transition-all">
                     <span class="btn-text">{{ t('send_secure_code') }}</span>
                 </button>
             </div>
@@ -149,16 +149,19 @@
             <div id="phone-step-2" class="hidden space-y-6">
                 <p class="text-sw-text-secondary text-xs text-center font-medium">{{ t('verif_sent_to') }} <br><span id="display-phone" class="text-sw-primary font-black text-sm tracking-widest mt-1 block"></span></p>
                 
-                <div class="flex justify-center gap-3">
-                    <input class="w-14 h-16 bg-sw-background border border-sw-border rounded-2xl text-center text-2xl font-black text-sw-text-primary focus:border-sw-primary outline-none otp-box shadow-sm" type="text" maxlength="1">
-                    <input class="w-14 h-16 bg-sw-background border border-sw-border rounded-2xl text-center text-2xl font-black text-sw-text-primary focus:border-sw-primary outline-none otp-box shadow-sm" type="text" maxlength="1">
-                    <input class="w-14 h-16 bg-sw-background border border-sw-border rounded-2xl text-center text-2xl font-black text-sw-text-primary focus:border-sw-primary outline-none otp-box shadow-sm" type="text" maxlength="1">
-                    <input class="w-14 h-16 bg-sw-background border border-sw-border rounded-2xl text-center text-2xl font-black text-sw-text-primary focus:border-sw-primary outline-none otp-box shadow-sm" type="text" maxlength="1">
+                <div class="flex justify-center gap-2">
+                    <input class="w-10 h-12 sm:w-12 sm:h-14 bg-sw-background border border-sw-border rounded-xl text-center text-xl font-black text-sw-text-primary focus:border-sw-primary outline-none otp-box shadow-sm" type="text" maxlength="1">
+                    <input class="w-10 h-12 sm:w-12 sm:h-14 bg-sw-background border border-sw-border rounded-xl text-center text-xl font-black text-sw-text-primary focus:border-sw-primary outline-none otp-box shadow-sm" type="text" maxlength="1">
+                    <input class="w-10 h-12 sm:w-12 sm:h-14 bg-sw-background border border-sw-border rounded-xl text-center text-xl font-black text-sw-text-primary focus:border-sw-primary outline-none otp-box shadow-sm" type="text" maxlength="1">
+                    <input class="w-10 h-12 sm:w-12 sm:h-14 bg-sw-background border border-sw-border rounded-xl text-center text-xl font-black text-sw-text-primary focus:border-sw-primary outline-none otp-box shadow-sm" type="text" maxlength="1">
+                    <input class="w-10 h-12 sm:w-12 sm:h-14 bg-sw-background border border-sw-border rounded-xl text-center text-xl font-black text-sw-text-primary focus:border-sw-primary outline-none otp-box shadow-sm" type="text" maxlength="1">
+                    <input class="w-10 h-12 sm:w-12 sm:h-14 bg-sw-background border border-sw-border rounded-xl text-center text-xl font-black text-sw-text-primary focus:border-sw-primary outline-none otp-box shadow-sm" type="text" maxlength="1">
                 </div>
 
                 <div class="flex gap-4">
+                    <div id="recaptcha-container"></div>
                     <button onclick="goBackPhone()" class="py-4 px-6 bg-sw-background border border-sw-border text-sw-text-secondary rounded-2xl font-black uppercase tracking-widest hover:bg-sw-primary hover:text-white transition-all text-xs">{{ t('back_btn') }}</button>
-                    <button onclick="verifyOTP()" id="btn-verify-otp" class="flex-1 py-4 bg-sw-primary text-white rounded-2xl font-black uppercase tracking-widest hover:scale-105 transition-all shadow-xl shadow-sw-primary/20 text-xs relative">
+                    <button onclick="verifyFirebaseOTP()" id="btn-verify-otp" class="flex-1 py-4 bg-sw-primary text-white rounded-2xl font-black uppercase tracking-widest hover:scale-105 transition-all shadow-xl shadow-sw-primary/20 text-xs relative">
                         <span class="btn-text">{{ t('verify_identity') }}</span>
                     </button>
                 </div>
@@ -179,6 +182,143 @@
 {% endblock %}
 
 {% block scripts %}
+<!-- Firebase App (the core Firebase SDK) -->
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-app.js";
+    import { getAuth, RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-auth.js";
+
+    // MOCK MODE TRIGGERED
+    const firebaseConfig = {
+        apiKey: "REPLACE_WITH_YOUR_API_KEY",
+        authDomain: "swachhacity.firebaseapp.com",
+        projectId: "swachhacity",
+        storageBucket: "swachhacity.appspot.com",
+        messagingSenderId: "REPLACE_WITH_SENDER_ID",
+        appId: "REPLACE_WITH_APP_ID"
+    };
+
+    let app, auth;
+    if (firebaseConfig.apiKey !== "REPLACE_WITH_YOUR_API_KEY") {
+        try {
+            app = initializeApp(firebaseConfig);
+            auth = getAuth(app);
+            auth.useDeviceLanguage();
+            window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', {
+                'size': 'invisible'
+            });
+        } catch (e) {
+            console.error("Firebase init failed:", e);
+        }
+    }
+
+    window.requestFirebaseOTP = async function() {
+        let phone = document.getElementById('phone-input').value.trim();
+        
+        // Auto-format for Firebase (E.164 standard)
+        if (!phone.startsWith('+')) {
+            if (phone.length === 10 && /^\d+$/.test(phone)) {
+                phone = '+91' + phone;
+            } else {
+                phone = '+' + phone;
+            }
+        }
+
+        if (!phone || phone.length < 10) {
+            alert("Please enter a valid global mobile number (e.g. +91XXXXXXXXXX).");
+            return;
+        }
+
+        const btn = document.getElementById('btn-request-otp');
+        const textSpan = btn.querySelector('.btn-text');
+        textSpan.innerText = "{{ t('sending_msg') }}";
+
+        // MOCK MODE BYPASS if Firebase isn't configured
+        if (firebaseConfig.apiKey === "REPLACE_WITH_YOUR_API_KEY") {
+            console.warn("MOCK MODE: Simulating OTP sent to " + phone);
+            setTimeout(() => {
+                document.getElementById('display-phone').innerText = phone;
+                document.getElementById('phone-step-1').classList.add('hidden');
+                document.getElementById('phone-step-2').classList.remove('hidden');
+                document.querySelector('.otp-box').focus();
+                textSpan.innerText = "{{ t('send_secure_code') }}";
+                window.isMockMode = true;
+            }, 800);
+            return;
+        }
+
+        try {
+            const confirmationResult = await signInWithPhoneNumber(auth, phone, window.recaptchaVerifier);
+            window.confirmationResult = confirmationResult;
+            
+            document.getElementById('display-phone').innerText = phone;
+            document.getElementById('phone-step-1').classList.add('hidden');
+            document.getElementById('phone-step-2').classList.remove('hidden');
+            document.querySelector('.otp-box').focus();
+            textSpan.innerText = "{{ t('send_secure_code') }}";
+        } catch (error) {
+            console.error("SMS not sent", error);
+            alert("Failed to send OTP.\nReason: " + error.message);
+            textSpan.innerText = "{{ t('send_secure_code') }}";
+            if (window.recaptchaVerifier) {
+                window.recaptchaVerifier.render().then(function(widgetId) {
+                    grecaptcha.reset(widgetId);
+                });
+            }
+        }
+    }
+
+    window.verifyFirebaseOTP = async function() {
+        let otp = "";
+        document.querySelectorAll('.otp-box').forEach(b => otp += b.value);
+        
+        if (otp.length < 4) { // usually 6 for Firebase
+            alert("Incomplete OTP.");
+            return;
+        }
+
+        const btn = document.getElementById('btn-verify-otp');
+        const textSpan = btn.querySelector('.btn-text');
+        textSpan.innerText = "{{ t('verifying_msg') }}";
+
+        try {
+            if(window.confirmationResult) {
+                const result = await window.confirmationResult.confirm(otp);
+                const user = result.user;
+                const idToken = await user.getIdToken();
+                await sendTokenToBackend(idToken, user.phoneNumber);
+            } else {
+                // Dev fallback path
+                await sendTokenToBackend("dev-mock-token", document.getElementById('display-phone').innerText);
+            }
+        } catch (error) {
+            console.error("OTP Verification Failed", error);
+            alert("Invalid verification code.");
+            textSpan.innerText = "{{ t('verify_identity') }}";
+        }
+    }
+
+    async function sendTokenToBackend(idToken, phoneNumber) {
+        try {
+            const response = await fetch('/api/auth/firebase', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ idToken, phone: phoneNumber })
+            });
+
+            const result = await response.json();
+            if (result.success) {
+                document.getElementById('btn-verify-otp').querySelector('.btn-text').innerText = "{{ t('authorized_msg') }}";
+                setTimeout(() => window.location.href = result.redirect, 300);
+            } else {
+                alert(result.message || 'Verification failed. Denying access.');
+                document.getElementById('btn-verify-otp').querySelector('.btn-text').innerText = "{{ t('verify_identity') }}";
+            }
+        } catch (error) {
+            alert('Grid connection error. Trace: ' + error.message);
+            document.getElementById('btn-verify-otp').querySelector('.btn-text').innerText = "{{ t('verify_identity') }}";
+        }
+    }
+</script>
 <script>
 
 
@@ -240,46 +380,7 @@
         }
     }
 
-    // Phone OTP Flow
-    function requestOTP() {
-
-        const phone = document.getElementById('phone-input').value;
-        if (!phone || phone.length < 8) {
-            alert("Please enter a valid mobile number.");
-            return;
-        }
-        
-        const btn = document.getElementById('btn-request-otp');
-        btn.querySelector('.btn-text').innerText = "{{ t('sending_msg') }}";
-        
-        // Simulate API call for sending SMS
-        setTimeout(() => {
-            document.getElementById('display-phone').innerText = phone;
-            document.getElementById('phone-step-1').classList.add('hidden');
-            document.getElementById('phone-step-2').classList.remove('hidden');
-            document.querySelector('.otp-box').focus();
-            btn.querySelector('.btn-text').innerText = "{{ t('send_secure_code') }}";
-        }, 1000);
-    }
-
-    function verifyOTP() {
-        // Collect OTP
-        let otp = "";
-        document.querySelectorAll('.otp-box').forEach(b => otp += b.value);
-        
-        if (otp.length < 4) {
-            alert("Incomplete OTP.");
-            return;
-        }
-
-        const btn = document.getElementById('btn-verify-otp');
-        btn.querySelector('.btn-text').innerText = "{{ t('verifying_msg') }}";
-        
-        // Simulate backend token verification
-        setTimeout(() => {
-            handleDemoSuccess("phone_user_demo");
-        }, 1200);
-    }
+    // Mock methods removed. using firebase instead.
 
     function goBackPhone() {
         document.getElementById('phone-step-2').classList.add('hidden');

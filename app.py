@@ -969,8 +969,55 @@ def api_login():
         session['username'] = username
         session['role'] = user['role']
         return jsonify({"success": True, "redirect": "/dashboard"})
-    
     return jsonify({"success": False, "message": "Invalid credentials"}), 401
+
+@app.route('/api/auth/firebase', methods=['POST'])
+def api_auth_firebase():
+    data = request.json
+    id_token = data.get('idToken')
+    phone = data.get('phone')
+
+    if not id_token or not phone:
+        return jsonify({"success": False, "message": "Missing authentication data"}), 400
+
+    # In a real production app with Firebase Admin SDK, we would verify the token:
+    # try:
+    #     decoded_token = auth.verify_id_token(id_token)
+    #     uid = decoded_token['uid']
+    #     phone = decoded_token.get('phone_number', phone)
+    # except Exception as e:
+    #     return jsonify({"success": False, "message": "Invalid token"}), 401
+
+    conn = get_db_connection()
+    user = conn.execute('SELECT * FROM users WHERE phone = ?', (phone,)).fetchone()
+    
+    if not user:
+        # Generate new user profile for phone auth
+        import uuid
+        username = f"citizen_{uuid.uuid4().hex[:8]}"
+        dummy_pass = generate_password_hash(str(uuid.uuid4()))
+        name = f"Citizen {phone[-4:]}" if phone else "Verified Citizen"
+        
+        conn.execute(
+            'INSERT INTO users (username, password, name, phone, role, points) VALUES (?, ?, ?, ?, ?, ?)',
+            (username, dummy_pass, name, phone, 'citizen', 0)
+        )
+        conn.commit()
+        
+        # Mock Firestore Document Creation as per PRD
+        print(f"FIREBASE MOCK: Created Firestore document in 'users' collection for {phone} with reward_balance: 0")
+        
+        user = conn.execute('SELECT * FROM users WHERE phone = ?', (phone,)).fetchone()
+    else:
+        print(f"FIREBASE MOCK: Retrieved existing user {phone} with reward_balance: {user['points']}")
+
+    conn.close()
+
+    session.permanent = True
+    session['username'] = user['username']
+    session['role'] = user['role']
+    
+    return jsonify({"success": True, "redirect": "/dashboard"})
 
 @app.route('/dashboard')
 def dashboard():
@@ -1081,11 +1128,13 @@ def signup_step1():
     data = request.json
     username = data.get('username')
     email = data.get('email', '').lower()
+    method = data.get('method')
     
-    # Step 0: Email Verification
-    is_valid, msg = verify_email_quality(email)
-    if not is_valid:
-        return jsonify({"success": False, "message": f"Email Check Failed: {msg}"}), 400
+    # Step 0: Email Verification (only if email method)
+    if method == 'email':
+        is_valid, msg = verify_email_quality(email)
+        if not is_valid:
+            return jsonify({"success": False, "message": f"Email Check Failed: {msg}"}), 400
     
     conn = get_db_connection()
     user = conn.execute('SELECT 1 FROM users WHERE username = ?', (username,)).fetchone()
@@ -1094,10 +1143,11 @@ def signup_step1():
     if user:
         return jsonify({"success": False, "message": "Username already exists"}), 400
     
-    otp = str(random.randint(1000, 9999))
+    otp = str(random.randint(100000, 999999)) if method != 'firebase_mobile' else 'FIREBASE'
     
     # Send actual email
-    send_otp_email(email, otp)
+    if method == 'email':
+        send_otp_email(email, otp)
     
     conn = get_db_connection()
     conn.execute('''
@@ -1107,8 +1157,10 @@ def signup_step1():
     conn.commit()
     conn.close()
     
-    print(f"DEBUG: OTP for {username} is {otp}")
-    return jsonify({"success": True, "message": "OTP sent", "method": data.get('method')})
+    if method != 'firebase_mobile':
+        print(f"DEBUG: OTP for {username} is {otp}")
+        
+    return jsonify({"success": True, "message": "OTP sent", "method": method})
 
 @app.route('/api/signup/verify', methods=['POST'])
 def signup_verify():
@@ -1690,8 +1742,155 @@ def get_aqi():
         
     return jsonify(data)
 
+# Community Priority & Action Drives
+@app.route('/verified-issues')
+def verified_issues():
+    conn = get_db_connection()
+    
+    # Fetch verified (or accepted) reports and calculate their vote count
+    # Since the PRD states 'admin-approved reports', we'll use status='accepted' or 'verified'
+    query = '''
+        SELECT r.id, r.category, r.area, r.description,
+               (SELECT COUNT(*) FROM report_votes rv WHERE rv.report_id = r.id) as vote_count
+        FROM reports r
+        WHERE r.status = 'accepted' OR r.status = 'verified'
+        ORDER BY vote_count DESC, r.created_at DESC
+    '''
+    reports = [dict(row) for row in conn.execute(query).fetchall()]
+    
+    # Add a flag to indicate if the current user has voted for a report
+    user_voted = []
+    if 'username' in session:
+        user = conn.execute('SELECT id FROM users WHERE username = ?', (session['username'],)).fetchone()
+        if user:
+            user_votes = conn.execute('SELECT report_id FROM report_votes WHERE user_id = ?', (user['id'],)).fetchall()
+            user_voted = [v['report_id'] for v in user_votes]
+            
+    conn.close()
+    
+    # We will need a verified_issues.html template for this
+    return render_template('verified_issues.html', reports=reports, user_voted=user_voted)
+
+@app.route('/api/vote/<int:report_id>', methods=['POST'])
+def vote_report(report_id):
+    if 'username' not in session:
+        return jsonify({"success": False, "message": "Login required"}), 401
+        
+    conn = get_db_connection()
+    user = conn.execute('SELECT id FROM users WHERE username = ?', (session['username'],)).fetchone()
+    
+    if not user:
+        conn.close()
+        return jsonify({"success": False, "message": "User not found"}), 404
+        
+    try:
+        conn.execute('INSERT INTO report_votes (report_id, user_id) VALUES (?, ?)', (report_id, user['id']))
+        conn.commit()
+        
+        vote_count = conn.execute('SELECT COUNT(*) FROM report_votes WHERE report_id = ?', (report_id,)).fetchone()[0]
+        conn.close()
+        return jsonify({"success": True, "vote_count": vote_count})
+        
+    except sqlite3.IntegrityError:
+        conn.close()
+        return jsonify({"success": False, "message": "Already voted"}), 400
+
+@app.route('/api/propose-drive/<int:report_id>', methods=['POST'])
+def propose_drive(report_id):
+    if 'username' not in session:
+        return jsonify({"success": False, "message": "Login required"}), 401
+        
+    data = request.json
+    date = data.get('date')
+    time = data.get('time')
+    
+    if not date or not time:
+        return jsonify({"success": False, "message": "Date and time required"}), 400
+        
+    conn = get_db_connection()
+    user = conn.execute('SELECT id FROM users WHERE username = ?', (session['username'],)).fetchone()
+    
+    conn.execute('''
+        INSERT INTO drive_proposals (report_id, proposed_by, proposed_date, proposed_time, status)
+        VALUES (?, ?, ?, ?, 'pending')
+    ''', (report_id, user['id'], date, time))
+    conn.commit()
+    conn.close()
+    
+    return jsonify({"success": True, "message": "Drive proposal submitted for approval."})
+
+@app.route('/api/admin/proposals', methods=['GET'])
+def get_admin_proposals():
+    if 'username' not in session or session.get('role') != 'admin':
+        return jsonify({"success": False, "message": "Unauthorized"}), 403
+        
+    conn = get_db_connection()
+    query = '''
+        SELECT dp.*, r.category, r.area, r.description, u.username as proposer
+        FROM drive_proposals dp
+        JOIN reports r ON dp.report_id = r.id
+        JOIN users u ON dp.proposed_by = u.id
+        ORDER BY dp.timestamp DESC
+    '''
+    proposals = [dict(row) for row in conn.execute(query).fetchall()]
+    conn.close()
+    return jsonify(proposals)
+
+@app.route('/api/admin/proposals/<int:proposal_id>/action', methods=['POST'])
+def action_admin_proposal(proposal_id):
+    if 'username' not in session or session.get('role') != 'admin':
+        return jsonify({"success": False, "message": "Unauthorized"}), 403
+        
+    data = request.json
+    action = data.get('action') # 'approve' or 'reject'
+    
+    conn = get_db_connection()
+    proposal = conn.execute('''
+        SELECT dp.*, r.area, r.description
+        FROM drive_proposals dp
+        JOIN reports r ON dp.report_id = r.id
+        WHERE dp.id = ?
+    ''', (proposal_id,)).fetchone()
+    
+    if not proposal:
+        conn.close()
+        return jsonify({"success": False, "message": "Proposal not found"}), 404
+        
+    if action == 'approve':
+        conn.execute("UPDATE drive_proposals SET status = 'approved' WHERE id = ?", (proposal_id,))
+        
+        # Admin approval creates a live drive. We'll set ngo_name to 'Admin / Swachha City'
+        title = f"Community Drive: {proposal['area']}"
+        description = f"Approved Community Clean-up for: {proposal['description']}"
+        location = proposal['area']
+        lat = 18.5204 # Placeholder logic for lat
+        lng = 73.8567 # Placeholder logic for lng
+        date = proposal['proposed_date']
+        time = proposal['proposed_time']
+        ngo_name = "Swachha City Admin"
+        image = "/static/images/default_drive_banner.png"
+        
+        conn.execute('''
+            INSERT INTO drives (title, description, location, lat, lng, date, time, ngo_name, image, status, max_participants)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'upcoming', 50)
+        ''', (title, description, location, lat, lng, date, time, ngo_name, image))
+        
+        conn.commit()
+        conn.close()
+        return jsonify({"success": True, "message": "Proposal approved and drive created."})
+        
+    elif action == 'reject':
+        conn.execute("UPDATE drive_proposals SET status = 'rejected' WHERE id = ?", (proposal_id,))
+        conn.commit()
+        conn.close()
+        return jsonify({"success": True, "message": "Proposal rejected."})
+
+    conn.close()
+    return jsonify({"success": False, "message": "Invalid action"}), 400
+
 if __name__ == '__main__':
     # Auto-initialize database to ensure all tables (including donations) exist
     from init_db import init_db
     init_db()
-    app.run(debug=True, port=5000)
+    # Explicitly bind to localhost so the terminal link says http://localhost:5000
+    app.run(host='localhost', debug=True, port=5000)

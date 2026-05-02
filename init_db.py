@@ -115,6 +115,33 @@ def init_db():
     )
     ''')
 
+    # Create Report Votes Table (for Priority Voting)
+    cursor.execute('''
+    CREATE TABLE IF NOT EXISTS report_votes (
+        report_id INTEGER,
+        user_id INTEGER,
+        timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (report_id) REFERENCES reports (id),
+        FOREIGN KEY (user_id) REFERENCES users (id),
+        PRIMARY KEY (report_id, user_id)
+    )
+    ''')
+
+    # Create Drive Proposals Table
+    cursor.execute('''
+    CREATE TABLE IF NOT EXISTS drive_proposals (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        report_id INTEGER,
+        proposed_by INTEGER,
+        proposed_date TEXT NOT NULL,
+        proposed_time TEXT NOT NULL,
+        status TEXT DEFAULT 'pending',
+        timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (report_id) REFERENCES reports (id),
+        FOREIGN KEY (proposed_by) REFERENCES users (id)
+    )
+    ''')
+
     # Seed Initial Data
     # 1. Users
     users = [

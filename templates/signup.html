@@ -143,7 +143,8 @@
                     <div class="pt-6">
                         <p class="text-[10px] uppercase font-black tracking-widest text-sw-primary mb-4 text-center">{{ t('verify_via') }}</p>
                         <div class="flex gap-4">
-                            <button onclick="submitStep1('mobile')" class="flex-1 py-4 bg-sw-background hover:bg-sw-primary hover:text-white rounded-2xl font-bold transition-all border border-sw-border">{{ t('mobile_sms') }}</button>
+                            <div id="recaptcha-container-signup"></div>
+                            <button id="btn-mobile-sms" onclick="submitStep1('firebase_mobile')" class="flex-1 py-4 bg-sw-background hover:bg-sw-primary hover:text-white rounded-2xl font-bold transition-all border border-sw-border">{{ t('mobile_sms') }}</button>
                             <button onclick="submitStep1('email')" class="flex-1 py-4 bg-sw-background hover:bg-sw-primary hover:text-white rounded-2xl font-bold transition-all border border-sw-border">{{ t('email_otp') }}</button>
                         </div>
                     </div>
@@ -159,7 +160,7 @@
 
                 <div class="space-y-8">
                     <div class="flex justify-center gap-4">
-                        <input type="text" maxlength="4" id="otp-input" placeholder="0000" class="w-40 text-center text-4xl bg-sw-background border border-sw-border rounded-2xl py-6 font-black tracking-[0.5em] text-sw-text-primary focus:border-sw-primary outline-none transition-all">
+                        <input type="text" maxlength="6" id="otp-input" placeholder="000000" class="w-64 text-center text-4xl bg-sw-background border border-sw-border rounded-2xl py-6 font-black tracking-[0.3em] text-sw-text-primary focus:border-sw-primary outline-none transition-all">
                     </div>
                     
                     <button onclick="submitStep2()" class="w-full py-6 bg-sw-primary text-white rounded-2xl font-black uppercase tracking-widest hover:scale-105 transition-all shadow-xl shadow-sw-primary/20">{{ t('verify_identity') }}</button>
@@ -201,8 +202,87 @@
 {% endblock %}
 
 {% block scripts %}
+<!-- Firebase App (the core Firebase SDK) -->
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-app.js";
+    import { getAuth, RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-auth.js";
+
+    // MOCK MODE TRIGGERED
+    const firebaseConfig = {
+        apiKey: "REPLACE_WITH_YOUR_API_KEY",
+        authDomain: "swachhacity.firebaseapp.com",
+        projectId: "swachhacity",
+        storageBucket: "swachhacity.appspot.com",
+        messagingSenderId: "REPLACE_WITH_SENDER_ID",
+        appId: "REPLACE_WITH_APP_ID"
+    };
+
+    let app, auth;
+    if (firebaseConfig.apiKey !== "REPLACE_WITH_YOUR_API_KEY") {
+        try {
+            app = initializeApp(firebaseConfig);
+            auth = getAuth(app);
+            auth.useDeviceLanguage();
+
+            window.recaptchaVerifierSignup = new RecaptchaVerifier(auth, 'recaptcha-container-signup', {
+                'size': 'invisible'
+            });
+        } catch (e) {
+            console.error("Firebase init failed:", e);
+        }
+    }
+
+    window.triggerFirebaseSignup = async function(phoneStr) {
+        let phone = phoneStr.trim();
+        // Auto-format for Firebase (E.164 standard)
+        if (!phone.startsWith('+')) {
+            if (phone.length === 10 && /^\d+$/.test(phone)) {
+                phone = '+91' + phone;
+            } else {
+                phone = '+' + phone;
+            }
+        }
+
+        if (firebaseConfig.apiKey === "REPLACE_WITH_YOUR_API_KEY") {
+            console.warn("MOCK MODE: Simulating OTP sent to " + phone);
+            setTimeout(() => {
+                document.getElementById('verification-msg').innerText = `{{ t('otp_sent_to_msg') }} mobile.`;
+                transitionStep(1, 2);
+                window.isMockMode = true;
+            }, 800);
+            return;
+        }
+
+        try {
+            const confirmationResult = await signInWithPhoneNumber(auth, phone, window.recaptchaVerifierSignup);
+            window.confirmationResult = confirmationResult;
+            document.getElementById('verification-msg').innerText = `{{ t('otp_sent_to_msg') }} mobile.`;
+            transitionStep(1, 2);
+        } catch (error) {
+            console.error("SMS not sent", error);
+            alert("Failed to send OTP.\nReason: " + error.message);
+            if (window.recaptchaVerifierSignup) {
+                window.recaptchaVerifierSignup.render().then(function(widgetId) {
+                    grecaptcha.reset(widgetId);
+                });
+            }
+        }
+    }
+
+    window.verifyFirebaseOTP = async function(otp) {
+        if (window.isMockMode) return true;
+        try {
+            const result = await window.confirmationResult.confirm(otp);
+            return true;
+        } catch (error) {
+            console.error("OTP Verification Failed", error);
+            return false;
+        }
+    }
+</script>
 <script>
     let signupUser = "";
+    let signupMethod = "";
     
     function submitStep1(method) {
         // Validate Terms & Conditions
@@ -237,16 +317,32 @@
         }).then(res => res.json())
           .then(res => {
               if (res.success) {
-                  document.getElementById('verification-msg').innerText = `{{ t('otp_sent_to_msg') }} ${method}.`;
-                  transitionStep(1, 2);
+                  signupMethod = method;
+                  if (method === 'firebase_mobile') {
+                      window.triggerFirebaseSignup(data.mobile);
+                  } else {
+                      document.getElementById('verification-msg').innerText = `{{ t('otp_sent_to_msg') }} ${method}.`;
+                      transitionStep(1, 2);
+                  }
               } else {
                   alert(res.message);
               }
           });
     }
 
-    function submitStep2() {
+    async function submitStep2() {
         const otp = document.getElementById('otp-input').value;
+        
+        if (signupMethod === 'firebase_mobile') {
+            const isVerified = await window.verifyFirebaseOTP(otp);
+            if (isVerified) {
+                transitionStep(2, 3);
+            } else {
+                alert("Invalid OTP.");
+            }
+            return;
+        }
+
         fetch('/api/signup/verify', {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
@@ -283,7 +379,6 @@
         const toEl = document.getElementById(`step-${to}`);
         fromEl.classList.add('hidden');
         toEl.classList.remove('hidden');
-    }
 
         // Update dots
         document.getElementById(`step-dot-${to}`).classList.remove('bg-sw-border');

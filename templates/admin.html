@@ -24,10 +24,11 @@
         </div>
 
         <!-- Dashboard Tabs -->
-        <div class="flex gap-4 mb-12 bg-white/50 backdrop-blur-md p-3 rounded-[35px] border border-sw-border max-w-2xl" data-aos="fade-up">
-            <button onclick="switchAdminTab('under_review')" id="tab-under_review" class="flex-1 py-4 bg-sw-highlight text-sw-background rounded-[25px] text-xs font-black uppercase tracking-widest transition-all">Under Review</button>
+        <div class="flex gap-4 mb-12 bg-white/50 backdrop-blur-md p-3 rounded-[35px] border border-sw-border max-w-4xl" data-aos="fade-up">
+            <button onclick="switchAdminTab('under_review')" id="tab-under_review" class="flex-1 py-4 bg-sw-highlight text-sw-background rounded-[25px] text-xs font-black uppercase tracking-widest transition-all shadow-lg">Under Review</button>
             <button onclick="switchAdminTab('accepted')" id="tab-accepted" class="flex-1 py-4 text-sw-teal hover:bg-sw-highlight/10 rounded-[25px] text-xs font-black uppercase tracking-widest transition-all">Active Ops</button>
             <button onclick="switchAdminTab('solved')" id="tab-solved" class="flex-1 py-4 text-sw-teal hover:bg-sw-highlight/10 rounded-[25px] text-xs font-black uppercase tracking-widest transition-all">Resolved</button>
+            <button onclick="switchAdminTab('proposals')" id="tab-proposals" class="flex-1 py-4 text-sw-teal hover:bg-sw-highlight/10 rounded-[25px] text-xs font-black uppercase tracking-widest transition-all">Proposals</button>
         </div>
 
         <!-- Reports Grid -->
@@ -85,10 +86,12 @@
 {% block scripts %}
 <script>
     let allReports = [];
+    let allProposals = [];
     let currentTab = 'under_review';
 
     document.addEventListener('DOMContentLoaded', () => {
         fetchAdminReports();
+        fetchAdminProposals();
     });
 
     async function fetchAdminReports() {
@@ -106,10 +109,24 @@
         }
     }
 
+    async function fetchAdminProposals() {
+        try {
+            const response = await fetch('/api/admin/proposals');
+            const data = await response.json();
+            if (response.ok) {
+                allProposals = data;
+            } else {
+                console.error("Failed to fetch proposals:", data.message);
+            }
+        } catch (error) {
+            console.error("Proposals sync failed:", error);
+        }
+    }
+
     function switchAdminTab(tab) {
         currentTab = tab;
         // Update UI
-        ['under_review', 'accepted', 'solved'].forEach(t => {
+        ['under_review', 'accepted', 'solved', 'proposals'].forEach(t => {
             const btn = document.getElementById(`tab-${t}`);
             if (t === tab) {
                 btn.className = "flex-1 py-4 bg-sw-highlight text-sw-background rounded-[25px] text-xs font-black uppercase tracking-widest transition-all shadow-lg";
@@ -122,6 +139,12 @@
 
     function renderReports() {
         const container = document.getElementById('reports-container');
+        
+        if (currentTab === 'proposals') {
+            renderProposals(container);
+            return;
+        }
+
         const filtered = allReports.filter(r => r.status === currentTab || (currentTab === 'solved' && r.status === 'rejected'));
         
         if (filtered.length === 0) {
@@ -161,6 +184,85 @@
                 </div>
             </div>
         `).join('');
+    }
+
+    function renderProposals(container) {
+        if (allProposals.length === 0) {
+            container.innerHTML = `
+                <div class="col-span-full py-40 flex flex-col items-center justify-center opacity-30">
+                    <p class="text-6xl mb-6">🗓️</p>
+                    <p class="text-sm font-black uppercase tracking-[0.3em]">No pending drive proposals.</p>
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = allProposals.map(p => `
+            <div class="glass p-10 rounded-[45px] group hover:border-sw-highlight transition-all duration-500 flex flex-col justify-between" data-aos="zoom-in">
+                <div>
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <span class="px-4 py-1 bg-[#94A3B8]/20 text-[#94A3B8] rounded-full text-[9px] font-black uppercase tracking-widest mb-3 inline-block">Drive Proposal</span>
+                            <h4 class="text-2xl font-black text-sw-teal">#PROP-${p.id}</h4>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-[9px] font-black opacity-30 uppercase tracking-widest mb-1">Proposed By</p>
+                            <p class="text-xs font-bold text-sw-teal">@${p.proposer}</p>
+                        </div>
+                    </div>
+                    <div class="mb-6">
+                        <p class="text-[10px] font-black uppercase tracking-widest opacity-40 mb-1">Target Area</p>
+                        <p class="text-sw-teal font-medium">${p.area}</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 mb-8 bg-sw-background/30 p-4 rounded-2xl">
+                        <div>
+                            <p class="text-[9px] font-black uppercase tracking-widest opacity-40 mb-1">Date</p>
+                            <p class="text-sw-teal font-bold">${p.proposed_date}</p>
+                        </div>
+                        <div>
+                            <p class="text-[9px] font-black uppercase tracking-widest opacity-40 mb-1">Time</p>
+                            <p class="text-sw-teal font-bold">${p.proposed_time}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex gap-4 pt-8 border-t border-sw-border/50">
+                    ${p.status === 'pending' ? `
+                        <button onclick="handleProposalAction(${p.id}, 'reject')" class="flex-1 py-3 text-[10px] bg-red-50 text-red-500 rounded-xl font-black uppercase tracking-widest hover:bg-red-500 hover:text-white transition-all">Reject</button>
+                        <button onclick="handleProposalAction(${p.id}, 'approve')" class="flex-2 py-3 text-[10px] bg-sw-highlight text-sw-background rounded-xl font-black uppercase tracking-widest hover:scale-[1.02] transition-all">Approve & Launch</button>
+                    ` : `
+                        <p class="text-[10px] font-black uppercase tracking-widest opacity-50 w-full text-center py-3">${p.status}</p>
+                    `}
+                </div>
+            </div>
+        `).join('');
+    }
+
+    async function handleProposalAction(id, action) {
+        const btn = event.target;
+        const originalText = btn.innerText;
+        btn.innerText = "Transmitting...";
+        btn.disabled = true;
+
+        try {
+            const response = await fetch(`/api/admin/proposals/${id}/action`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: action })
+            });
+            const d = await response.json();
+            if (d.success) {
+                alert("Operation successful: " + d.message);
+                fetchAdminProposals().then(renderReports); // Reload proposals and re-render
+            } else {
+                alert("Action Failed: " + d.message);
+            }
+        } catch (e) {
+            console.error("Action transmission error:", e);
+            alert("Connection error");
+        } finally {
+            btn.innerText = originalText;
+            btn.disabled = false;
+        }
     }
 
     function getStatusColor(status) {

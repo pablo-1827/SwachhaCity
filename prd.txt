@@ -1,49 +1,45 @@
 
-## PRD: SwachhaCity User Feedback Feature
 
 ### 1. Objective
-To provide a direct communication channel within the **Settings** menu where users can submit qualitative feedback. This helps the development team identify UI bugs (like the previous clashing issues) and gather feature requests to improve the Pune urban ecosystem.
+[cite_start]To move SwachhaCity from a simple reporting tool to an **actionable community ecosystem**. [cite: 600] This feature aims to:
+* [cite_start]**Prioritize high-impact issues** through crowdsourced voting. [cite: 611]
+* **Protect user privacy** by displaying only issue data on public pages.
+* [cite_start]**Empower citizens** to organize community-led drives with administrative oversight. [cite: 650, 675]
 
 ---
 
 ### 2. Visual & Functional Specifications
-This feature must be implemented by **Member 2 (Frontend/UX)** as a new sub-page within the Single-Pane Settings stack.
 
-| Element | Requirement | Specification |
+[cite_start]These requirements must be implemented by **Member 2 (Frontend/UX)** and **Member 1 (Backend)** to ensure a stable, logic-driven workflow. [cite: 677, 678]
+
+| Element | Requirement | Technical Specification |
 | :--- | :--- | :--- |
-| **Menu Entry** | New List Item | Labelled **"Feedback & Support"** with a comment icon (💬), placed below "Privacy". |
-| **Input Type** | Category Dropdown | Options: Bug Report, Feature Suggestion, General Praise, Other. |
-| **Feedback Area** | Multi-line Text Box | Minimum 200-character limit; placeholder: "How can we make Pune cleaner?" |
-| **Submit Button** | Primary Action | Labeled **"Submit Feedback"** using the Neo-Mint (#00D084) color. |
+| **Verified Issues Page** | A dedicated view for admin-approved reports. | **Display Logic:** Only show "Intelligence Description," "Category," and "GPS Area." [cite_start]**Privacy:** Strictly hide all user profile data (Name, UUID). [cite: 195, 408] |
+| **Priority Voting** | A "Like" or "Support" button on each verified issue. | [cite_start]**Backend Logic:** Issues with the highest "Support" count move to the top of the "Community Priority" list. [cite: 610] |
+| **Action Drive Proposal** | A button on the issue card: "Initiate Community Drive." | **Form Requirement:** User submits a proposed date and time. [cite_start]This triggers a "Pending Approval" state for the Admin. [cite: 634, 650] |
+| **Admin Authorization** | An oversight dashboard for city officials. | **Function:** Admin reviews drive proposals to verify if they are "Genuine." [cite_start]Approval triggers a live alert in the "Swachha-News" feed. [cite: 631, 634] |
 
 ---
 
 ### 3. UI Implementation Strategy
 
-#### A. Integration with Single-Pane Logic
-* **View Replacement**: Clicking "Feedback & Support" must fully replace the main Settings list. It should not overlap or layer on top of existing panels.
-* **Back Navigation**: A **Back Arrow (←)** must be present in the header to return the user to the main Settings menu.
-
-#### B. Responsive Mobile Layout
-* **Input Scaling**: The text area must use `width: 100%` with a `max-width` constraint to ensure it stays within the mobile viewport boundaries.
-* **Keyboard Handling**: Ensure the "Submit" button remains accessible or scrolls into view when the mobile on-screen keyboard is active.
-
-#### C. Submission State
-* **Success Message**: Upon successful submission, replace the form with a simple "Thank you! Your feedback helps us build a cleaner city" message and a button to return to Settings.
+* [cite_start]**Anonymous Community Feed:** Use **Vertical Stacking** for the verified issues list. [cite: 379] [cite_start]Each card should focus on the waste impact rather than the reporter's identity. [cite: 430]
+* [cite_start]**Visual Hierarchy:** The "Support" (Vote) button should use the **Neo-Mint (#00D084)** color, while the "Initiate Drive" button should be a secondary **Slate Gray (#94A3B8)** until approved. [cite: 248, 499]
+* [cite_start]**Real-time Interaction:** Use **Firebase Cloud Messaging** or WebSockets to update the vote count instantly without requiring a page refresh. [cite: 615, 634]
 
 ---
 
-### 4. Technical Constraints (Strictly Maintained)
-To ensure the main logic and branding remain undisturbed:
-1.  **Logic Preservation**: The submission must trigger a light-weight POST request to the feedback collection endpoint without reloading the entire app.
-2.  **Content Integrity**: Keep the tone professional yet community-focused, aligning with the SwachhaCity mission.
-3.  **Visual Identity**: Maintain the **"Crystal Vitality"** light theme. Use standard form styling (rounded corners, subtle borders) consistent with the "Profile" and "Account" pages.
+### 4. Constraint Checklist (Strictly Maintained)
+
+[cite_start]To ensure current app stability is not disturbed: [cite: 193, 251]
+1.  [cite_start]**Privacy Integrity:** The transition from the "Reporting" stage to the "Public Priority" stage must strip all **UUIDs** and personal identifiers. [cite: 195]
+2.  [cite_start]**Logic Preservation:** The "Support" (voting) logic must not interfere with the existing **Swachh-Coin** reward triggers for the original reporter. [cite: 441, 532]
+3.  [cite_start]**Admin Sovereignty:** No community drive can be "Live" or visible to other users without an explicit **Success boolean** from the Admin dashboard. [cite: 460]
 
 ---
 
 ### 5. Expected Outcomes
-* **User Engagement**: Citizens feel heard and involved in the app's evolution.
-* **Bug Tracking**: Rapid identification of layout or performance issues on specific mobile devices.
-* **Professional Standards**: Aligns SwachhaCity with modern app standards by providing a dedicated support/feedback loop.
+* [cite_start]**Data-Driven Cleaning:** City officials can prioritize wards based on "Citizen Demand" rather than just fixed routes. [cite: 588, 608]
+* [cite_start]**Civic Engagement:** Increased **Daily Active Users (DAU)** as citizens return to check the status of their neighborhood drives. [cite: 465]
+* [cite_start]**Enterprise-Grade Utility:** The app functions as a sophisticated bridge between community action and official government oversight. [cite: 513, 581]
 
-**Would you like the specific API schema for how this feedback should be sent to the backend?**
