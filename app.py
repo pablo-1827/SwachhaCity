@@ -1,5 +1,11 @@
 from flask import Flask, render_template, jsonify, request, session, redirect, url_for
 import random
+try:
+    import psycopg
+    import psycopg.rows
+except ImportError:
+    psycopg = None
+
 import sqlite3
 import os
 from datetime import datetime, timedelta
@@ -12,6 +18,10 @@ from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__, template_folder='templates', static_folder='static')
 app.secret_key = 'swachha-city-premium-secret-123'
+
+# Supabase Auth Configuration
+SUPABASE_URL = os.environ.get('SUPABASE_URL', '')
+SUPABASE_ANON_KEY = os.environ.get('SUPABASE_ANON_KEY', '')
 
 # Absolute path for the database
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -863,10 +873,120 @@ def set_language(lang_code):
         session['lang'] = lang_code
     return redirect(request.referrer or url_for('home'))
 
+class PostgresConnectionWrapper:
+    """Wrapper for psycopg connection to mimic sqlite3 connection behavior for Flask app."""
+    def __init__(self, pg_conn):
+        self.pg_conn = pg_conn
+
+    def cursor(self):
+        return PostgresCursorWrapper(self.pg_conn.cursor(), self.pg_conn)
+
+    def execute(self, sql, parameters=None):
+        cursor = self.cursor()
+        return cursor.execute(sql, parameters)
+
+    def commit(self):
+        self.pg_conn.commit()
+
+    def rollback(self):
+        self.pg_conn.rollback()
+
+    def close(self):
+        self.pg_conn.close()
+
+class PostgresCursorWrapper:
+    def __init__(self, pg_cursor, pg_conn):
+        self.pg_cursor = pg_cursor
+        self.pg_conn = pg_conn
+        self.lastrowid = None
+
+    def execute(self, sql, parameters=None):
+        # 1. Translate INSERT OR REPLACE into PostgreSQL ON CONFLICT UPSERT
+        if "INSERT OR REPLACE INTO pending_registrations" in sql:
+            sql = """
+                INSERT INTO pending_registrations (username, name, mobile, email, role, otp)
+                VALUES (%s, %s, %s, %s, %s, %s)
+                ON CONFLICT (username) DO UPDATE SET
+                    name = EXCLUDED.name,
+                    mobile = EXCLUDED.mobile,
+                    email = EXCLUDED.email,
+                    role = EXCLUDED.role,
+                    otp = EXCLUDED.otp,
+                    created_at = CURRENT_TIMESTAMP
+            """
+        
+        # 2. Handle INSERT queries that need lastrowid / RETURNING id
+        is_insert = sql.strip().upper().startswith("INSERT")
+        needs_returning = is_insert and ("INTO drives" in sql or "INTO reports" in sql) and "RETURNING" not in sql.upper()
+        
+        if needs_returning:
+            sql = sql.rstrip().rstrip(';') + " RETURNING id"
+
+        # 3. Convert sqlite ? placeholders to psycopg %s placeholders safely
+        sql = self._convert_placeholders(sql)
+
+        if parameters is not None:
+            self.pg_cursor.execute(sql, parameters)
+        else:
+            self.pg_cursor.execute(sql)
+
+        if needs_returning:
+            row = self.pg_cursor.fetchone()
+            if row:
+                if isinstance(row, dict):
+                    self.lastrowid = row.get('id')
+                else:
+                    self.lastrowid = row[0]
+
+        return self
+
+    def executemany(self, sql, seq_of_parameters):
+        sql = self._convert_placeholders(sql)
+        self.pg_cursor.executemany(sql, seq_of_parameters)
+        return self
+
+    def fetchone(self):
+        return self.pg_cursor.fetchone()
+
+    def fetchall(self):
+        return self.pg_cursor.fetchall()
+
+    def _convert_placeholders(self, sql):
+        parts = []
+        in_quote = False
+        quote_char = ''
+        i = 0
+        while i < len(sql):
+            char = sql[i]
+            if not in_quote and char in ('\'', '"'):
+                in_quote = True
+                quote_char = char
+                parts.append(char)
+            elif in_quote and char == quote_char:
+                if i > 0 and sql[i-1] == '\\':
+                    parts.append(char)
+                else:
+                    in_quote = False
+                    parts.append(char)
+            elif not in_quote and char == '?':
+                parts.append('%s')
+            else:
+                parts.append(char)
+            i += 1
+        return "".join(parts)
 def get_db_connection():
+    database_url = os.environ.get('DATABASE_URL')
+    if database_url and psycopg:
+        try:
+            pg_conn = psycopg.connect(database_url, row_factory=psycopg.rows.dict_row)
+            return PostgresConnectionWrapper(pg_conn)
+        except Exception as e:
+            print(f"WARNING: Failed to connect to Supabase PostgreSQL, falling back to SQLite: {e}")
+    
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
     return conn
+
 
 def is_drive_ended(drive_date, drive_time, db_status=None):
     """Checks if more than 48 hours have passed OR if manually completed."""
@@ -1087,6 +1207,203 @@ def api_settings_password():
     conn = get_db_connection()
     user = conn.execute('SELECT * FROM users WHERE username = ?', (session['username'],)).fetchone()
     
+# --- Supabase Email OTP Authentication Routes ---
+
+@app.route('/api/auth/supabase-send-otp', methods=['POST'])
+def supabase_send_otp():
+    data = request.json or {}
+    email = data.get('email', '').strip().lower()
+    if not email or '@' not in email:
+        return jsonify({"success": False, "message": "Valid email required"}), 400
+
+    if not SUPABASE_URL or not SUPABASE_ANON_KEY:
+        return jsonify({"success": False, "message": "Supabase Auth is not configured on this server."}), 500
+
+    headers = {
+        "apikey": SUPABASE_ANON_KEY,
+        "Content-Type": "application/json"
+    }
+    payload = {
+        "email": email,
+        "data": {}
+    }
+
+    try:
+        url = f"{SUPABASE_URL.rstrip('/')}/auth/v1/otp"
+        response = requests.post(url, headers=headers, json=payload, timeout=15)
+        res_data = response.json()
+
+        if response.status_code in (200, 201):
+            return jsonify({"success": True, "message": "OTP sent successfully to your email."})
+        else:
+            msg = res_data.get('msg') or res_data.get('message') or 'Failed to send OTP via Supabase'
+            return jsonify({"success": False, "message": msg}), 400
+    except Exception as e:
+        print(f"Supabase send OTP error: {e}")
+        return jsonify({"success": False, "message": "Connection error communicating with Supabase Auth."}), 500
+    # Dynamically select redirect URL based on request environment
+    host = request.host
+    if 'swachha-city.vercel.app' in host or request.headers.get('X-Forwarded-Proto') == 'https':
+        redirect_to = "https://swachha-city.vercel.app/auth/callback"
+    else:
+        redirect_to = "http://127.0.0.1:5000/auth/callback"
+
+    payload = {
+        "email": email,
+        "data": {},
+        "options": {
+            "email_redirect_to": redirect_to
+        }
+    }
+
+    # Optional rate limiting / resend cooldown check in session can be added if needed
+
+
+
+@app.route('/api/auth/supabase-verify-otp', methods=['POST'])
+def supabase_verify_otp():
+    data = request.json or {}
+    email = data.get('email', '').strip().lower()
+    token = data.get('token', '').strip()
+
+    if not email or not token or len(token) != 6:
+        return jsonify({"success": False, "message": "Valid email and 6-digit OTP required"}), 400
+
+    if not SUPABASE_URL or not SUPABASE_ANON_KEY:
+        return jsonify({"success": False, "message": "Supabase Auth is not configured on this server."}), 500
+
+    headers = {
+        "apikey": SUPABASE_ANON_KEY,
+        "Content-Type": "application/json"
+    }
+    payload = {
+        "email": email,
+        "token": token,
+        "type": "email"
+    }
+
+    try:
+        url = f"{SUPABASE_URL.rstrip('/')}/auth/v1/verify"
+        response = requests.post(url, headers=headers, json=payload, timeout=15)
+        res_data = response.json()
+
+        if response.status_code in (200, 201) and 'access_token' in res_data:
+            access_token = res_data['access_token']
+            user_info = res_data.get('user', {})
+            user_id_sb = user_info.get('id')
+
+            # Link or create user profile in EcoNova PostgreSQL / SQLite users table
+            conn = get_db_connection()
+            user = conn.execute('SELECT * FROM users WHERE email = ?', (email,)).fetchone()
+            
+            if not user:
+                # Create default user profile for verified email
+                username = email.split('@')[0]
+                # Ensure unique username
+                base_uname = username
+                counter = 1
+                while conn.execute('SELECT 1 FROM users WHERE username = ?', (username,)).fetchone():
+                    username = f"{base_uname}{counter}"
+                    counter += 1
+
+                name = user_info.get('user_metadata', {}).get('name') or username.capitalize()
+                dummy_pass = generate_password_hash(str(uuid.uuid4()))
+                
+                try:
+                    conn.execute(
+                        'INSERT INTO users (username, password, name, email, role, points) VALUES (?, ?, ?, ?, ?, ?)',
+                        (username, dummy_pass, name, email, 'citizen', 0)
+                    )
+                    conn.commit()
+                    user = conn.execute('SELECT * FROM users WHERE email = ?', (email,)).fetchone()
+                except Exception as db_err:
+                    print(f"Error creating user profile after Supabase verification: {db_err}")
+            
+            conn.close()
+
+            if user:
+                session['username'] = user['username']
+                session['role'] = user['role']
+                session['name'] = user['name']
+                return jsonify({
+                    "success": True, 
+                    "message": "Authentication successful",
+                    "redirect": url_for('admin_dashboard') if user['role'] == 'admin' else url_for('dashboard')
+                })
+        else:
+            msg = res_data.get('msg') or res_data.get('message') or 'Invalid or expired OTP'
+            return jsonify({"success": False, "message": msg}), 400
+    except Exception as e:
+        print(f"Supabase verify OTP error: {e}")
+        return jsonify({"success": False, "message": "Connection error verifying OTP with Supabase."}), 500
+
+
+@app.route('/auth/callback', methods=['GET', 'POST'])
+def auth_callback():
+    """Handles Supabase Auth PKCE / Magic Link callback."""
+    return render_template('auth_callback.html')
+
+@app.route('/api/auth/supabase-token-login', methods=['POST'])
+def supabase_token_login():
+    data = request.json or {}
+    access_token = data.get('access_token')
+    if not access_token:
+        return jsonify({"success": False, "message": "Access token required"}), 400
+
+    if not SUPABASE_URL or not SUPABASE_ANON_KEY:
+        return jsonify({"success": False, "message": "Supabase not configured"}), 500
+
+    headers = {
+        "apikey": SUPABASE_ANON_KEY,
+        "Authorization": f"Bearer {access_token}"
+    }
+
+    try:
+        url = f"{SUPABASE_URL.rstrip('/')}/auth/v1/user"
+        response = requests.get(url, headers=headers, timeout=10)
+        res_data = response.json()
+
+        if response.status_code == 200 and 'email' in res_data:
+            email = res_data['email'].lower()
+            conn = get_db_connection()
+            user = conn.execute('SELECT * FROM users WHERE email = ?', (email,)).fetchone()
+            
+            if not user:
+                username = email.split('@')[0]
+                base_uname = username
+                counter = 1
+                while conn.execute('SELECT 1 FROM users WHERE username = ?', (username,)).fetchone():
+                    username = f"{base_uname}{counter}"
+                    counter += 1
+
+                name = res_data.get('user_metadata', {}).get('name') or username.capitalize()
+                dummy_pass = generate_password_hash(str(uuid.uuid4()))
+                
+                try:
+                    conn.execute(
+                        'INSERT INTO users (username, password, name, email, role, points) VALUES (?, ?, ?, ?, ?, ?)',
+                        (username, dummy_pass, name, email, 'citizen', 0)
+                    )
+                    conn.commit()
+                    user = conn.execute('SELECT * FROM users WHERE email = ?', (email,)).fetchone()
+                except Exception as db_err:
+                    print(f"Error creating user profile in token login: {db_err}")
+            
+            conn.close()
+
+            if user:
+                session['username'] = user['username']
+                session['role'] = user['role']
+                session['name'] = user['name']
+                return jsonify({
+                    "success": True, 
+                    "redirect": url_for('admin_dashboard') if user['role'] == 'admin' else url_for('dashboard')
+                })
+        return jsonify({"success": False, "message": "Invalid token or user not found"}), 400
+    except Exception as e:
+        print(f"Token login error: {e}")
+        return jsonify({"success": False, "message": "Authentication error"}), 500
+
     if not user or not check_password_hash(user['password'], current_password):
         conn.close()
         return jsonify({"success": False, "message": "Current password is incorrect"}), 400
@@ -1424,7 +1741,7 @@ def api_join_drive():
         
         success = True
         message = "Successfully joined the drive!"
-    except sqlite3.IntegrityError:
+    except (sqlite3.IntegrityError, psycopg.IntegrityError):
         success = False
         message = "Already joined"
     
@@ -1791,7 +2108,7 @@ def vote_report(report_id):
         conn.close()
         return jsonify({"success": True, "vote_count": vote_count})
         
-    except sqlite3.IntegrityError:
+    except (sqlite3.IntegrityError, psycopg.IntegrityError):
         conn.close()
         return jsonify({"success": False, "message": "Already voted"}), 400
 

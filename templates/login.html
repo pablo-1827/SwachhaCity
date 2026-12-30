@@ -101,7 +101,8 @@
 
         <!-- Login Tabs -->
         <div class="flex gap-2 mb-8 bg-sw-background p-2 rounded-2xl border border-sw-border">
-            <button onclick="switchTab('email')" id="tab-email" class="flex-1 py-3 bg-sw-primary text-white rounded-xl text-xs font-black uppercase tracking-widest transition-all shadow-md">{{ t('email_tab') }}</button>
+            <button onclick="switchTab('email')" id="tab-email" class="flex-1 py-3 bg-sw-primary text-white rounded-xl text-xs font-black uppercase tracking-widest transition-all shadow-md">Password</button>
+            <button onclick="switchTab('otp')" id="tab-otp" class="flex-1 py-3 text-sw-text-secondary hover:text-sw-primary rounded-xl text-xs font-black uppercase tracking-widest transition-all">Email OTP</button>
             <button onclick="switchTab('phone')" id="tab-phone" class="flex-1 py-3 text-sw-text-secondary hover:text-sw-primary rounded-xl text-xs font-black uppercase tracking-widest transition-all">{{ t('mobile_tab') }}</button>
         </div>
 
@@ -129,6 +130,37 @@
                 <span class="btn-text">{{ t('authenticate') }}</span>
             </button>
         </form>
+        <!-- Supabase Email OTP Login Form -->
+        <div id="otp-login-form" class="tab-content space-y-6">
+            <!-- Step 1: Enter Email -->
+            <div id="otp-step-1" class="space-y-6">
+                <p class="text-sw-text-secondary text-xs text-center px-4">Enter your registered email to receive a secure Supabase authentication code.</p>
+                <div class="input-group">
+                    <input type="email" id="supabase-email-input" class="input-field" placeholder=" " required>
+                    <label for="supabase-email-input" class="input-label">Email Address</label>
+                </div>
+                <button type="button" onclick="requestSupabaseOTP()" id="btn-request-supabase-otp" class="w-full py-6 bg-sw-background border border-sw-border text-sw-text-primary rounded-2xl font-black uppercase tracking-widest hover:bg-sw-primary hover:text-white transition-all">
+                    <span class="btn-text">Send Secure Code</span>
+                </button>
+            </div>
+
+            <!-- Step 2: Enter 6-digit OTP -->
+            <div id="otp-step-2" class="hidden space-y-6">
+                <p class="text-sw-text-secondary text-xs text-center font-medium">Verification code sent to <br><span id="display-supabase-email" class="text-sw-primary font-black text-sm tracking-widest mt-1 block"></span></p>
+                
+                <div class="input-group">
+                    <input type="text" maxlength="6" id="supabase-otp-input" class="input-field text-center text-3xl font-black tracking-[0.3em]" placeholder="000000" required>
+                    <label for="supabase-otp-input" class="input-label">6-Digit OTP</label>
+                </div>
+
+                <div class="flex gap-4">
+                    <button type="button" onclick="goBackSupabaseOTP()" class="py-4 px-6 bg-sw-background border border-sw-border text-sw-text-secondary rounded-2xl font-black uppercase tracking-widest hover:bg-sw-primary hover:text-white transition-all text-xs">Back</button>
+                    <button type="button" onclick="verifySupabaseOTP()" id="btn-verify-supabase-otp" class="flex-1 py-4 bg-sw-primary text-white rounded-2xl font-black uppercase tracking-widest hover:scale-105 transition-all shadow-xl shadow-sw-primary/20 text-xs">
+                        <span class="btn-text">Verify & Login</span>
+                    </button>
+                </div>
+            </div>
+        </div>
 
         <!-- Phone Login/OTP Form -->
         <div id="phone-login-form" class="tab-content space-y-4">
@@ -395,6 +427,86 @@
             if (e.target.value && i < otpBoxes.length - 1) {
                 otpBoxes[i + 1].focus();
             }
+    // Supabase Email OTP Client Logic
+    async function requestSupabaseOTP() {
+        const email = document.getElementById('supabase-email-input').value.trim();
+        if (!email || !email.includes('@')) {
+            alert("Please enter a valid email address.");
+            return;
+        }
+
+        const btn = document.getElementById('btn-request-supabase-otp');
+        const textSpan = btn.querySelector('.btn-text');
+        textSpan.innerText = "Sending...";
+        btn.disabled = true;
+
+        try {
+            const resp = await fetch('/api/auth/supabase-send-otp', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email })
+            });
+            const data = await resp.json();
+            if (data.success) {
+                document.getElementById('display-supabase-email').innerText = email;
+                document.getElementById('otp-step-1').classList.add('hidden');
+                document.getElementById('otp-step-2').classList.remove('hidden');
+                document.getElementById('supabase-otp-input').focus();
+            } else {
+                alert(data.message || "Failed to send OTP.");
+            }
+        } catch (err) {
+            alert("Connection error: " + err.message);
+        } finally {
+            textSpan.innerText = "Send Secure Code";
+            btn.disabled = false;
+        }
+    }
+
+    function goBackSupabaseOTP() {
+        document.getElementById('otp-step-2').classList.add('hidden');
+        document.getElementById('otp-step-1').classList.remove('hidden');
+        document.getElementById('supabase-otp-input').value = "";
+    }
+
+    async function verifySupabaseOTP() {
+        const email = document.getElementById('supabase-email-input').value.trim();
+        const token = document.getElementById('supabase-otp-input').value.trim();
+
+        if (!token || token.length !== 6) {
+            alert("Please enter the 6-digit verification code.");
+            return;
+        }
+
+        const btn = document.getElementById('btn-verify-supabase-otp');
+        const textSpan = btn.querySelector('.btn-text');
+        textSpan.innerText = "Verifying...";
+        btn.disabled = true;
+
+        try {
+            const resp = await fetch('/api/auth/supabase-verify-otp', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, token })
+            });
+            const data = await resp.json();
+            if (data.success) {
+                textSpan.innerText = "Success!";
+                setTimeout(() => {
+                    window.location.href = data.redirect || "/dashboard";
+                }, 300);
+            } else {
+                alert(data.message || "Invalid or expired OTP.");
+                textSpan.innerText = "Verify & Login";
+                btn.disabled = false;
+            }
+        } catch (err) {
+            alert("Connection error: " + err.message);
+            textSpan.innerText = "Verify & Login";
+            btn.disabled = false;
+        }
+    }
+
         });
         box.addEventListener('keydown', (e) => {
             if (e.key === 'Backspace' && !e.target.value && i > 0) {
