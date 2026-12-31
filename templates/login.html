@@ -372,15 +372,11 @@
     }
 
     // Google Login Demo
-    function googleLogin() {
-        console.log("Initiating Google OAuth...");
-        alert("Google OAuth Flow Simulated. You will be redirected to Google for authentication.");
-        setTimeout(() => {
-            handleDemoSuccess("google_user_demo");
-        }, 800);
+            function googleLogin() {
+        window.location.href = '/api/auth/google-login';
     }
 
-    // Email Login
+// Email Login
     async function handleEmailLogin(e) {
         e.preventDefault();
 

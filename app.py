@@ -1404,6 +1404,20 @@ def supabase_token_login():
         print(f"Token login error: {e}")
         return jsonify({"success": False, "message": "Authentication error"}), 500
 
+@app.route('/api/auth/google-login', methods=['GET'])
+def google_login():
+    if not SUPABASE_URL or not SUPABASE_ANON_KEY:
+        return jsonify({"success": False, "message": "Supabase not configured"}), 500
+    host = request.host
+    if 'swachha-city.vercel.app' in host or request.headers.get('X-Forwarded-Proto') == 'https':
+        redirect_to = "https://swachha-city.vercel.app/auth/callback"
+    else:
+        redirect_to = "http://127.0.0.1:5000/auth/callback"
+    amp = chr(38)
+    url = f"{SUPABASE_URL.rstrip('/')}/auth/v1/authorize?provider=google{amp}redirect_to=" + redirect_to
+    return redirect(url)
+
+
     if not user or not check_password_hash(user['password'], current_password):
         conn.close()
         return jsonify({"success": False, "message": "Current password is incorrect"}), 400
@@ -2204,6 +2218,90 @@ def action_admin_proposal(proposal_id):
 
     conn.close()
     return jsonify({"success": False, "message": "Invalid action"}), 400
+
+
+@app.route('/api/auth/supabase-code-exchange', methods=['POST'])
+def supabase_code_exchange():
+    data = request.json or {}
+    code = data.get('code')
+    if not code:
+        return jsonify({"success": False, "message": "Authorization code required"}), 400
+
+    if not SUPABASE_URL or not SUPABASE_ANON_KEY:
+        return jsonify({"success": False, "message": "Supabase not configured"}), 500
+
+    host = request.host
+    if 'swachha-city.vercel.app' in host or request.headers.get('X-Forwarded-Proto') == 'https':
+        redirect_to = "https://swachha-city.vercel.app/auth/callback"
+    else:
+        redirect_to = "http://127.0.0.1:5000/auth/callback"
+
+    verifier = session.pop('pkce_verifier', None)
+    if not verifier:
+        return jsonify({"success": False, "message": "PKCE session verification failed or expired."}), 400
+
+    headers = {
+        "apikey": SUPABASE_ANON_KEY,
+        "Content-Type": "application/json"
+    }
+    payload = {
+        "grant_type": "authorization_code",
+        "code": code,
+        "code_verifier": verifier,
+        "redirect_uri": redirect_to
+    }
+
+    try:
+        url = f"{SUPABASE_URL.rstrip('/')}/auth/v1/token"
+        response = requests.post(url, headers=headers, json=payload, timeout=15)
+        res_data = response.json()
+
+        if response.status_code in (200, 201) and 'access_token' in res_data:
+            user_info = res_data.get('user', {})
+            email = user_info.get('email')
+            if not email:
+                return jsonify({"success": False, "message": "Email not found in Supabase user profile."}), 400
+            email = email.lower()
+
+            conn = get_db_connection()
+            user = conn.execute('SELECT * FROM users WHERE email = ?', (email,)).fetchone()
+
+            if not user:
+                username = email.split('@')[0]
+                base_uname = username
+                counter = 1
+                while conn.execute('SELECT 1 FROM users WHERE username = ?', (username,)).fetchone():
+                    username = f"{base_uname}{counter}"
+                    counter += 1
+
+                name = user_info.get('user_metadata', {}).get('name') or username.capitalize()
+                dummy_pass = generate_password_hash(str(uuid.uuid4()))
+
+                try:
+                    conn.execute(
+                        'INSERT INTO users (username, password, name, email, role, points) VALUES (?, ?, ?, ?, ?, ?)',
+                        (username, dummy_pass, name, email, 'citizen', 0)
+                    )
+                    conn.commit()
+                    user = conn.execute('SELECT * FROM users WHERE email = ?', (email,)).fetchone()
+                except Exception as db_err:
+                    print(f"Error creating new Google OAuth user profile: {db_err}")
+
+            conn.close()
+
+            if user:
+                session['username'] = user['username']
+                session['role'] = user['role']
+                session['name'] = user['name']
+                redirect_url = url_for('admin_dashboard') if user['role'] == 'admin' else url_for('dashboard')
+                return jsonify({"success": True, "redirect": redirect_url})
+
+        msg = res_data.get('error_description') or res_data.get('msg') or res_data.get('message') or 'Code exchange failed'
+        return jsonify({"success": False, "message": msg}), 400
+    except Exception as e:
+        print(f"Supabase code exchange exception: {e}")
+        return jsonify({"success": False, "message": "Connection error communicating with Supabase Auth."}), 500
+
 
 if __name__ == '__main__':
     # Auto-initialize database to ensure all tables (including donations) exist
